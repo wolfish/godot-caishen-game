@@ -1,0 +1,49 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/mobile_controller.gd" id="1_6lj31"]
+[ext_resource type="PackedScene" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="2_5pb1w"]
+[ext_resource type="Texture2D" path="res://sprites/ui/controller/button_a.png" id="2_6lj31"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mobile/button_a_alpha.png" id="3_3q8b2"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mobile/button_x.png" id="3_jr46f"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mobile/button_x_alpha.png" id="5_5pb1w"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mobile/button_start_alpha.png" id="7_5pb1w"]
+[ext_resource type="Texture2D" path="res://sprites/ui/controller/button_start.png" id="8_r0rg1"]
+
+[node name="MobileController" type="CanvasLayer"]
+layer = 4
+script = ExtResource("1_6lj31")
+
+[node name="VirtualJoystick" parent="." instance=ExtResource("2_5pb1w")]
+modulate = Color(1, 1, 1, 0.313726)
+offset_left = 32.0
+offset_top = -277.0
+offset_right = 307.0
+offset_bottom = -27.0
+action_left = "walk_left"
+action_right = "walk_right"
+action_up = "walk_up"
+action_down = "walk_down"
+
+[node name="Buttons" type="Node2D" parent="."]
+position = Vector2(41, 5)
+
+[node name="ButtonA" type="TouchScreenButton" parent="Buttons"]
+position = Vector2(952, 507)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("3_3q8b2")
+texture_pressed = ExtResource("2_6lj31")
+action = "map_action"
+
+[node name="ButtonX" type="TouchScreenButton" parent="Buttons"]
+position = Vector2(843, 399)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("5_5pb1w")
+texture_pressed = ExtResource("3_jr46f")
+action = "shoot_up"
+
+[node name="ButtonStart" type="TouchScreenButton" parent="."]
+position = Vector2(-1, 564)
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("7_5pb1w")
+texture_pressed = ExtResource("8_r0rg1")
+action = "pause_menu"

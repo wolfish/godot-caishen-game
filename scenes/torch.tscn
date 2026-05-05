@@ -1,0 +1,46 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/torch.gd" id="1_gybtl"]
+[ext_resource type="Texture2D" path="res://sprites/interior/torch_small1.png" id="1_ktql7"]
+[ext_resource type="Texture2D" path="res://sprites/interior/torch_small2.png" id="2_gybtl"]
+[ext_resource type="Texture2D" path="res://sprites/interior/torch_small3.png" id="3_21l5o"]
+[ext_resource type="Texture2D" path="res://sprites/interior/torch_small4.png" id="4_wjrvc"]
+[ext_resource type="Texture2D" path="res://sprites/interior/torch_small5.png" id="5_2bkw1"]
+[ext_resource type="Texture2D" path="res://sprites/interior/flare.png" id="6_etrdt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x1r1x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ktql7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gybtl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_21l5o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wjrvc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2bkw1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Torch" type="Node2D"]
+script = ExtResource("1_gybtl")
+
+[node name="TorchSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_x1r1x")
+autoplay = "default"
+frame_progress = 0.859618
+
+[node name="TorchLight" type="PointLight2D" parent="."]
+color = Color(0.858824, 0.470588, 0, 1)
+shadow_enabled = true
+texture = ExtResource("6_etrdt")
+texture_scale = 2.0

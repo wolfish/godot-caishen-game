@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/interior/torch1.png" id="1_6vhbh"]
+[ext_resource type="Texture2D" path="res://sprites/interior/torch2.png" id="2_05u7e"]
+[ext_resource type="Texture2D" path="res://sprites/interior/torch3.png" id="3_fvrak"]
+[ext_resource type="Texture2D" path="res://sprites/interior/flare.png" id="4_thivc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hxb1l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6vhbh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_05u7e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fvrak")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="WallTorch" type="Node2D"]
+
+[node name="WallTorchSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_hxb1l")
+autoplay = "default"
+frame_progress = 0.307341
+
+[node name="WallTorchLight" type="PointLight2D" parent="."]
+color = Color(0.858477, 0.471814, 5.77569e-07, 1)
+shadow_enabled = true
+texture = ExtResource("4_thivc")
+texture_scale = 5.0

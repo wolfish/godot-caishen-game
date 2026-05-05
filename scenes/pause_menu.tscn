@@ -1,0 +1,138 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_5d2l8"]
+[ext_resource type="StyleBox" path="res://themes/primary_button.tres" id="1_kukqi"]
+[ext_resource type="Texture2D" path="res://sprites/ui/fastForward.png" id="3_71k7c"]
+[ext_resource type="StyleBox" path="res://themes/negative_button.tres" id="3_v4r4p"]
+[ext_resource type="Texture2D" path="res://sprites/ui/wrench.png" id="4_cmnsq"]
+[ext_resource type="Texture2D" path="res://sprites/ui/return.png" id="6_ofnjo"]
+[ext_resource type="PackedScene" path="res://scenes/confirmation_box.tscn" id="6_v4r4p"]
+[ext_resource type="PackedScene" path="res://scenes/options_menu.tscn" id="7_1s2dm"]
+[ext_resource type="Texture2D" path="res://sprites/ui/warning.png" id="7_71k7c"]
+[ext_resource type="PackedScene" path="res://scenes/sound_ui.tscn" id="11_cmnsq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uahpa"]
+bg_color = Color(0.113725, 0.113725, 0.113725, 0.784314)
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 102
+offset = Vector2(20, 20)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 20, 20)
+script = ExtResource("1_5d2l8")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(200, 200)
+offset_left = 85.0
+offset_right = 285.0
+offset_bottom = 208.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uahpa")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ButtonContinue" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = ExtResource("1_kukqi")
+text = "CONTINUE"
+icon = ExtResource("3_71k7c")
+icon_alignment = 2
+
+[node name="ButtonOptions" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = ExtResource("1_kukqi")
+text = "OPTIONS"
+icon = ExtResource("4_cmnsq")
+icon_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="ButtonRestart" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = ExtResource("3_v4r4p")
+text = "EXIT"
+icon = ExtResource("6_ofnjo")
+icon_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("7_71k7c")
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Game does not save progress, 
+but it lasts about 30min"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="ResetConfirmationBox" parent="." instance=ExtResource("6_v4r4p")]
+visible = false
+
+[node name="OptionsMenu" parent="." instance=ExtResource("7_1s2dm")]
+visible = false
+
+[node name="SoundUI" parent="." instance=ExtResource("11_cmnsq")]
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="focus_entered" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonContinue" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonContinue" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonContinue" to="." method="_on_button_continue_pressed"]
+[connection signal="focus_entered" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonOptions" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonOptions" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonOptions" to="." method="_on_button_options_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonOptions" to="SoundUI" method="_on_button_click"]
+[connection signal="focus_entered" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonRestart" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonRestart" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonRestart" to="." method="_on_button_restart_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/ButtonRestart" to="SoundUI" method="_on_action_cancelled"]
+[connection signal="confirmed" from="ResetConfirmationBox" to="." method="_on_reset_confirmation_box_confirmed"]
+[connection signal="rejected" from="ResetConfirmationBox" to="." method="_on_reset_confirmation_box_rejected"]
+[connection signal="visibility_changed" from="OptionsMenu" to="." method="_on_options_menu_visibility_changed"]

@@ -1,0 +1,1209 @@
+[gd_scene load_steps=54 format=4]
+
+[ext_resource type="PackedScene" path="res://scenes/player_map.tscn" id="1_1ns4m"]
+[ext_resource type="Script" path="res://scripts/boss_cave.gd" id="1_he2s0"]
+[ext_resource type="PackedScene" path="res://scenes/action_prompt.tscn" id="3_06756"]
+[ext_resource type="PackedScene" path="res://scenes/cpu_boss.tscn" id="3_peju0"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="4_yvbp2"]
+[ext_resource type="PackedScene" path="res://scenes/boss_cave_map.tscn" id="5_02f8a"]
+[ext_resource type="AudioStream" path="res://sound/music/cpu_showdown.ogg" id="6_r7qyi"]
+[ext_resource type="Shader" path="res://shaders/transition.gdshader" id="7_gs1i2"]
+[ext_resource type="AudioStream" path="res://sound/music/game_over.ogg" id="7_r7qyi"]
+[ext_resource type="Texture2D" path="res://sprites/boss/mainlev_build.png" id="7_swuix"]
+[ext_resource type="AudioStream" path="res://sound/music/Game over jingle.ogg" id="8_n0ub6"]
+[ext_resource type="Texture2D" path="res://sprites/ui/key_a.png" id="9_w0rm4"]
+[ext_resource type="Texture2D" path="res://sprites/ui/key_d.png" id="10_fqhqh"]
+[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="11_1ghwc"]
+[ext_resource type="Texture2D" path="res://sprites/ui/key_space.png" id="12_xvxff"]
+[ext_resource type="Texture2D" path="res://sprites/ui/key_w.png" id="13_scene"]
+[ext_resource type="FontFile" path="res://fonts/PixelifySans-Bold.ttf" id="16_scene"]
+[ext_resource type="Texture2D" path="res://sprites/ui/controller/dpad_lr_anim.png" id="17_r7qyi"]
+[ext_resource type="StyleBox" path="res://themes/primary_button.tres" id="17_yvbp2"]
+[ext_resource type="Texture2D" path="res://sprites/ui/controller/stick_lr_anim.png" id="18_n0ub6"]
+[ext_resource type="PackedScene" path="res://scenes/item_gained.tscn" id="19_astec"]
+[ext_resource type="Texture2D" path="res://sprites/ui/controller/button_a_icon.png" id="19_n0ub6"]
+[ext_resource type="TileSet" path="res://sprites/worldmap/water.tres" id="21_gaup1"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_06756"]
+a = Vector2(165, 85)
+b = Vector2(10, 86)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p25up"]
+shader = ExtResource("7_gs1i2")
+shader_parameter/progress = 0.0
+shader_parameter/diamondPixelSize = 40.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gs1i2"]
+texture = ExtResource("7_swuix")
+8:15/size_in_atlas = Vector2i(2, 1)
+8:15/0 = 0
+6:15/0 = 0
+12:11/0 = 0
+14:11/0 = 0
+46:18/size_in_atlas = Vector2i(3, 1)
+46:18/0 = 0
+33:15/size_in_atlas = Vector2i(2, 1)
+33:15/0 = 0
+36:15/0 = 0
+28:11/0 = 0
+30:11/0 = 0
+60:12/size_in_atlas = Vector2i(3, 1)
+60:12/0 = 0
+60:14/size_in_atlas = Vector2i(3, 1)
+60:14/0 = 0
+55:6/size_in_atlas = Vector2i(3, 3)
+55:6/0 = 0
+55:10/size_in_atlas = Vector2i(3, 3)
+55:10/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_p25up"]
+sources/0 = SubResource("TileSetAtlasSource_gs1i2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bvwxm"]
+size = Vector2(724, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_swuix"]
+size = Vector2(2.5, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gs1i2"]
+size = Vector2(3.5, 335)
+
+[sub_resource type="Animation" id="Animation_fqhqh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FightFloor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(350, 260)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FightFloor:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FightAreaLimits:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BossCaveMap:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FightBackground:material:shader_parameter/progress")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FightFloor/FightFloorGround:enabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("FightFloor/FightFloorGround:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_anrhq"]
+resource_name = "fight_end"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FightFloor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(350, 260), Vector2(350, 300)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FightFloor:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FightAreaLimits:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FightFloor/FightFloorGround:enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FightFloor/FightFloorGround:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FightBackground:material:shader_parameter/progress")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BossCaveMap:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_w0rm4"]
+resource_name = "fight_start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FightFloor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(350, 260), Vector2(350, 250)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FightFloor:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FightAreaLimits:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BossCaveMap:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FightBackground:material:shader_parameter/progress")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DeathBackground:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("RestartBackground:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1ghwc"]
+_data = {
+&"RESET": SubResource("Animation_fqhqh"),
+&"fight_end": SubResource("Animation_anrhq"),
+&"fight_start": SubResource("Animation_w0rm4")
+}
+
+[sub_resource type="Animation" id="Animation_p4ch5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DeathBackground:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DeathBackground:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_scene"]
+resource_name = "player_death"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DeathBackground:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DeathBackground:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gaup1"]
+_data = {
+&"RESET": SubResource("Animation_p4ch5"),
+&"player_death": SubResource("Animation_scene")
+}
+
+[sub_resource type="Animation" id="Animation_r7qyi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RestartBackground:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RestartBackground:material:shader_parameter/progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GameOverScreen:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gaup1"]
+resource_name = "restart_fight"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RestartBackground:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RestartBackground:material:shader_parameter/progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GameOverScreen:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_n0ub6"]
+resource_name = "restart_finished"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RestartBackground:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RestartBackground:material:shader_parameter/progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_anrhq"]
+_data = {
+&"RESET": SubResource("Animation_r7qyi"),
+&"restart_fight": SubResource("Animation_gaup1"),
+&"restart_finished": SubResource("Animation_n0ub6")
+}
+
+[sub_resource type="Animation" id="Animation_astec"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FightControlsNode:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FightControlsNode/ButtonA:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(80, 120)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FightControlsNode/ButtonD:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(122, 120)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FightControlsNode/MoveLabel:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FightControlsNode/ButtonSpace:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(296, 120)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("FightControlsNode/JumpLabel:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("FightControlsNode/ButtonW:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(497, 120)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("FightControlsNode/ShootLabel:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("FightControlsNode/DpadControl:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(100, 140)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("FightControlsNode/StickControl:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(150, 140)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("FightControlsNode/ButtonAControl:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(310, 110)]
+}
+
+[sub_resource type="Animation" id="Animation_yvbp2"]
+resource_name = "controls_show"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FightControlsNode:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 5.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FightControlsNode/ButtonA:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.51, 1.5, 2.5, 3.5, 4.5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(80, 120), Vector2(80, 110), Vector2(80, 120), Vector2(80, 110), Vector2(80, 120), Vector2(80, 110)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FightControlsNode/ButtonD:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.51, 1.5, 2.5, 3.5, 4.5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(122, 120), Vector2(122, 110), Vector2(122, 120), Vector2(122, 110), Vector2(122, 120), Vector2(122, 110)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FightControlsNode/MoveLabel:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.51, 1.5, 2.5, 3.5, 4.5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FightControlsNode/ButtonSpace:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.51, 1.5, 2.5, 3.5, 4.5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(296, 120), Vector2(296, 110), Vector2(296, 120), Vector2(296, 110), Vector2(296, 120), Vector2(296, 110)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("FightControlsNode/JumpLabel:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.51, 1.5, 2.5, 3.5, 4.5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("FightControlsNode/ButtonW:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.51, 1.5, 2.5, 3.5, 4.5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(497, 120), Vector2(497, 110), Vector2(497, 120), Vector2(497, 110), Vector2(497, 120), Vector2(497, 110)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("FightControlsNode/ShootLabel:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.51, 1.5, 2.5, 3.5, 4.5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("FightControlsNode/DpadControl:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.5, 1.5, 2.5, 3.5, 4.5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(100, 140), Vector2(100, 130), Vector2(100, 140), Vector2(100, 130), Vector2(100, 140), Vector2(100, 130)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("FightControlsNode/StickControl:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.5, 1.5, 2.5, 3.5, 4.5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(150, 140), Vector2(150, 130), Vector2(150, 140), Vector2(150, 130), Vector2(150, 140), Vector2(150, 130)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("FightControlsNode/ButtonAControl:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.5, 1.5, 2.5, 3.5, 4.5, 5.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(310, 120), Vector2(310, 110), Vector2(310, 120), Vector2(310, 110), Vector2(310, 120), Vector2(310, 110)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p4ch5"]
+_data = {
+&"RESET": SubResource("Animation_astec"),
+&"controls_show": SubResource("Animation_yvbp2")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anrhq"]
+atlas = ExtResource("17_r7qyi")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1b2ml"]
+atlas = ExtResource("17_r7qyi")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0yokl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_anrhq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1b2ml")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_181n8"]
+atlas = ExtResource("18_n0ub6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgr7w"]
+atlas = ExtResource("18_n0ub6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6q2fw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_181n8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgr7w")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_yvbp2"]
+a = Vector2(88, -2)
+b = Vector2(-71, -3)
+
+[sub_resource type="Environment" id="Environment_yvbp2"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.3
+glow_hdr_threshold = 0.8
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p4ch5"]
+size = Vector2(336, 59)
+
+[node name="BossCave" type="Node2D"]
+position = Vector2(0, -1)
+script = ExtResource("1_he2s0")
+
+[node name="PlayerMap" parent="." instance=ExtResource("1_1ns4m")]
+position = Vector2(326, 986)
+
+[node name="DialogueAction" parent="PlayerMap" instance=ExtResource("3_06756")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+actionText = "CHECK"
+
+[node name="ExitAction" parent="PlayerMap" instance=ExtResource("3_06756")]
+actionText = "EXIT"
+actionType = 1
+
+[node name="PauseMenu" parent="PlayerMap" instance=ExtResource("4_yvbp2")]
+visible = false
+
+[node name="DoorAction" parent="PlayerMap" instance=ExtResource("3_06756")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+actionText = "EXIT"
+actionType = 1
+
+[node name="CPUBoss" parent="." instance=ExtResource("3_peju0")]
+position = Vector2(239, 7)
+scale = Vector2(0.15, 0.15)
+caveReady = true
+metadata/_edit_lock_ = true
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_r7qyi")
+bus = &"Music"
+
+[node name="DeathMusic1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_r7qyi")
+bus = &"Music"
+
+[node name="DeathMusic2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_n0ub6")
+bus = &"Music"
+
+[node name="BossCaveMap" parent="." instance=ExtResource("5_02f8a")]
+position = Vector2(243, 546)
+metadata/_edit_lock_ = true
+
+[node name="EnteranceSound" type="Area2D" parent="."]
+position = Vector2(248, 788)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnteranceSound"]
+shape = SubResource("SegmentShape2D_06756")
+
+[node name="FightBackground" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_p25up")
+offset_left = 24.0
+offset_top = -239.0
+offset_right = 619.0
+offset_bottom = 106.0
+scale = Vector2(1, 1.48)
+color = Color(0, 0, 0, 1)
+
+[node name="DeathBackground" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_p25up")
+offset_left = 24.0
+offset_top = -75.0
+offset_right = 619.0
+offset_bottom = 270.0
+color = Color(0.719645, 0, 0, 1)
+
+[node name="RestartBackground" type="ColorRect" parent="."]
+top_level = true
+z_index = 10
+material = SubResource("ShaderMaterial_p25up")
+offset_left = 18.0
+offset_top = -72.0
+offset_right = 613.0
+offset_bottom = 273.0
+color = Color(0, 0, 0, 1)
+
+[node name="FightFloor" type="AnimatableBody2D" parent="."]
+visible = false
+position = Vector2(350, 260)
+sync_to_physics = false
+
+[node name="FightFloorGround" type="TileMapLayer" parent="FightFloor"]
+z_index = 3
+tile_map_data = PackedByteArray("AAAAAAAAAAAIAA8AAAD//wAAAAAeAAsAAAD+/wAAAAAkAA8AAAD9/wAAAAAGAA8AAAD8/wAAAAAOAAsAAAD7/wAAAAAcAAsAAAD6/wAAAAAGAA8AAAD5/wAAAAAGAA8AAAD4/wAAAAAcAAsAAAD3/wAAAAAeAAsAAAD2/wAAAAAIAA8AAAD1/wAAAAAcAAsAAAD0/wAAAAAIAA8AAADz/wAAAAAGAA8AAADy/wAAAAAkAA8AAADx/wAAAAAhAA8AAADw/wAAAAAMAAsAAADv/wAAAAAOAAsAAADu/wAAAAAIAA8AAADt/wAAAAAGAA8AAADs/wAAAAAGAA8AAADr/wAAAAAOAAsAAADq/wAAAAAhAA8AAAABAAAAAAAkAA8AAAACAAAAAAAcAAsAAAADAAAAAAAMAAsAAAAEAAAAAAAeAAsAAAAFAAAAAAAeAAsAAAAGAAAAAAAMAAsAAAAHAAAAAAAMAAsAAAAIAAAAAAAkAA8AAAAJAAAAAAAMAAsAAAAKAAAAAAAMAAsAAAALAAAAAAAGAA8AAAAMAAAAAAAMAAsAAAANAAAAAAAOAAsAAAAOAAAAAAAIAA8AAAAPAAAAAAAOAAsAAAAQAAAAAAAeAAsAAAARAAAAAAAOAAsAAAASAAAAAAAGAA8AAAATAAAAAAAIAA8AAAAUAAAAAAAGAA8AAAAVAAAAAAAcAAsAAAAWAAAAAAAcAAsAAAA=")
+tile_set = SubResource("TileSet_p25up")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FightFloor"]
+position = Vector2(5, 8)
+shape = SubResource("RectangleShape2D_bvwxm")
+disabled = true
+
+[node name="FightAreaLimits" type="StaticBody2D" parent="."]
+visible = false
+position = Vector2(522, 272)
+
+[node name="FightAreaLimitLeft" type="CollisionShape2D" parent="FightAreaLimits"]
+position = Vector2(-496, -173)
+shape = SubResource("RectangleShape2D_swuix")
+disabled = true
+
+[node name="FightAreaLimitRight" type="CollisionShape2D" parent="FightAreaLimits"]
+position = Vector2(84, -161)
+shape = SubResource("RectangleShape2D_gs1i2")
+disabled = true
+
+[node name="CaveAnimation" type="AnimationPlayer" parent="."]
+
+[node name="FightAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1ghwc")
+}
+
+[node name="DeathAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_gaup1")
+}
+
+[node name="RestartAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_anrhq")
+}
+
+[node name="FightCamera" type="Camera2D" parent="."]
+position = Vector2(316, 100)
+enabled = false
+zoom = Vector2(2, 2)
+
+[node name="FightControlsInfo" type="CanvasLayer" parent="."]
+offset = Vector2(-100, 250)
+scale = Vector2(2, 2)
+transform = Transform2D(2, 0, 0, 2, -100, 250)
+
+[node name="FightControlsNode" type="Node2D" parent="FightControlsInfo"]
+modulate = Color(1, 1, 1, 0)
+
+[node name="ButtonA" type="TextureRect" parent="FightControlsInfo/FightControlsNode"]
+offset_left = 80.0
+offset_top = 120.0
+offset_right = 120.0
+offset_bottom = 160.0
+texture = ExtResource("9_w0rm4")
+
+[node name="ButtonD" type="TextureRect" parent="FightControlsInfo/FightControlsNode"]
+offset_left = 122.0
+offset_top = 120.0
+offset_right = 162.0
+offset_bottom = 160.0
+texture = ExtResource("10_fqhqh")
+
+[node name="MoveLabel" type="RichTextLabel" parent="FightControlsInfo/FightControlsNode"]
+offset_left = 95.0
+offset_top = 159.0
+offset_right = 169.0
+offset_bottom = 199.0
+pivot_offset = Vector2(37, 20)
+theme_override_fonts/normal_font = ExtResource("11_1ghwc")
+theme_override_font_sizes/normal_font_size = 24
+text = "MOVE"
+fit_content = true
+scroll_active = false
+
+[node name="ButtonSpace" type="TextureRect" parent="FightControlsInfo/FightControlsNode"]
+offset_left = 296.0
+offset_top = 120.0
+offset_right = 360.0
+offset_bottom = 160.0
+texture = ExtResource("12_xvxff")
+
+[node name="JumpLabel" type="RichTextLabel" parent="FightControlsInfo/FightControlsNode"]
+offset_left = 298.0
+offset_top = 160.0
+offset_right = 372.0
+offset_bottom = 200.0
+pivot_offset = Vector2(37, 20)
+theme_override_fonts/normal_font = ExtResource("11_1ghwc")
+theme_override_font_sizes/normal_font_size = 24
+text = "JUMP"
+fit_content = true
+scroll_active = false
+
+[node name="ButtonW" type="TextureRect" parent="FightControlsInfo/FightControlsNode"]
+offset_left = 497.0
+offset_top = 120.0
+offset_right = 537.0
+offset_bottom = 160.0
+texture = ExtResource("13_scene")
+
+[node name="ShootLabel" type="RichTextLabel" parent="FightControlsInfo/FightControlsNode"]
+offset_left = 485.0
+offset_top = 160.0
+offset_right = 574.0
+offset_bottom = 200.0
+pivot_offset = Vector2(44.5, 20)
+theme_override_fonts/normal_font = ExtResource("11_1ghwc")
+theme_override_font_sizes/normal_font_size = 24
+text = "SHOOT"
+fit_content = true
+scroll_active = false
+
+[node name="FightControlsAnimation" type="AnimationPlayer" parent="FightControlsInfo/FightControlsNode"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_p4ch5")
+}
+
+[node name="DpadControl" type="AnimatedSprite2D" parent="FightControlsInfo/FightControlsNode"]
+visible = false
+position = Vector2(100, 140)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_0yokl")
+autoplay = "default"
+frame_progress = 0.85891
+
+[node name="StickControl" type="AnimatedSprite2D" parent="FightControlsInfo/FightControlsNode"]
+visible = false
+position = Vector2(150, 140)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_6q2fw")
+autoplay = "default"
+frame_progress = 0.654067
+
+[node name="ButtonAControl" type="TextureRect" parent="FightControlsInfo/FightControlsNode"]
+visible = false
+offset_left = 310.0
+offset_top = 110.0
+offset_right = 350.0
+offset_bottom = 150.0
+texture = ExtResource("19_n0ub6")
+
+[node name="GameOverScreen" type="CanvasLayer" parent="."]
+visible = false
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 0, 0)
+
+[node name="Panel" type="Panel" parent="GameOverScreen"]
+offset_left = 90.6667
+offset_top = 48.3333
+offset_right = 290.667
+offset_bottom = 151.333
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GameOverScreen/Panel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = 182.0
+offset_bottom = 46.0
+theme_override_colors/default_color = Color(0.788235, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("16_scene")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[shake]DEFEAT[/shake]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverScreen/Panel"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 65.0
+offset_right = 186.0
+offset_bottom = 94.0
+theme_override_styles/normal = ExtResource("17_yvbp2")
+text = "TRY AGAIN"
+
+[node name="RestartMarker" type="Marker2D" parent="."]
+position = Vector2(325, 242)
+
+[node name="LampSwitch1" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LampSwitch1"]
+position = Vector2(323, 797)
+shape = SubResource("SegmentShape2D_yvbp2")
+
+[node name="LampSwitch2" type="Area2D" parent="."]
+position = Vector2(1, -145)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LampSwitch2"]
+position = Vector2(323, 797)
+shape = SubResource("SegmentShape2D_yvbp2")
+
+[node name="LampSwitch3" type="Area2D" parent="."]
+position = Vector2(3, -311)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LampSwitch3"]
+position = Vector2(323, 797)
+shape = SubResource("SegmentShape2D_yvbp2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_yvbp2")
+
+[node name="RAMGained" parent="." instance=ExtResource("19_astec")]
+itemName = "RAM CHIP"
+
+[node name="CPUGained" parent="." instance=ExtResource("19_astec")]
+itemType = 1
+itemName = "FRIEND"
+
+[node name="CaveExitArea" type="Area2D" parent="."]
+position = Vector2(322, 1075)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CaveExitArea"]
+position = Vector2(7, -19.5)
+shape = SubResource("RectangleShape2D_p4ch5")
+
+[node name="BossBlockade" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAASABYABgAPAAMAAAAUABYABgAPAAMAAAAVABYABgAPAAMAAAAXABYABgAPAAMAAAAWABYABgAPAAUAAAATABYABgAPAAUAAAARABYABgAPAAUAAAA=")
+enabled = false
+tile_set = ExtResource("21_gaup1")
+
+[connection signal="input_event" from="PlayerMap" to="PlayerMap" method="on_input_event"]
+[connection signal="dialogAction" from="PlayerMap/DialogueAction" to="CPUBoss" method="_on_dialog_action"]
+[connection signal="enterAction" from="PlayerMap/DoorAction" to="." method="_on_door_action_enter_action"]
+[connection signal="CPUDeath" from="CPUBoss" to="." method="_on_cpu_death"]
+[connection signal="CPUDialogueAreaEnter" from="CPUBoss" to="PlayerMap/DialogueAction" method="_on_npc_action_area_entered"]
+[connection signal="CPUDialogueAreaExit" from="CPUBoss" to="PlayerMap/DialogueAction" method="_on_npc_action_area_exit"]
+[connection signal="CPUFight" from="CPUBoss" to="." method="_on_cpu_boss_cpu_fight"]
+[connection signal="CPUFightStage" from="CPUBoss" to="." method="_on_cpu_fight_stage"]
+[connection signal="CPUHitGround" from="CPUBoss" to="." method="_on_cpu_hit_ground"]
+[connection signal="CPUKilled" from="CPUBoss" to="." method="_on_cpu_boss_cpu_killed"]
+[connection signal="CPUSpared" from="CPUBoss" to="." method="_on_cpu_boss_cpu_spared"]
+[connection signal="finished" from="DeathMusic1" to="." method="_on_death_music_1_finished"]
+[connection signal="body_entered" from="EnteranceSound" to="." method="_on_enterance_sound_body_entered"]
+[connection signal="animation_finished" from="FightAnimation" to="." method="_on_fight_animation_finished"]
+[connection signal="animation_finished" from="RestartAnimation" to="." method="_on_restart_animation_finished"]
+[connection signal="animation_finished" from="FightControlsInfo/FightControlsNode/FightControlsAnimation" to="." method="_on_fight_controls_animation_finished"]
+[connection signal="pressed" from="GameOverScreen/Panel/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="body_entered" from="LampSwitch1" to="." method="_on_lamp_switch_1_body_entered"]
+[connection signal="body_entered" from="LampSwitch2" to="." method="_on_lamp_switch_2_body_entered"]
+[connection signal="body_entered" from="LampSwitch3" to="." method="_on_lamp_switch_3_body_entered"]
+[connection signal="body_entered" from="CaveExitArea" to="." method="_on_cave_exit_area_body_entered"]
+[connection signal="body_exited" from="CaveExitArea" to="." method="_on_cave_exit_area_body_exited"]

@@ -1,0 +1,149 @@
+~ start
+if Globals.pirateDuringGame:
+	=> duringGame
+if Globals.pirateFlagDone:
+	=> flagWin
+Pirate: Ahoy, [shine]Caishen[/shine]!\nWhat brings you here?
+- Who are you? [if !Globals.dialogueTopic['pirate.about']]
+	Pirate: I was working remotely as a programmer from the village\nBut I lost my job because of [shake]AI[/shake] like the rest
+	Pirate: I sold my house and bought this ship to become a pirate!
+	Pirate: Now, I'm going to sail on seas and develop pirated software!
+	set Globals.dialogueTopic['pirate.about'] = true
+	=> start
+- How is pirated software created? [if Globals.dialogueTopic['pirate.about'] and !Globals.dialogueTopic['pirate.software']]
+	Pirate: You buy a ship, become a pirate, develop software
+	Pirate: [wave]Bang![/wave] You get pirated software!
+	set Globals.dialogueTopic['pirate.software'] = true
+	=> start
+- Stop this swaying or I'm gonna puke! [if Globals.pirateSway]
+	set Globals.pirateSway = false
+	Pirate: Oh! I'm so sorry! Of course.
+	=> start
+- That swaying wasn't so bad [if !Globals.pirateSway]
+	set Globals.pirateSway = true
+	Pirate: Make up your mind...
+	=> start
+- What do you need? [if !Globals.dialogueTopic['pirate.flag']]
+	=> quest
+- What exactly should I do? [if Globals.dialogueTopic['pirate.flag'] and !Globals.pirateFlag]
+	Pirate: Bring me my flag from the left part of the ship
+	Pirate: You will learn how to move on board\nWalking on the ship is different from walking on the land!
+- [color=green]I have your flag[/color] [if Globals.dialogueTopic['pirate.flag'] and Globals.pirateFlag]
+	=> questStart
+- Goodbye
+	Pirate: See you later!
+	do Globals.endDialogue()
+	=> END
+do Globals.endDialogue()
+=> END
+
+~ quest
+Pirate: Before I sail, I must raise out my pirate flag!
+Pirate: Unfortunately, I'm pretty old and I'm afraid to climb up to the top of the mast\nI might strain a muscle
+Pirate: Could you climb up there and raise my flag?
+- Of course
+	set Globals.dialogueTopic['pirate.flag'] = true
+	Pirate: Splendid! I will be obliged and reveal a secret about our [color=red]Mayor[/color]
+	if Globals.pirateFlag:
+		Pirate: I see you already have my flag, so let's cut to the chase
+		=> questStart
+	else:
+		Pirate: For now, go to the left side of the ship and bring me my flag
+		Pirate: You will learn how to move on board\nWalking on the ship is different from walking on land!
+		do Globals.endDialogue()
+		=> END
+- No way
+	Pirate: It's a shame, and I was willing to tell you a secret about our [color=red]Mayor[/color]
+	Pirate: Get back when you decide to help, without me you will never defeat [shake]AI[/shake]!
+	do Globals.endDialogue()
+	=> END
+=> END
+
+~ questStart
+do Globals.pirateZoomOnLadder.emit()
+Pirate: I'm throwing down this ladder, climb up on it and then to the top of the mast, to raise my flag
+set Globals.playerInstance.get_node('PirateHUD').visible = true
+do Globals.playerInstance.get_node('PirateHUD/HUDAnimation').play('pulse')
+Pirate: If you're going to make it under 30 seconds that will be really impressive!\nIf you want to reset the timer, talk to me
+do Globals.pirateZoomOnPlayer.emit()
+Pirate: But no matter how long it will take I will be grateful for your help
+Pirate: [shake]READY?[/shake]
+- YES
+	do Globals.pirateStart.emit()
+	do Globals.endDialogue()
+	=> END
+- Sorry, I'll pass
+	do Globals.pirateDisableLadder.emit()
+	set Globals.playerInstance.get_node('PirateHUD').visible = false
+	Pirate: Get back when you decide to help, without me you will never defeat [shake]AI[/shake]!
+	do Globals.endDialogue()
+	=> END
+=> END
+
+~ duringGame
+Pirate: So? How's it going?
+- Reset my timer
+	Pirate: No problem!
+	do Globals.cannonHitPlayer.emit()
+	do Globals.endDialogue()
+	=> END 
+- I have enough. I'm not gonna make it
+	do Globals.pirateDisableLadder.emit()
+	set Globals.pirateFailed = true
+	set Globals.pirateDuringGame = false
+	do Globals.pirateLost.emit()
+	Pirate: Ehh... Well... I'm going to have to do it myself...
+	Pirate: Anyway...
+	=> mayorKey
+- I'm working on it
+	Pirate: Good luck!
+	do Globals.endDialogue()
+	=> END
+=> END
+
+~ flagWin
+do Globals.pirateDisableLadder.emit()
+Pirate: That waving flag on top is a beautiful sight, [shine]Caishen[/shine]!
+Pirate: Thank you for your help!\nAs I promised, I'm going to tell you a secret about our [color=red]Mayor[/color] 
+=> mayorKey
+
+~ mayorKey
+Pirate: One day, I saw [color=red]Mayor[/color] throwing something into the sea
+Pirate: I was curious, so I fished it out just as he went away
+Pirate: It was a [color=yellow]key[/color]!\nBut I have no idea what it opens
+do Globals.playerInstance.get_node('Gain').play()
+do Globals.playerInstance.showNotify('[color=yellow]KEY GAINED[/color]', 1, true)
+set Globals.chestKey = true
+Pirate: I'm giving it to you, [shine]Caishen[/shine]
+Pirate: If [color=red]Mayor[/color] tried to get rid of it, I'm sure it opens something important\nTry using it in places around in the village
+Pirate: Or just ask the Parish, he knows secrets of everyone here
+if Globals.pirateFailed:
+	=> flagFailed
+=> flagDone
+
+~ flagDone
+Pirate: Thank you again, [shine]Caishen[/shine]!
+set Globals.speakerInstance.NPCDialoguePart = 'flagDone'
+do Globals.endDialogue()
+=> END
+
+~ flagFailed
+Pirate: Go away, I need to climb to the top myself...
+do Globals.endDialogue()
+=> END
+
+~ epilogue
+if Globals.cpuKilled:
+	Pirate: Good riddance, that man was nothing but trouble!
+if Globals.cpuSpared:
+	Pirate: I don't know if I'd choose the same way, [shine]Caishen[/shine]
+	Pirate: Well, time will show if you were right!
+if Globals.pirateFlagDone:
+	Pirate: Anyway, I'm sailing away to make my dreams come true
+	Pirate: And thanks to you I'm sailing today!
+	Pirate: Maybe we will meet again!
+if Globals.pirateFailed:
+	Pirate: Anyway, I'm going back on ship to raise my flag
+	Pirate: It's a shame you aren't so helpful to everyone
+do Globals.endDialogue()
+=> END

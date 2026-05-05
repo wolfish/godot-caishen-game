@@ -1,0 +1,47 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="AudioStream" path="res://sound/effect/ui/ui_warning.wav" id="1_6iwe4"]
+[ext_resource type="Script" path="res://scripts/sound_ui.gd" id="1_haejp"]
+[ext_resource type="AudioStream" path="res://sound/effect/ui/ui_confirm.wav" id="2_haejp"]
+[ext_resource type="AudioStream" path="res://sound/effect/ui/ui_cancel.wav" id="3_i1h7x"]
+[ext_resource type="AudioStream" path="res://sound/effect/ui/ui_enter.wav" id="4_xetvn"]
+[ext_resource type="AudioStream" path="res://sound/effect/ui/ui_focus.wav" id="5_qjtg2"]
+[ext_resource type="AudioStream" path="res://sound/effect/ui/ui_switch_on.wav" id="6_vpx4j"]
+[ext_resource type="AudioStream" path="res://sound/effect/ui/ui_switch_off.wav" id="7_f2dg4"]
+
+[node name="SoundUI" type="Node2D"]
+script = ExtResource("1_haejp")
+
+[node name="Warning" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_6iwe4")
+volume_db = 8.0
+bus = &"Effect"
+
+[node name="Confirm" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_haejp")
+volume_db = 8.0
+bus = &"Effect"
+
+[node name="Cancel" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_i1h7x")
+volume_db = 8.0
+bus = &"Effect"
+
+[node name="Enter" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_xetvn")
+volume_db = 8.0
+bus = &"Effect"
+
+[node name="Focus" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_qjtg2")
+bus = &"Effect"
+
+[node name="SwitchOn" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_vpx4j")
+volume_db = 8.0
+bus = &"Effect"
+
+[node name="SwitchOff" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_f2dg4")
+volume_db = 8.0
+bus = &"Effect"

@@ -1,0 +1,499 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player_map.tscn" id="1_s3esy"]
+[ext_resource type="Script" path="res://scripts/main_game.gd" id="1_wi4c7"]
+[ext_resource type="PackedScene" path="res://scenes/world_map.tscn" id="2_72e8q"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="3_d2op2"]
+[ext_resource type="PackedScene" path="res://scenes/action_prompt.tscn" id="5_ipu61"]
+[ext_resource type="PackedScene" path="res://scenes/fauna_npc.tscn" id="6_ygxny"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="8_2l77h"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="8_70vka"]
+[ext_resource type="PackedScene" path="res://scenes/orchard/orchard_hud.tscn" id="9_5luka"]
+[ext_resource type="PackedScene" path="res://scenes/item.tscn" id="10_nqdth"]
+[ext_resource type="TileSet" path="res://sprites/worldmap/water.tres" id="12_o6v7o"]
+[ext_resource type="PackedScene" path="res://scenes/confirmation_box.tscn" id="13_wjob3"]
+[ext_resource type="AudioStream" path="res://sound/effect/env/boulder_drop.ogg" id="14_8xp80"]
+[ext_resource type="PackedScene" path="res://scenes/pirate/pirate_ship.tscn" id="15_sp04v"]
+[ext_resource type="PackedScene" path="res://scenes/orchard/orchard_tree.tscn" id="16_ihbck"]
+[ext_resource type="PackedScene" path="res://scenes/orchard/starling.tscn" id="17_vnsdt"]
+[ext_resource type="AudioStream" path="res://sound/music/orchard.ogg" id="18_ikqpi"]
+[ext_resource type="PackedScene" path="res://scenes/environment.tscn" id="20_5wboo"]
+[ext_resource type="AudioStream" path="res://sound/effect/orchard/win.ogg" id="20_ibnub"]
+[ext_resource type="AudioStream" path="res://sound/effect/orchard/lose.ogg" id="21_5wboo"]
+[ext_resource type="PackedScene" path="res://scenes/gate.tscn" id="22_5wboo"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ikqpi"]
+vertices = PackedVector2Array(-185.898, 222.281, -361.25, 313.344, -522.102, 201.609, -649.078, 43.1172, -471.57, -170.07, -246.102, -288.688, -174.398, 61.5391, -159.609, 207.492, -105.172, -13.8828, -146.422, -276.688, -88.4375, -165.492, -68.6016, -79.5078)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7), PackedInt32Array(8, 6, 5, 9, 10, 11)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-181, 231, -362, 325, -529, 209, -662, 43, -478, -178, -248, -299, -140, -286, -79, -169, -58, -78, -97, -8, -164, 65, -149, 213)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ibnub"]
+vertices = PackedVector2Array(268, -226.672, 268, -235.75, 271.797, -234, 407.688, -238.023, 408.539, -240.312, 411.078, -237.781, 458.461, -141.461, 543.32, -229.562, 551.961, -239.523, 555.539, -234.156, 553.383, -203.898, 527.438, -192.93, 519.312, -232.594, 521.609, -237.781, 525.422, -234.93, 570.742, -221.992, 574.508, -216.852, 489.906, -234.422, 464.602, -242.539, 463.711, -251.398, 473.867, -251.883, 481.062, -248.289, 485.82, -245.312, 306.812, -234, 312.117, -240.648, 319.672, -235, 306.75, -150.289, 283.75, -171.523, 365.727, -233.258, 375.32, -241.25, 383.047, -235.461, 322.938, -142.211, 493.047, -172.078, 439.242, -231.75, 450.758, -234.633, 335.508, -235, 342.758, -240.797, 349.102, -236.578, 267, -206.883, 267, -211.633, 274.617, -200.961, 339.961, -115.641, 334.289, -115.203, 333.047, -115.906, 394.922, -233.773, 358.758, -138.609, 388.562, -134.883, 427.742, -127.406, 418.641, -234, 427.992, -234)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5, 6), PackedInt32Array(7, 8, 9, 10, 11), PackedInt32Array(12, 13, 14, 11), PackedInt32Array(15, 16, 10, 9), PackedInt32Array(17, 18, 19, 20, 21, 22), PackedInt32Array(14, 7, 11), PackedInt32Array(23, 24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(17, 12, 11, 32, 33, 34), PackedInt32Array(35, 36, 37, 31, 26), PackedInt32Array(38, 39, 0, 2, 23, 40), PackedInt32Array(27, 40, 23), PackedInt32Array(26, 25, 35), PackedInt32Array(31, 37, 28), PackedInt32Array(41, 42, 43, 31, 30, 44, 45), PackedInt32Array(46, 45, 44), PackedInt32Array(6, 47, 46, 44, 3), PackedInt32Array(6, 5, 48), PackedInt32Array(6, 48, 49, 33, 32), PackedInt32Array(17, 34, 18)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(261, -250, 274, -244, 288, -244, 302, -244, 306, -249, 309, -253, 317, -254, 319, -248, 323, -245, 332, -245, 337, -249, 338, -253, 341, -255, 348, -255, 351, -251, 350, -248, 353, -246, 363, -244, 369, -249, 372, -253, 378, -254, 383, -253, 383, -248, 387, -245, 394, -244, 400, -246, 403, -254, 409, -257, 412, -254, 414, -249, 417, -246, 421, -244, 429, -244, 439, -242, 447, -244, 454, -248, 453, -258, 455, -261, 476, -262, 486, -257, 494, -252, 497, -244, 513, -243, 517, -252, 520, -257, 523, -257, 526, -247, 530, -244, 540, -241, 553, -256, 563, -241, 578, -229, 589, -214, 558, -195, 532, -184, 499, -164, 464, -133, 429, -117, 387, -125, 363, -128, 345, -106, 332, -105, 325, -109, 315, -135, 301, -142, 275, -166, 266, -195, 257, -202, 257, -212, 258, -227, 258, -240)])
+
+[node name="MainGame" type="Node2D"]
+script = ExtResource("1_wi4c7")
+
+[node name="WorldMap" parent="." instance=ExtResource("2_72e8q")]
+position = Vector2(0, -3)
+
+[node name="HouseDoor" parent="." instance=ExtResource("8_70vka")]
+position = Vector2(127, -44)
+
+[node name="NPCMaster" parent="." instance=ExtResource("3_d2op2")]
+position = Vector2(71, -20)
+NPCName = "Parish"
+NPCDialogue = "parish"
+
+[node name="NPCHatman" parent="." instance=ExtResource("3_d2op2")]
+position = Vector2(244, -130)
+ID = 1
+NPCName = "Woodsman"
+NPCSprite = "hat"
+NPCDialogue = "woodsman"
+
+[node name="PlayerMap" parent="." instance=ExtResource("1_s3esy")]
+position = Vector2(106, -20)
+
+[node name="ActionPrompt" parent="PlayerMap" instance=ExtResource("5_ipu61")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+
+[node name="DoorActionPrompt" parent="PlayerMap" instance=ExtResource("5_ipu61")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+actionText = "ENTER"
+actionType = 1
+
+[node name="PauseMenu" parent="PlayerMap" instance=ExtResource("8_2l77h")]
+visible = false
+
+[node name="ItemActionPrompt" parent="PlayerMap" instance=ExtResource("5_ipu61")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+actionText = "PICK UP"
+actionType = 3
+
+[node name="EnvironmentActionPrompt" parent="PlayerMap" instance=ExtResource("5_ipu61")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+actionText = "CHECK"
+actionType = 2
+
+[node name="HonkActionPrompt" parent="PlayerMap" instance=ExtResource("5_ipu61")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+actionText = "HONK!"
+actionType = 5
+
+[node name="OrchardHUD" parent="PlayerMap" node_paths=PackedStringArray("tree1", "tree2", "tree3", "tree4", "tree5", "tree6", "tree7", "tree8") instance=ExtResource("9_5luka")]
+tree1 = NodePath("../../Orchard/OrchardTree1")
+tree2 = NodePath("../../Orchard/OrchardTree2")
+tree3 = NodePath("../../Orchard/OrchardTree3")
+tree4 = NodePath("../../Orchard/OrchardTree4")
+tree5 = NodePath("../../Orchard/OrchardTree5")
+tree6 = NodePath("../../Orchard/OrchardTree6")
+tree7 = NodePath("../../Orchard/OrchardTree7")
+tree8 = NodePath("../../Orchard/OrchardTree8")
+
+[node name="FaunaActionPrompt" parent="PlayerMap" instance=ExtResource("5_ipu61")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+actionText = "CHECK"
+
+[node name="ItemTrash1" parent="." instance=ExtResource("10_nqdth")]
+position = Vector2(142, 135)
+scale = Vector2(0.5, 0.5)
+
+[node name="ItemTrash2" parent="." instance=ExtResource("10_nqdth")]
+position = Vector2(116, 151)
+scale = Vector2(0.8, 0.8)
+itemType = 4
+
+[node name="ItemTrash3" parent="." instance=ExtResource("10_nqdth")]
+position = Vector2(23, 182)
+scale = Vector2(0.5, 0.5)
+itemType = 2
+
+[node name="ItemTrash4" parent="." instance=ExtResource("10_nqdth")]
+position = Vector2(66, 139)
+scale = Vector2(0.5, 0.5)
+itemType = 3
+
+[node name="ItemTrash5" parent="." instance=ExtResource("10_nqdth")]
+position = Vector2(55, 169)
+scale = Vector2(0.5, 0.5)
+itemType = 8
+
+[node name="ItemTrash6" parent="." instance=ExtResource("10_nqdth")]
+position = Vector2(175, 107)
+scale = Vector2(0.5, 0.5)
+itemType = 7
+
+[node name="ItemTrash7" parent="." instance=ExtResource("10_nqdth")]
+position = Vector2(16, 148)
+scale = Vector2(0.4, 0.4)
+itemType = 10
+
+[node name="ItemTrash8" parent="." instance=ExtResource("10_nqdth")]
+position = Vector2(44, 113)
+scale = Vector2(0.5, 0.5)
+itemType = 6
+
+[node name="ItemTrash9" parent="." instance=ExtResource("10_nqdth")]
+position = Vector2(-18, 113)
+scale = Vector2(0.4, 0.4)
+itemType = 5
+
+[node name="ItemTrash10" parent="." instance=ExtResource("10_nqdth")]
+position = Vector2(121, 118)
+scale = Vector2(0.5, 0.5)
+itemType = 9
+
+[node name="BossDoor" parent="." instance=ExtResource("8_70vka")]
+position = Vector2(6, -486)
+ID = 8
+sprite = 4
+
+[node name="CaveExitMarker" type="Marker2D" parent="."]
+position = Vector2(-23, -436)
+
+[node name="CaveBlockade" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray(0, 0, 0, 0, 225, 255, 6, 0, 15, 0, 3, 0, 0, 0)
+enabled = false
+tile_set = ExtResource("12_o6v7o")
+
+[node name="CaveEntryConfirmation" parent="." instance=ExtResource("13_wjob3")]
+visible = false
+confirmationText = "FINISH ANY TASKS BEFORE ENTERING THE CAVE\\nTHERE WILL BE NO GOING BACK\\n\\nDO YOU WANT TO ENTER THE CAVE?"
+confirmationAction = 2
+
+[node name="CaveInSound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(7, -483)
+stream = ExtResource("14_8xp80")
+volume_db = 12.0
+bus = &"Effect"
+
+[node name="PirateShip" parent="." instance=ExtResource("15_sp04v")]
+position = Vector2(-10, 208)
+
+[node name="Orchard" type="Node2D" parent="."]
+
+[node name="OrchardTree1" parent="Orchard" instance=ExtResource("16_ihbck")]
+position = Vector2(-183, 40)
+crowCount = 2
+
+[node name="OrchardTree2" parent="Orchard" instance=ExtResource("16_ihbck")]
+position = Vector2(-283, 33)
+treeType = 2
+crowCount = 3
+
+[node name="OrchardTree3" parent="Orchard" instance=ExtResource("16_ihbck")]
+position = Vector2(-202, 124)
+treeType = 4
+crowCount = 3
+
+[node name="OrchardTree4" parent="Orchard" instance=ExtResource("16_ihbck")]
+position = Vector2(-316, 112)
+treeType = 3
+crowCount = 2
+
+[node name="OrchardTree5" parent="Orchard" instance=ExtResource("16_ihbck")]
+position = Vector2(-232, -26)
+treeType = 3
+crowCount = 2
+
+[node name="OrchardTree6" parent="Orchard" instance=ExtResource("16_ihbck")]
+position = Vector2(-148, -20)
+treeType = 2
+crowCount = 4
+
+[node name="OrchardTree7" parent="Orchard" instance=ExtResource("16_ihbck")]
+position = Vector2(-96, -114)
+treeType = 4
+crowCount = 2
+
+[node name="OrchardTree8" parent="Orchard" instance=ExtResource("16_ihbck")]
+position = Vector2(-156, -91)
+treeType = 3
+crowCount = 3
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Orchard"]
+navigation_polygon = SubResource("NavigationPolygon_ikqpi")
+
+[node name="Starling1" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-273, 29)
+spawnMarker = NodePath("../SpawnMarkerLeft")
+orchardTree = NodePath("../../OrchardTree2")
+
+[node name="SpawnMarkerLeft" type="Marker2D" parent="Orchard/NavigationRegion2D"]
+position = Vector2(-618, 35)
+
+[node name="SpawnMarkerUp" type="Marker2D" parent="Orchard/NavigationRegion2D"]
+position = Vector2(-322, -240)
+
+[node name="SpawnMarkerDown" type="Marker2D" parent="Orchard/NavigationRegion2D"]
+position = Vector2(-358, 300)
+
+[node name="Starling2" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-298, 17)
+spawnMarker = NodePath("../SpawnMarkerUp")
+flip = true
+orchardTree = NodePath("../../OrchardTree2")
+
+[node name="Starling3" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-270, -1)
+spawnMarker = NodePath("../SpawnMarkerDown")
+orchardTree = NodePath("../../OrchardTree2")
+
+[node name="Starling4" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-307, 102)
+spawnMarker = NodePath("../SpawnMarkerDown")
+orchardTree = NodePath("../../OrchardTree4")
+
+[node name="Starling5" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-327, 113)
+spawnMarker = NodePath("../SpawnMarkerLeft")
+flip = true
+orchardTree = NodePath("../../OrchardTree4")
+
+[node name="Starling6" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-210, 118)
+spawnMarker = NodePath("../SpawnMarkerDown")
+flip = true
+orchardTree = NodePath("../../OrchardTree3")
+
+[node name="Starling7" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-193, 114)
+spawnMarker = NodePath("../SpawnMarkerLeft")
+flip = true
+orchardTree = NodePath("../../OrchardTree3")
+
+[node name="Starling8" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-205, 132)
+spawnMarker = NodePath("../SpawnMarkerUp")
+orchardTree = NodePath("../../OrchardTree3")
+
+[node name="Starling9" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-194, 29)
+spawnMarker = NodePath("../SpawnMarkerLeft")
+flip = true
+orchardTree = NodePath("../../OrchardTree1")
+
+[node name="Starling10" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-175, 42)
+spawnMarker = NodePath("../SpawnMarkerLeft")
+orchardTree = NodePath("../../OrchardTree1")
+
+[node name="Starling11" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-243, -33)
+spawnMarker = NodePath("../SpawnMarkerUp")
+orchardTree = NodePath("../../OrchardTree5")
+
+[node name="Starling12" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-218, -23)
+spawnMarker = NodePath("../SpawnMarkerDown")
+flip = true
+orchardTree = NodePath("../../OrchardTree5")
+
+[node name="Starling13" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-160, -41)
+spawnMarker = NodePath("../SpawnMarkerUp")
+orchardTree = NodePath("../../OrchardTree6")
+
+[node name="Starling14" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-132, -41)
+spawnMarker = NodePath("../SpawnMarkerDown")
+flip = true
+orchardTree = NodePath("../../OrchardTree6")
+
+[node name="Starling15" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-164, -14)
+spawnMarker = NodePath("../SpawnMarkerLeft")
+orchardTree = NodePath("../../OrchardTree6")
+
+[node name="Starling16" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-133, -13)
+spawnMarker = NodePath("../SpawnMarkerUp")
+flip = true
+orchardTree = NodePath("../../OrchardTree6")
+
+[node name="Starling17" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-169, -90)
+spawnMarker = NodePath("../SpawnMarkerLeft")
+flip = true
+orchardTree = NodePath("../../OrchardTree8")
+
+[node name="Starling18" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-143, -103)
+spawnMarker = NodePath("../SpawnMarkerUp")
+orchardTree = NodePath("../../OrchardTree8")
+
+[node name="Starling19" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-142, -85)
+spawnMarker = NodePath("../SpawnMarkerDown")
+flip = true
+orchardTree = NodePath("../../OrchardTree8")
+
+[node name="Starling20" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-107, -105)
+spawnMarker = NodePath("../SpawnMarkerUp")
+flip = true
+orchardTree = NodePath("../../OrchardTree7")
+
+[node name="Starling21" parent="Orchard/NavigationRegion2D" node_paths=PackedStringArray("spawnMarker", "orchardTree") instance=ExtResource("17_vnsdt")]
+position = Vector2(-82, -112)
+spawnMarker = NodePath("../SpawnMarkerLeft")
+flip = true
+orchardTree = NodePath("../../OrchardTree7")
+
+[node name="OrchardWalkLeft" type="Marker2D" parent="Orchard"]
+position = Vector2(-298, 137)
+
+[node name="OrchardWalkRight" type="Marker2D" parent="Orchard"]
+position = Vector2(-234, 137)
+
+[node name="NPCOrchard" parent="Orchard" instance=ExtResource("3_d2op2")]
+position = Vector2(-268, 136)
+ID = 8
+NPCName = "Caretaker"
+NPCSprite = "orchard"
+NPCDialogue = "orchard"
+
+[node name="OrchardMusic" type="AudioStreamPlayer" parent="Orchard"]
+stream = ExtResource("18_ikqpi")
+volume_db = 12.0
+bus = &"Music"
+
+[node name="OrchardBlockade" type="TileMapLayer" parent="Orchard"]
+tile_map_data = PackedByteArray(0, 0, 245, 255, 5, 0, 6, 0, 15, 0, 5, 0, 0, 0, 245, 255, 6, 0, 6, 0, 15, 0, 5, 0, 0, 0, 245, 255, 7, 0, 6, 0, 15, 0, 5, 0, 0, 0)
+enabled = false
+tile_set = ExtResource("12_o6v7o")
+
+[node name="OrchardWin" type="AudioStreamPlayer" parent="Orchard"]
+stream = ExtResource("20_ibnub")
+volume_db = 6.0
+bus = &"Effect"
+
+[node name="OrchardLose" type="AudioStreamPlayer" parent="Orchard"]
+stream = ExtResource("21_5wboo")
+volume_db = 6.0
+bus = &"Effect"
+
+[node name="Forest" type="Node2D" parent="."]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Forest"]
+navigation_polygon = SubResource("NavigationPolygon_ibnub")
+
+[node name="Marker2D" type="Marker2D" parent="Forest"]
+position = Vector2(398, -200)
+
+[node name="FaunaNPC" parent="Forest" node_paths=PackedStringArray("homeMarker") instance=ExtResource("6_ygxny")]
+scale = Vector2(0.7, 0.7)
+homeMarker = NodePath("../Marker2D")
+
+[node name="ForestRespawnMarker" type="Marker2D" parent="Forest"]
+position = Vector2(268, -149)
+
+[node name="MayorChest" parent="Forest" instance=ExtResource("20_5wboo")]
+position = Vector2(545, -221)
+environmentType = 1
+environmentName = "CHEST"
+
+[node name="Gate" parent="." instance=ExtResource("22_5wboo")]
+position = Vector2(72, -301)
+
+[node name="EpilogueConfirmation" parent="." instance=ExtResource("13_wjob3")]
+visible = false
+confirmationText = "ARE YOU SURE YOU WANT TO BEGIN THE EPILOGUE?"
+confirmationAction = 5
+
+[node name="GeneralWin" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_ibnub")
+volume_db = 6.0
+bus = &"Effect"
+
+[node name="ShipExit" type="Marker2D" parent="."]
+position = Vector2(-94, 163)
+
+[node name="ShipEnter" parent="." instance=ExtResource("8_70vka")]
+position = Vector2(-52, 231)
+ID = 10
+sprite = 0
+enterance = 0
+pirate = true
+
+[connection signal="doorActionAreaEntered" from="HouseDoor" to="PlayerMap/DoorActionPrompt" method="_on_door_action_area_entered"]
+[connection signal="doorActionAreaExited" from="HouseDoor" to="PlayerMap/DoorActionPrompt" method="_on_door_action_area_exited"]
+[connection signal="NPCActionAreaEntered" from="NPCMaster" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_entered"]
+[connection signal="NPCActionAreaExit" from="NPCMaster" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_exit"]
+[connection signal="NPCActionAreaEntered" from="NPCHatman" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_entered"]
+[connection signal="NPCActionAreaExit" from="NPCHatman" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_exit"]
+[connection signal="input_event" from="PlayerMap" to="PlayerMap" method="onInputEvent"]
+[connection signal="input_event" from="PlayerMap" to="PlayerMap" method="on_input_event"]
+[connection signal="transitionFinished" from="PlayerMap" to="." method="_on_player_map_transition_finished"]
+[connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="NPCMaster" method="_on_action_prompt_dialog_action"]
+[connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="NPCHatman" method="_on_action_prompt_dialog_action"]
+[connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="Orchard/NPCOrchard" method="_on_action_prompt_dialog_action"]
+[connection signal="enterAction" from="PlayerMap/DoorActionPrompt" to="." method="_on_action_prompt_enter_action"]
+[connection signal="enterAction" from="PlayerMap/DoorActionPrompt" to="HouseDoor" method="_on_prompt_enter_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="PlayerMap" method="_on_prompt_pickup_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="ItemTrash1" method="_on_prompt_pickup_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="ItemTrash2" method="_on_prompt_pickup_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="ItemTrash3" method="_on_prompt_pickup_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="ItemTrash4" method="_on_prompt_pickup_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="ItemTrash5" method="_on_prompt_pickup_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="ItemTrash6" method="_on_prompt_pickup_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="ItemTrash7" method="_on_prompt_pickup_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="ItemTrash8" method="_on_prompt_pickup_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="ItemTrash9" method="_on_prompt_pickup_action"]
+[connection signal="pickupAction" from="PlayerMap/ItemActionPrompt" to="ItemTrash10" method="_on_prompt_pickup_action"]
+[connection signal="interactAction" from="PlayerMap/EnvironmentActionPrompt" to="PlayerMap" method="_on_prompt_interact_action"]
+[connection signal="honkAction" from="PlayerMap/HonkActionPrompt" to="." method="_on_honk_action_prompt"]
+[connection signal="dialogAction" from="PlayerMap/FaunaActionPrompt" to="Forest/FaunaNPC" method="_on_environment_prompt_dialog_action"]
+[connection signal="ItemActionAreaEnter" from="ItemTrash1" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_enter"]
+[connection signal="ItemActionAreaExit" from="ItemTrash1" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_exit"]
+[connection signal="ItemActionAreaEnter" from="ItemTrash2" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_enter"]
+[connection signal="ItemActionAreaExit" from="ItemTrash2" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_exit"]
+[connection signal="ItemActionAreaEnter" from="ItemTrash3" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_enter"]
+[connection signal="ItemActionAreaExit" from="ItemTrash3" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_exit"]
+[connection signal="ItemActionAreaEnter" from="ItemTrash4" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_enter"]
+[connection signal="ItemActionAreaExit" from="ItemTrash4" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_exit"]
+[connection signal="ItemActionAreaEnter" from="ItemTrash5" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_enter"]
+[connection signal="ItemActionAreaExit" from="ItemTrash5" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_exit"]
+[connection signal="ItemActionAreaEnter" from="ItemTrash6" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_enter"]
+[connection signal="ItemActionAreaExit" from="ItemTrash6" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_exit"]
+[connection signal="ItemActionAreaEnter" from="ItemTrash7" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_enter"]
+[connection signal="ItemActionAreaExit" from="ItemTrash7" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_exit"]
+[connection signal="ItemActionAreaEnter" from="ItemTrash8" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_enter"]
+[connection signal="ItemActionAreaExit" from="ItemTrash8" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_exit"]
+[connection signal="ItemActionAreaEnter" from="ItemTrash9" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_enter"]
+[connection signal="ItemActionAreaExit" from="ItemTrash9" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_exit"]
+[connection signal="ItemActionAreaEnter" from="ItemTrash10" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_enter"]
+[connection signal="ItemActionAreaExit" from="ItemTrash10" to="PlayerMap/ItemActionPrompt" method="_on_item_action_area_exit"]
+[connection signal="doorActionAreaEntered" from="BossDoor" to="PlayerMap/DoorActionPrompt" method="_on_door_action_area_entered"]
+[connection signal="doorActionAreaExited" from="BossDoor" to="PlayerMap/DoorActionPrompt" method="_on_door_action_area_exited"]
+[connection signal="confirmed" from="CaveEntryConfirmation" to="." method="_on_cave_entry_confirmation_confirmed"]
+[connection signal="rejected" from="CaveEntryConfirmation" to="." method="_on_cave_entry_confirmation_rejected"]
+[connection signal="NPCActionAreaEntered" from="Orchard/NPCOrchard" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_entered"]
+[connection signal="NPCActionAreaExit" from="Orchard/NPCOrchard" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_exit"]
+[connection signal="finished" from="Orchard/OrchardWin" to="." method="_on_orchard_sound_finished"]
+[connection signal="finished" from="Orchard/OrchardLose" to="." method="_on_orchard_sound_finished"]
+[connection signal="faunaDialogueEnter" from="Forest/FaunaNPC" to="." method="_on_fauna_npc_dialogue_enter"]
+[connection signal="faunaDialogueExit" from="Forest/FaunaNPC" to="." method="_on_fauna_npc_dialogue_exit"]
+[connection signal="faunaPlayerHit" from="Forest/FaunaNPC" to="." method="_on_fauna_npc_player_hit"]
+[connection signal="EnvironmentActionAreaEnter" from="Forest/MayorChest" to="PlayerMap/EnvironmentActionPrompt" method="_on_environment_action_area_enter"]
+[connection signal="EnvironmentActionAreaExit" from="Forest/MayorChest" to="PlayerMap/EnvironmentActionPrompt" method="_on_environment_action_area_exit"]
+[connection signal="GateInteractionEnter" from="Gate" to="." method="_on_gate_interaction_enter"]
+[connection signal="GateInteractionExit" from="Gate" to="." method="_on_gate_interaction_exit"]
+[connection signal="confirmed" from="EpilogueConfirmation" to="." method="_on_epilogue_confirmation_confirmed"]
+[connection signal="rejected" from="EpilogueConfirmation" to="." method="_on_epilogue_confirmation_rejected"]
+[connection signal="doorActionAreaEntered" from="ShipEnter" to="PlayerMap/DoorActionPrompt" method="_on_door_action_area_entered"]
+[connection signal="doorActionAreaExited" from="ShipEnter" to="PlayerMap/DoorActionPrompt" method="_on_door_action_area_exited"]

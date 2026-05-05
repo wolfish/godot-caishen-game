@@ -1,0 +1,35 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/cloud_spawner.gd" id="1_cloud"]
+
+[node name="CloudSpawner" type="Node2D"]
+script = ExtResource("1_cloud")
+
+[node name="CloudSpawnTimer" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="CloudSpawn1" type="Marker2D" parent="."]
+position = Vector2(1207, 23)
+
+[node name="CloudSpawn2" type="Marker2D" parent="."]
+position = Vector2(1211, 112)
+
+[node name="CloudSpawn3" type="Marker2D" parent="."]
+position = Vector2(1210, 205)
+
+[node name="CloudSpawn4" type="Marker2D" parent="."]
+position = Vector2(1213, 368)
+
+[node name="CloudSpawn5" type="Marker2D" parent="."]
+position = Vector2(1215, 424)
+
+[node name="CloudSpawn6" type="Marker2D" parent="."]
+position = Vector2(1210, 497)
+
+[node name="CloudSpawn7" type="Marker2D" parent="."]
+position = Vector2(1210, 576)
+
+[node name="CloudSpawn8" type="Marker2D" parent="."]
+position = Vector2(1203, 639)
+
+[connection signal="timeout" from="CloudSpawnTimer" to="." method="_on_cloud_spawn_timer_timeout"]

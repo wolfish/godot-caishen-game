@@ -1,0 +1,379 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/epilogue.gd" id="1_kmtq4"]
+[ext_resource type="PackedScene" path="res://scenes/world_map.tscn" id="1_nocep"]
+[ext_resource type="PackedScene" path="res://scenes/player_menu.tscn" id="3_b3d07"]
+[ext_resource type="AudioStream" path="res://sound/music/temple.ogg" id="4_6w3dj"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="5_4lg0s"]
+[ext_resource type="PackedScene" path="res://scenes/epilogue_image.tscn" id="6_tc82a"]
+[ext_resource type="PackedScene" path="res://scenes/game_logo.tscn" id="7_nscdx"]
+[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="9_8yude"]
+[ext_resource type="FontFile" path="res://fonts/Tiny5-Regular.ttf" id="10_nscdx"]
+[ext_resource type="StyleBox" path="res://themes/primary_focus_button.tres" id="11_8yude"]
+[ext_resource type="StyleBox" path="res://themes/cancel_focus_button.tres" id="11_rrsvb"]
+[ext_resource type="StyleBox" path="res://themes/negative_button.tres" id="12_2vs10"]
+[ext_resource type="StyleBox" path="res://themes/primary_button.tres" id="12_nscdx"]
+[ext_resource type="PackedScene" path="res://scenes/credits.tscn" id="15_nscdx"]
+[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="16_2vs10"]
+[ext_resource type="Shader" path="res://shaders/universal_transition.gdshader" id="16_rrsvb"]
+[ext_resource type="PackedScene" path="res://scenes/sound_ui.tscn" id="18_6w3dj"]
+[ext_resource type="Shader" path="res://shaders/transition.gdshader" id="18_lfws4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lfws4"]
+shader = ExtResource("9_8yude")
+shader_parameter/interval = 0.3
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 1.0
+shader_parameter/intensityY = 1.0
+shader_parameter/seed = 42.0
+
+[sub_resource type="Animation" id="Animation_pqn56"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ColorRect:material:shader_parameter/progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../ColorRect/LoadingText:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../ColorRect:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_rrsvb"]
+resource_name = "exit_to_menu"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../ColorRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ColorRect/LoadingText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../ColorRect:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_pucjr"]
+resource_name = "show_epilogue_screen"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8yude"]
+_data = {
+&"RESET": SubResource("Animation_pqn56"),
+&"exit_to_menu": SubResource("Animation_rrsvb"),
+&"show_epilogue_screen": SubResource("Animation_pucjr")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2vs10"]
+shader = ExtResource("16_rrsvb")
+shader_parameter/use_sprite_alpha = true
+shader_parameter/use_transition_texture = false
+shader_parameter/transition_type = 3
+shader_parameter/position = Vector2(0.5, 0.5)
+shader_parameter/invert = false
+shader_parameter/grid_size = Vector2(1, 1)
+shader_parameter/rotation_angle = 0.0
+shader_parameter/global_x_mirror = false
+shader_parameter/global_y_mirror = false
+shader_parameter/local_x_mirror = false
+shader_parameter/local_y_mirror = false
+shader_parameter/stagger = Vector2(0, 0)
+shader_parameter/cumulative_stagger_flip = false
+shader_parameter/cumulative_stagger = Vector2(0, 0)
+shader_parameter/stagger_frequency = Vector2i(2, 2)
+shader_parameter/flip_frequency = Vector2i(1, 1)
+shader_parameter/basic_feather = 0.0
+shader_parameter/use_mask_size = false
+shader_parameter/mask_size = Vector2(100, 100)
+shader_parameter/edges = 6
+shader_parameter/shape_feather = 0.1
+shader_parameter/sectors = 6
+shader_parameter/clock_feather = 0.0
+shader_parameter/progress = 0.0
+shader_parameter/progress_bias = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6w3dj"]
+shader = ExtResource("9_8yude")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 1.0
+shader_parameter/intensityY = 1.0
+shader_parameter/seed = 42.0
+
+[sub_resource type="Animation" id="Animation_qpq0c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_067g0"]
+resource_name = "reveal"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ejfo0"]
+_data = {
+&"RESET": SubResource("Animation_qpq0c"),
+&"reveal": SubResource("Animation_067g0")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d46tg"]
+shader = ExtResource("18_lfws4")
+shader_parameter/progress = 1.0
+shader_parameter/diamondPixelSize = 10.0
+
+[node name="Epilogue" type="Node2D"]
+script = ExtResource("1_kmtq4")
+
+[node name="WorldMap" parent="." instance=ExtResource("1_nocep")]
+metadata/_edit_lock_ = true
+
+[node name="PlayerMenu" parent="." instance=ExtResource("3_b3d07")]
+z_index = 5
+position = Vector2(123, -21)
+scale = Vector2(1, 1)
+
+[node name="Camera2D" type="Camera2D" parent="PlayerMenu"]
+zoom = Vector2(4, 4)
+position_smoothing_enabled = true
+drag_vertical_enabled = true
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_6w3dj")
+bus = &"Music"
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_4lg0s")]
+visible = false
+
+[node name="EpilogueImage" parent="." instance=ExtResource("6_tc82a")]
+visible = false
+z_index = 6
+position = Vector2(-450, -1421)
+metadata/_edit_lock_ = true
+
+[node name="EpilogueScreen" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 6
+position = Vector2(-200, -1380)
+
+[node name="GameLogo" parent="EpilogueScreen" instance=ExtResource("7_nscdx")]
+z_index = 1
+position = Vector2(-2, 9)
+
+[node name="Text" type="RichTextLabel" parent="EpilogueScreen"]
+material = SubResource("ShaderMaterial_lfws4")
+offset_left = -96.0
+offset_top = 93.0
+offset_right = 737.0
+offset_bottom = 322.0
+theme_override_colors/default_color = Color(0.85098, 0.0588235, 0.00784314, 1)
+theme_override_fonts/normal_font = ExtResource("10_nscdx")
+theme_override_font_sizes/normal_font_size = 58
+text = "THANK YOU FOR PLAYING"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonCredits" type="Button" parent="EpilogueScreen"]
+offset_left = 187.0
+offset_top = 269.0
+offset_right = 456.0
+offset_bottom = 332.0
+focus_neighbor_top = NodePath("../ButtonExit")
+focus_neighbor_bottom = NodePath("../ButtonExit")
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = ExtResource("11_8yude")
+theme_override_styles/normal = ExtResource("12_nscdx")
+text = "CREDITS"
+
+[node name="ButtonExit" type="Button" parent="EpilogueScreen"]
+offset_left = 187.0
+offset_top = 340.0
+offset_right = 456.0
+offset_bottom = 403.0
+focus_neighbor_top = NodePath("../ButtonCredits")
+focus_neighbor_bottom = NodePath("../ButtonCredits")
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = ExtResource("11_rrsvb")
+theme_override_styles/normal = ExtResource("12_2vs10")
+text = "RETURN TO MENU"
+
+[node name="Text2" type="RichTextLabel" parent="EpilogueScreen"]
+visible = false
+material = SubResource("ShaderMaterial_lfws4")
+offset_left = -98.0
+offset_top = 413.0
+offset_right = 735.0
+offset_bottom = 642.0
+theme_override_colors/default_color = Color(0.996078, 0.905882, 0.47451, 1)
+theme_override_fonts/normal_font = ExtResource("10_nscdx")
+theme_override_font_sizes/normal_font_size = 58
+bbcode_enabled = true
+text = "GAME BY Wolfish [img]res://sprites/ui/mainmenu/wolfish_logo.png[/img]
+2026"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EpilogueScreenAnimation" type="AnimationPlayer" parent="EpilogueScreen"]
+libraries = {
+&"": SubResource("AnimationLibrary_8yude")
+}
+
+[node name="Credits" parent="." instance=ExtResource("15_nscdx")]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+z_index = 10
+material = SubResource("ShaderMaterial_2vs10")
+offset_left = -546.0
+offset_top = -1458.0
+offset_right = 784.0
+offset_bottom = -779.0
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="LoadingText" type="RichTextLabel" parent="ColorRect"]
+modulate = Color(1, 1, 1, 0)
+z_index = 99
+material = SubResource("ShaderMaterial_6w3dj")
+layout_mode = 0
+offset_left = 794.0
+offset_top = 565.0
+offset_right = 1243.0
+offset_bottom = 667.0
+theme_override_colors/table_border = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("16_2vs10")
+theme_override_font_sizes/normal_font_size = 48
+text = "LOADING..."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SoundUI" parent="." instance=ExtResource("18_6w3dj")]
+
+[node name="TransitionAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ejfo0")
+}
+
+[node name="TransitionRect" type="ColorRect" parent="."]
+z_index = 5
+material = SubResource("ShaderMaterial_d46tg")
+offset_left = -46.0
+offset_top = -120.0
+offset_right = 293.0
+offset_bottom = 67.0
+color = Color(0, 0, 0, 1)
+
+[connection signal="epilogueImageEnded" from="EpilogueImage" to="." method="_on_epilogue_image_ended"]
+[connection signal="focus_entered" from="EpilogueScreen/ButtonCredits" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="EpilogueScreen/ButtonCredits" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="EpilogueScreen/ButtonCredits" to="." method="_on_button_credits_pressed"]
+[connection signal="pressed" from="EpilogueScreen/ButtonCredits" to="SoundUI" method="_on_button_click"]
+[connection signal="focus_entered" from="EpilogueScreen/ButtonExit" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="EpilogueScreen/ButtonExit" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="EpilogueScreen/ButtonExit" to="." method="_on_button_exit_pressed"]
+[connection signal="pressed" from="EpilogueScreen/ButtonExit" to="SoundUI" method="_on_button_click"]
+[connection signal="animation_finished" from="EpilogueScreen/EpilogueScreenAnimation" to="." method="_on_epilogue_screen_animation_finished"]
+[connection signal="animation_finished" from="TransitionAnimation" to="." method="_on_transition_animation_finished"]

@@ -1,0 +1,178 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/worldmap/burn1.png" id="1_8r20e"]
+[ext_resource type="Script" path="res://scripts/burn_field.gd" id="1_48drg"]
+[ext_resource type="Shader" path="res://shaders/lightning.gdshader" id="1_vjolx"]
+[ext_resource type="Texture2D" path="res://sprites/interior/corona.png" id="2_eaq0t"]
+[ext_resource type="AudioStream" path="res://sound/effect/ui/intro/fw_06.ogg" id="4_jgw57"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eaq0t"]
+shader = ExtResource("1_vjolx")
+shader_parameter/lightning_number = 3
+shader_parameter/amplitude = Vector2(8, 2)
+shader_parameter/offset = 0.45
+shader_parameter/thickness = 0.08
+shader_parameter/speed = 3.0
+shader_parameter/base_color = Color(0.705926, 0.698821, 0, 1)
+shader_parameter/glow_thickness = 0.1
+shader_parameter/glow_color = Color(1, 0.894307, 0.559004, 0)
+shader_parameter/alpha = 1.0
+
+[sub_resource type="Animation" id="Animation_jgw57"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8r20e"]
+resource_name = "hit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 5.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.01, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_48drg"]
+_data = {
+&"RESET": SubResource("Animation_jgw57"),
+&"hit": SubResource("Animation_8r20e")
+}
+
+[node name="BurnField" type="Node2D"]
+script = ExtResource("1_48drg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_8r20e")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+z_index = 5
+z_as_relative = false
+amount = 24
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(1, -5)
+spread = 30.0
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color = Color(0.617022, 0.550004, 0.0228194, 1)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+z_index = 99
+material = SubResource("ShaderMaterial_eaq0t")
+offset_left = 5.0
+offset_top = -400.0
+offset_right = 405.0
+offset_bottom = -390.0
+rotation = 1.5708
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+energy = 0.0
+texture = ExtResource("2_eaq0t")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_jgw57")
+volume_db = 12.0
+autoplay = true
+bus = &"Effect"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_48drg")
+}
+autoplay = "hit"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]

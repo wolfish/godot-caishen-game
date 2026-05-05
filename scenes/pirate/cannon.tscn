@@ -1,0 +1,123 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/cannon.gd" id="1_0vmhw"]
+[ext_resource type="Texture2D" path="res://sprites/pirate/cannon.png" id="1_88aym"]
+[ext_resource type="AudioStream" path="res://sound/effect/pirate/cannon_fire.wav" id="2_45iyy"]
+[ext_resource type="Texture2D" path="res://sprites/pirate/muzzleflash.png" id="3_x2aps"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45iyy"]
+atlas = ExtResource("1_88aym")
+region = Rect2(0, 0, 92, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vmhw"]
+atlas = ExtResource("1_88aym")
+region = Rect2(93, 0, 92, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2aps"]
+atlas = ExtResource("1_88aym")
+region = Rect2(186, 0, 92, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t32at"]
+atlas = ExtResource("1_88aym")
+region = Rect2(279, 0, 92, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28axw"]
+atlas = ExtResource("1_88aym")
+region = Rect2(372, 0, 92, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kb8q"]
+atlas = ExtResource("1_88aym")
+region = Rect2(465, 0, 92, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wks7"]
+atlas = ExtResource("1_88aym")
+region = Rect2(0, 0, 88, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m4nq5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45iyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vmhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2aps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t32at")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_28axw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kb8q")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wks7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88aym"]
+size = Vector2(48, 20)
+
+[sub_resource type="Gradient" id="Gradient_x2aps"]
+colors = PackedColorArray(0.231373, 0.231373, 0.231373, 1, 0.231373, 0.231373, 0.231373, 0)
+
+[node name="Cannon" type="Node2D"]
+script = ExtResource("1_0vmhw")
+
+[node name="CannonBody" type="StaticBody2D" parent="."]
+
+[node name="CannonSprite" type="AnimatedSprite2D" parent="CannonBody"]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_m4nq5")
+animation = &"fire"
+autoplay = "idle"
+frame = 3
+frame_progress = 0.484434
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CannonBody"]
+z_index = 1
+position = Vector2(-19, 7)
+shape = SubResource("RectangleShape2D_88aym")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="CannonBody"]
+position = Vector2(9, 1)
+emitting = false
+amount = 12
+texture = ExtResource("3_x2aps")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(3, -1)
+spread = 10.0
+gravity = Vector2(0, -50)
+initial_velocity_min = 80.0
+initial_velocity_max = 100.0
+color_ramp = SubResource("Gradient_x2aps")
+
+[node name="Fire" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_45iyy")
+max_distance = 500.0
+bus = &"Effect"
+
+[node name="ProjectileSpawnMarker" type="Marker2D" parent="."]
+position = Vector2(11, 1)
+
+[node name="FireTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="FireTimer" to="." method="_on_fire_timer_timeout"]

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/worldmap/house3x1.png" id="2_n0lba"]
+[ext_resource type="PackedScene" path="res://scenes/wooden_door.tscn" id="3_hp0py"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_kngl2"]
+points = PackedVector2Array(31, 10, 29.5, -2, -1, -19, -31, -1, -32, 9, -28, 20, -4, 20, 27, 20)
+
+[node name="WoodHouse" type="StaticBody2D"]
+
+[node name="HouseTexture" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_n0lba")
+
+[node name="HouseCollission" type="CollisionShape2D" parent="."]
+position = Vector2(32, 18)
+shape = SubResource("ConvexPolygonShape2D_kngl2")
+
+[node name="WoodenDoor" parent="." instance=ExtResource("3_hp0py")]
+position = Vector2(44, 42)

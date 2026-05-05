@@ -1,0 +1,698 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/achievements.gd" id="1_2q86a"]
+[ext_resource type="StyleBox" path="res://themes/cancel_focus_button.tres" id="2_j7pb0"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/cross.png" id="2_jqgop"]
+[ext_resource type="StyleBox" path="res://themes/negative_button.tres" id="3_6xs2c"]
+[ext_resource type="Texture2D" path="res://sprites/ui/achievments/fireball.png" id="3_ttb8s"]
+[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="4_uhxyi"]
+[ext_resource type="Texture2D" path="res://sprites/ui/warning.png" id="4_vwjy8"]
+[ext_resource type="Texture2D" path="res://sprites/ui/achievments/seashell.png" id="5_uhxyi"]
+[ext_resource type="Texture2D" path="res://sprites/ui/achievments/pirate_master.png" id="8_0ivl7"]
+[ext_resource type="Texture2D" path="res://sprites/ui/achievments/crow_master.png" id="9_hf4en"]
+[ext_resource type="Texture2D" path="res://sprites/ui/achievments/face.png" id="10_s7mly"]
+[ext_resource type="Texture2D" path="res://sprites/ui/achievments/bad_ending.png" id="12_j7pb0"]
+[ext_resource type="Texture2D" path="res://sprites/ui/achievments/good_ending.png" id="13_0ivl7"]
+[ext_resource type="Texture2D" path="res://sprites/ui/achievments/pet_warthog.png" id="13_j7pb0"]
+[ext_resource type="PackedScene" path="res://scenes/sound_ui.tscn" id="14_hf4en"]
+[ext_resource type="PackedScene" path="res://scenes/confirmation_box.tscn" id="17_yspdk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0bpdh"]
+bg_color = Color(0, 0, 0, 0.901961)
+
+[sub_resource type="InputEventKey" id="InputEventKey_hf4en"]
+keycode = 4194305
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_s7mly"]
+button_index = 1
+
+[sub_resource type="Shortcut" id="Shortcut_t3l37"]
+events = [SubResource("InputEventKey_hf4en"), SubResource("InputEventJoypadButton_s7mly")]
+
+[node name="Achievements" type="CanvasLayer"]
+script = ExtResource("1_2q86a")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+clip_contents = true
+custom_minimum_size = Vector2(45, 600)
+offset_left = 60.0
+offset_top = 20.0
+offset_right = 1060.0
+offset_bottom = 620.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0bpdh")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+
+[node name="ClearAchievementsButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/focus = ExtResource("2_j7pb0")
+theme_override_styles/normal = ExtResource("3_6xs2c")
+text = "CLEAR ACHIEVEMENTS"
+icon = ExtResource("4_vwjy8")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+shortcut = SubResource("Shortcut_t3l37")
+shortcut_in_tooltip = false
+icon = ExtResource("2_jqgop")
+
+[node name="MarginContainer3" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer"]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer"]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+
+[node name="GAME_STARTED" type="HBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.27451)
+layout_mode = 2
+
+[node name="AchievementIcon" type="TextureRect" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GAME_STARTED"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("3_ttb8s")
+expand_mode = 1
+
+[node name="Firework1" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GAME_STARTED/AchievementIcon"]
+visible = false
+position = Vector2(106, 18)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="Firework2" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GAME_STARTED/AchievementIcon"]
+visible = false
+position = Vector2(850, 18)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GAME_STARTED"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GAME_STARTED"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GAME_STARTED/VBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.565906, 0.452922, 0.210444, 1)
+theme_override_fonts/normal_font = ExtResource("4_uhxyi")
+theme_override_font_sizes/normal_font_size = 28
+text = "DESCENT"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GAME_STARTED/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 22
+text = "You appeared to help the village"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AchievementMargin" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="BEACH_CLEANER" type="HBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.27451)
+layout_mode = 2
+
+[node name="AchievementIcon" type="TextureRect" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BEACH_CLEANER"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("5_uhxyi")
+expand_mode = 1
+
+[node name="Firework1" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BEACH_CLEANER/AchievementIcon"]
+visible = false
+position = Vector2(106, 18)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="Firework2" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BEACH_CLEANER/AchievementIcon"]
+visible = false
+position = Vector2(850, 20)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BEACH_CLEANER"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BEACH_CLEANER"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BEACH_CLEANER/VBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.565906, 0.452922, 0.210444, 1)
+theme_override_fonts/normal_font = ExtResource("4_uhxyi")
+theme_override_font_sizes/normal_font_size = 28
+text = "ECO ACTIVIST"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BEACH_CLEANER/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 22
+text = "You cleaned the beach of trash"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AchievementMargin2" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="PIRATE_MASTER" type="HBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.27451)
+layout_mode = 2
+
+[node name="AchievementIcon" type="TextureRect" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PIRATE_MASTER"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("8_0ivl7")
+expand_mode = 1
+
+[node name="Firework1" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PIRATE_MASTER/AchievementIcon"]
+visible = false
+position = Vector2(106, 18)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="Firework2" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PIRATE_MASTER/AchievementIcon"]
+visible = false
+position = Vector2(850, 20)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PIRATE_MASTER"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PIRATE_MASTER"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PIRATE_MASTER/VBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.565906, 0.452922, 0.210444, 1)
+theme_override_fonts/normal_font = ExtResource("4_uhxyi")
+theme_override_font_sizes/normal_font_size = 28
+text = "REAL PIRATE"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PIRATE_MASTER/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 22
+text = "You raised the flag in under 30 seconds"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AchievementMargin5" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="CROW_MASTER" type="HBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.27451)
+layout_mode = 2
+
+[node name="AchievementIcon" type="TextureRect" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/CROW_MASTER"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("9_hf4en")
+expand_mode = 1
+
+[node name="Firework1" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/CROW_MASTER/AchievementIcon"]
+visible = false
+position = Vector2(106, 18)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="Firework2" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/CROW_MASTER/AchievementIcon"]
+visible = false
+position = Vector2(850, 20)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/CROW_MASTER"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/CROW_MASTER"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/CROW_MASTER/VBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.565906, 0.452922, 0.210444, 1)
+theme_override_fonts/normal_font = ExtResource("4_uhxyi")
+theme_override_font_sizes/normal_font_size = 28
+text = "AIRHORN MASTER"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/CROW_MASTER/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 22
+text = "You saved most of the trees in the orchard"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AchievementMargin6" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="MAIN_BOSS" type="HBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.27451)
+layout_mode = 2
+
+[node name="AchievementIcon" type="TextureRect" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/MAIN_BOSS"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("10_s7mly")
+expand_mode = 1
+
+[node name="Firework1" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/MAIN_BOSS/AchievementIcon"]
+visible = false
+position = Vector2(106, 18)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="Firework2" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/MAIN_BOSS/AchievementIcon"]
+visible = false
+position = Vector2(850, 20)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/MAIN_BOSS"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/MAIN_BOSS"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/MAIN_BOSS/VBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.565906, 0.452922, 0.210444, 1)
+theme_override_fonts/normal_font = ExtResource("4_uhxyi")
+theme_override_font_sizes/normal_font_size = 28
+text = "GENERATIVE NIGHTMARE"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/MAIN_BOSS/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 22
+text = "You defeated the main boss"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AchievementMargin7" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="PET_WARTHOG" type="HBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.27451)
+layout_mode = 2
+
+[node name="AchievementIcon" type="TextureRect" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PET_WARTHOG"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("13_j7pb0")
+expand_mode = 1
+
+[node name="Firework1" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PET_WARTHOG/AchievementIcon"]
+visible = false
+position = Vector2(106, 18)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="Firework2" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PET_WARTHOG/AchievementIcon"]
+visible = false
+position = Vector2(850, 20)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PET_WARTHOG"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PET_WARTHOG"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PET_WARTHOG/VBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.565906, 0.452922, 0.210444, 1)
+theme_override_fonts/normal_font = ExtResource("4_uhxyi")
+theme_override_font_sizes/normal_font_size = 28
+text = "PRIORITIES"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/PET_WARTHOG/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 22
+text = "You pet the warthog before finishing the story"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AchievementMargin8" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="BAD_ENDING" type="HBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.27451)
+layout_mode = 2
+
+[node name="AchievementIcon" type="TextureRect" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BAD_ENDING"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("12_j7pb0")
+expand_mode = 1
+
+[node name="Firework1" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BAD_ENDING/AchievementIcon"]
+visible = false
+position = Vector2(106, 18)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="Firework2" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BAD_ENDING/AchievementIcon"]
+visible = false
+position = Vector2(850, 20)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BAD_ENDING"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BAD_ENDING"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BAD_ENDING/VBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.565906, 0.452922, 0.210444, 1)
+theme_override_fonts/normal_font = ExtResource("4_uhxyi")
+theme_override_font_sizes/normal_font_size = 28
+text = "FREEDOM"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/BAD_ENDING/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 22
+text = "You freed the village from AI"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AchievementMargin9" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="GOOD_ENDING" type="HBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.27451)
+layout_mode = 2
+
+[node name="AchievementIcon" type="TextureRect" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GOOD_ENDING"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("13_0ivl7")
+expand_mode = 1
+
+[node name="Firework1" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GOOD_ENDING/AchievementIcon"]
+visible = false
+position = Vector2(106, 18)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="Firework2" type="CPUParticles2D" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GOOD_ENDING/AchievementIcon"]
+visible = false
+position = Vector2(850, 20)
+lifetime = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(1, -1)
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 8.7
+scale_amount_max = 8.7
+color = Color(0.610737, 0.484939, 0.0722479, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GOOD_ENDING"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GOOD_ENDING"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GOOD_ENDING/VBoxContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.565906, 0.452922, 0.210444, 1)
+theme_override_fonts/normal_font = ExtResource("4_uhxyi")
+theme_override_font_sizes/normal_font_size = 28
+text = "SYNERGY"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2/HBoxContainer/VBoxContainer/GOOD_ENDING/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 22
+text = "You established cooperation with the AI"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SoundUI" parent="." instance=ExtResource("14_hf4en")]
+
+[node name="AchievementClearConfirmation" parent="." instance=ExtResource("17_yspdk")]
+visible = false
+confirmationText = "All gained achievements will be cleared!\\nDo you want to continue?"
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/ClearAchievementsButton" to="." method="_on_clear_achievements_button_pressed"]
+[connection signal="focus_entered" from="PanelContainer/VBoxContainer/HBoxContainer/CloseButton" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/HBoxContainer/CloseButton" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/CloseButton" to="SoundUI" method="_on_action_cancelled"]
+[connection signal="confirmed" from="AchievementClearConfirmation" to="." method="_on_achievement_clear_confirmation_confirmed"]
+[connection signal="rejected" from="AchievementClearConfirmation" to="." method="_on_achievement_clear_confirmation_rejected"]

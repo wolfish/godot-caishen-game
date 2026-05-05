@@ -1,0 +1,103 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/credits.gd" id="1_0bpdh"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/wolfish_logo.png" id="2_0ctdu"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/cross.png" id="2_2ckv8"]
+[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="2_2fbfq"]
+[ext_resource type="PackedScene" path="res://scenes/sound_ui.tscn" id="5_8gwij"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0bpdh"]
+bg_color = Color(0, 0, 0, 0.901961)
+
+[sub_resource type="SystemFont" id="SystemFont_yeqti"]
+subpixel_positioning = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8gwij"]
+shader = ExtResource("2_2fbfq")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 2.0
+shader_parameter/intensityY = 2.0
+shader_parameter/seed = 42.0
+
+[sub_resource type="InputEventKey" id="InputEventKey_8gwij"]
+keycode = 4194305
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_mah5v"]
+button_index = 1
+
+[sub_resource type="Shortcut" id="Shortcut_kyhnv"]
+events = [SubResource("InputEventKey_8gwij"), SubResource("InputEventJoypadButton_mah5v")]
+
+[node name="Credits" type="CanvasLayer"]
+script = ExtResource("1_0bpdh")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(45, 5)
+offset_left = 60.0
+offset_top = 20.0
+offset_right = 1060.0
+offset_bottom = 620.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0bpdh")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="TitleLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_fonts/normal_font = SubResource("SystemFont_yeqti")
+theme_override_font_sizes/normal_font_size = 42
+bbcode_enabled = true
+text = "Game by [url=https://wolfish.pl]Wolfish[/url]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+material = SubResource("ShaderMaterial_8gwij")
+layout_mode = 2
+texture = ExtResource("2_0ctdu")
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+shortcut = SubResource("Shortcut_kyhnv")
+shortcut_in_tooltip = false
+icon = ExtResource("2_2ckv8")
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CreditsLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+bbcode_enabled = true
+horizontal_alignment = 1
+
+[node name="SoundUI" parent="." instance=ExtResource("5_8gwij")]
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="focus_entered" from="PanelContainer/VBoxContainer/HBoxContainer/CloseButton" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/HBoxContainer/CloseButton" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/CloseButton" to="SoundUI" method="_on_action_cancelled"]

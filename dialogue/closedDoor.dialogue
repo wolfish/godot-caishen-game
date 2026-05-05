@@ -1,0 +1,13 @@
+~ bedroom
+if Globals.gameFinished:
+	=> foreverClosed
+This door is locked
+do Globals.endDialogue()
+=> END
+
+~ foreverClosed
+This door is locked
+And will never be opened
+This is the [shake]"Door of Disappointment"[/shake]\nIt looks like there is something interesting inside\nBut you will never get inside
+do Globals.endDialogue()
+=> END

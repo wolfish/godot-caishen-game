@@ -1,0 +1,83 @@
+[gd_scene load_steps=9 format=3 uid="uid://d26uv6i2224wt"]
+
+[ext_resource type="Script" uid="uid://ue7m7ahmxoax" path="res://scripts/splash.gd" id="1_5svwm"]
+[ext_resource type="PackedScene" uid="uid://dd0i5d4843vdr" path="res://scenes/game_logo.tscn" id="2_5svwm"]
+[ext_resource type="FontFile" uid="uid://eour5ykx8ye0" path="res://fonts/PixelifySans-Bold.ttf" id="4_r4d6w"]
+[ext_resource type="Shader" uid="uid://bykgly7873q0m" path="res://shaders/transition.gdshader" id="5_31efs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c8158"]
+shader = ExtResource("5_31efs")
+shader_parameter/progress = 0.0
+shader_parameter/diamondPixelSize = 20.0
+
+[sub_resource type="Animation" id="Animation_651hb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_r4d6w"]
+resource_name = "start_menu"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x1bu2"]
+_data = {
+&"RESET": SubResource("Animation_651hb"),
+&"start_menu": SubResource("Animation_r4d6w")
+}
+
+[node name="Splashscreen" type="CanvasLayer"]
+script = ExtResource("1_5svwm")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1153.0
+offset_bottom = 651.0
+color = Color(0, 0, 0, 1)
+
+[node name="GameLogo" parent="." instance=ExtResource("2_5svwm")]
+position = Vector2(241, 117)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = 337.0
+offset_top = 403.0
+offset_right = 855.0
+offset_bottom = 475.0
+theme_override_colors/default_color = Color(0.992157, 0.792157, 0.0509804, 1)
+theme_override_fonts/normal_font = ExtResource("4_r4d6w")
+theme_override_font_sizes/normal_font_size = 42
+bbcode_enabled = true
+text = "[pulse][wave]PRESS BUTTON TO START[/wave][/pulse]"
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_c8158")
+offset_right = 1157.0
+offset_bottom = 655.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_x1bu2")
+}
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

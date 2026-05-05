@@ -1,0 +1,390 @@
+[gd_scene load_steps=20 format=3 uid="uid://c2m02i1attri"]
+
+[ext_resource type="Script" uid="uid://bt54n15qrtpvd" path="res://scripts/gate.gd" id="1_iffko"]
+[ext_resource type="Shader" uid="uid://bvcthe18qp70y" path="res://shaders/crt.gdshader" id="2_c7vyn"]
+[ext_resource type="Texture2D" uid="uid://qpotm447m8a4" path="res://sprites/worldmap/ai_gate.png" id="2_iffko"]
+[ext_resource type="Texture2D" uid="uid://38cprxkmyngp" path="res://sprites/worldmap/ai_gate_light.png" id="3_ytsly"]
+[ext_resource type="Texture2D" uid="uid://b176p1xs2lgr3" path="res://sprites/boss/corona.png" id="4_cdwaa"]
+[ext_resource type="Texture2D" uid="uid://bwnl3k6ykfeds" path="res://sprites/worldmap/ai_gate_reader.png" id="5_c7vyn"]
+[ext_resource type="Texture2D" uid="uid://byv0b8su8dvna" path="res://sprites/worldmap/ai_gate_reader_light.png" id="6_jqs2g"]
+[ext_resource type="AudioStream" uid="uid://bjut2er0ffnlg" path="res://sound/effect/env/gate_loop.ogg" id="8_ytsly"]
+[ext_resource type="AudioStream" uid="uid://6gim86mcntf7" path="res://sound/effect/env/gate_open.wav" id="9_cdwaa"]
+[ext_resource type="AudioStream" uid="uid://h46tiusxfgbc" path="res://sound/effect/env/gate_knockback.wav" id="10_c7vyn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p2too"]
+shader = ExtResource("2_c7vyn")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.0
+shader_parameter/scanlines_width = 0.25
+shader_parameter/grille_opacity = 0.0
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = true
+shader_parameter/roll = true
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 0.0
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.05
+shader_parameter/noise_opacity = 0.0
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 1.0
+shader_parameter/aberration = 0.03
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = true
+shader_parameter/warp_amount = 0.0
+shader_parameter/clip_warp = true
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqvqh"]
+size = Vector2(40.0454, 33.0846)
+
+[sub_resource type="Animation" id="Animation_ytsly"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftLightSprite/PointLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightLightSprite/PointLight2D:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CardReader/CardReaderLightSprite/PointLight2D:energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_iffko"]
+resource_name = "light_pulse"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftLightSprite/PointLight2D:energy")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.5, 1.0, 1.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightLightSprite/PointLight2D:energy")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.5, 1.0, 1.5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CardReader/CardReaderLightSprite/PointLight2D:energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cdwaa"]
+_data = {
+&"RESET": SubResource("Animation_ytsly"),
+&"light_pulse": SubResource("Animation_iffko")
+}
+
+[sub_resource type="Animation" id="Animation_c7vyn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftLightSprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.215686, 0.105882, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LeftLightSprite/PointLight2D:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.215686, 0.105882, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RightLightSprite:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.215686, 0.105882, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RightLightSprite/PointLight2D:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.215686, 0.105882, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CardReader/CardReaderLightSprite/PointLight2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CardReader/CardReaderLightSprite:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.662745, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cdwaa"]
+resource_name = "open_gate"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftLightSprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.215686, 0.105882, 1), Color(0.258824, 1, 0.105882, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LeftLightSprite/PointLight2D:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.215686, 0.105882, 1), Color(0.258824, 1, 0.105882, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RightLightSprite:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.215686, 0.105882, 1), Color(0.258824, 1, 0.105882, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RightLightSprite/PointLight2D:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.215686, 0.105882, 1), Color(0.258824, 1, 0.105882, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CardReader/CardReaderLightSprite/PointLight2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CardReader/CardReaderLightSprite:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.662745, 0, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jqs2g"]
+_data = {
+&"RESET": SubResource("Animation_c7vyn"),
+&"open_gate": SubResource("Animation_cdwaa")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c7vyn"]
+radius = 28.0179
+
+[node name="Gate" type="Node2D"]
+z_index = 1
+script = ExtResource("1_iffko")
+bounceForce = 150.0
+
+[node name="Forcefield" type="StaticBody2D" parent="."]
+rotation = 0.0349066
+
+[node name="ColorRect" type="ColorRect" parent="Forcefield"]
+material = SubResource("ShaderMaterial_p2too")
+offset_left = -16.0
+offset_top = -17.0
+offset_right = 16.0
+offset_bottom = 17.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Forcefield"]
+position = Vector2(0.999392, -0.377547)
+shape = SubResource("RectangleShape2D_rqvqh")
+
+[node name="GateSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_iffko")
+
+[node name="LeftLightSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 0.215686, 0.105882, 1)
+position = Vector2(-13, -23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ytsly")
+
+[node name="PointLight2D" type="PointLight2D" parent="LeftLightSprite"]
+color = Color(1, 0.215686, 0.105882, 1)
+energy = 1.5
+texture = ExtResource("4_cdwaa")
+
+[node name="RightLightSprite" type="Sprite2D" parent="."]
+modulate = Color(1, 0.215686, 0.105882, 1)
+position = Vector2(13, -23)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_ytsly")
+
+[node name="PointLight2D" type="PointLight2D" parent="RightLightSprite"]
+color = Color(1, 0.215686, 0.105882, 1)
+energy = 1.5
+texture = ExtResource("4_cdwaa")
+
+[node name="CardReader" type="Sprite2D" parent="."]
+position = Vector2(21, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_c7vyn")
+
+[node name="CardReaderLightSprite" type="Sprite2D" parent="CardReader"]
+modulate = Color(1, 0.662745, 0, 1)
+position = Vector2(0, -2)
+texture = ExtResource("6_jqs2g")
+
+[node name="PointLight2D" type="PointLight2D" parent="CardReader/CardReaderLightSprite"]
+color = Color(1, 0.662745, 0, 1)
+texture = ExtResource("4_cdwaa")
+
+[node name="LightPulseAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_cdwaa")
+}
+autoplay = "light_pulse"
+
+[node name="GateOpenAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_jqs2g")
+}
+
+[node name="GateHumEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_ytsly")
+volume_db = 8.0
+autoplay = true
+max_distance = 100.0
+bus = &"Effect"
+
+[node name="GateOpenEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_cdwaa")
+volume_db = 12.0
+max_distance = 100.0
+bus = &"Effect"
+
+[node name="ForcefieldArea" type="Area2D" parent="."]
+rotation = 0.0349066
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ForcefieldArea"]
+position = Vector2(0.99939, -0.0348995)
+shape = SubResource("RectangleShape2D_rqvqh")
+
+[node name="GateKnockbackEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_c7vyn")
+volume_db = 8.0
+max_distance = 200.0
+bus = &"Effect"
+
+[node name="GateInteraction" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GateInteraction"]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_c7vyn")
+
+[connection signal="animation_finished" from="GateOpenAnimation" to="." method="_on_gate_open_animation_finished"]
+[connection signal="body_entered" from="ForcefieldArea" to="." method="_on_forcefield_area_body_entered"]
+[connection signal="body_entered" from="GateInteraction" to="." method="_on_gate_interaction_body_entered"]
+[connection signal="body_exited" from="GateInteraction" to="." method="_on_gate_interaction_body_exited"]

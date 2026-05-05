@@ -1,0 +1,236 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/wooden_house.gd" id="1_2vxmu"]
+[ext_resource type="PackedScene" path="res://scenes/wooden_house_interior.tscn" id="1_ug2mm"]
+[ext_resource type="PackedScene" path="res://scenes/player_map.tscn" id="2_c7fwv"]
+[ext_resource type="PackedScene" path="res://scenes/action_prompt.tscn" id="3_11rcm"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_2vxmu"]
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="6_uthkf"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="7_025sg"]
+[ext_resource type="AudioStream" path="res://sound/effect/env/gold_pickup.ogg" id="9_worfl"]
+[ext_resource type="AudioStream" path="res://sound/effect/env/door_closed.ogg" id="10_auy7j"]
+[ext_resource type="PackedScene" path="res://scenes/cpu_boss.tscn" id="12_gksww"]
+[ext_resource type="AudioStream" path="res://sound/effect/npc/squish.ogg" id="14_jm6c5"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_025sg"]
+a = Vector2(0, 114)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_025sg"]
+vertices = PackedVector2Array(375, 102.922, 11.1875, 100.07, 11.8203, 66.25, 48.1016, 63.3906, 375, 24.0312, 81.0703, 48.4766, 83.9531, 36, 106.492, 36, 51.0703, 50.4766, 113.5, 24.9766)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 0, 3, 5), PackedInt32Array(5, 6, 7), PackedInt32Array(3, 8, 5), PackedInt32Array(4, 5, 7), PackedInt32Array(4, 7, 9)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(385, 113, 385, 14, 108, 15, 101, 26, 76, 26, 73, 39, 43, 41, 40, 54, 2, 57, 1, 110)])
+
+[node name="WoodenHouse" type="Node2D"]
+script = ExtResource("1_2vxmu")
+
+[node name="WoodenHouseInterior" parent="." instance=ExtResource("1_ug2mm")]
+
+[node name="DoorLivingroom" parent="." instance=ExtResource("4_2vxmu")]
+position = Vector2(312, 141)
+ID = 2
+sprite = 1
+
+[node name="LivingroomEnterMarker" type="Marker2D" parent="."]
+position = Vector2(310, 91)
+
+[node name="LivingroomExitMarker" type="Marker2D" parent="."]
+position = Vector2(312, 170)
+
+[node name="DoorLivingroomExit" parent="." instance=ExtResource("4_2vxmu")]
+position = Vector2(312, 115)
+ID = 3
+sprite = 2
+enterance = 0
+
+[node name="DoorBedroomEnter" parent="." instance=ExtResource("4_2vxmu")]
+position = Vector2(152, 115)
+ID = 4
+sprite = 2
+enterance = 0
+
+[node name="DoorExit" parent="." instance=ExtResource("4_2vxmu")]
+position = Vector2(312, 211)
+ID = 1
+sprite = 2
+enterance = 0
+
+[node name="PlayerMap" parent="." instance=ExtResource("2_c7fwv")]
+position = Vector2(313, 183)
+
+[node name="DoorAction" parent="PlayerMap" instance=ExtResource("3_11rcm")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+actionText = "ENTER"
+actionType = 1
+
+[node name="ActionPrompt" parent="PlayerMap" instance=ExtResource("3_11rcm")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+
+[node name="PauseMenu" parent="PlayerMap" instance=ExtResource("7_025sg")]
+visible = false
+
+[node name="EnvironmentAction" parent="PlayerMap" instance=ExtResource("3_11rcm")]
+offset = Vector2(200, 520)
+scale = Vector2(3, 3)
+transform = Transform2D(3, 0, 0, 3, 200, 520)
+actionText = "OPEN"
+actionType = 2
+
+[node name="NPCExchanger" parent="." node_paths=PackedStringArray("epilogueGoldMarker", "epilogueMayorMarker", "epilogueExitMarker") instance=ExtResource("6_uthkf")]
+position = Vector2(152, 29)
+ID = 6
+NPCName = "Mayor"
+NPCSprite = "exchanger"
+NPCDialogue = "mayor"
+epilogueGoldMarker = NodePath("../GoldEpilogueMarker")
+epilogueMayorMarker = NodePath("../MayorEpilogueMarker")
+epilogueExitMarker = NodePath("../LivingroomExitMarker")
+dialogueRadius = 40.0
+
+[node name="GoldArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoldArea"]
+position = Vector2(63, 9)
+shape = SubResource("SegmentShape2D_025sg")
+
+[node name="GoldMarker" type="Marker2D" parent="."]
+position = Vector2(96, 81)
+
+[node name="MayorEpilogueMarker" type="Marker2D" parent="."]
+position = Vector2(70, 85)
+
+[node name="PlayerEpilogueMarker" type="Marker2D" parent="."]
+position = Vector2(150, 67)
+
+[node name="NPCParish" parent="." instance=ExtResource("6_uthkf")]
+visible = false
+position = Vector2(123, 66)
+NPCName = "Parish"
+NPCSprite = "parish_side"
+NPCDialogue = "parish"
+NPCDialoguePart = "epilogue"
+disabledNPC = true
+dialogueRadius = 15.0
+
+[node name="NPCWoodsman" parent="." instance=ExtResource("6_uthkf")]
+visible = false
+position = Vector2(222, 28)
+ID = 1
+NPCName = "Woodsman"
+NPCSprite = "hat"
+NPCDialogue = "woodsman"
+NPCDialoguePart = "epilogue"
+disabledNPC = true
+dialogueRadius = 15.0
+
+[node name="NPCOrchard" parent="." instance=ExtResource("6_uthkf")]
+visible = false
+position = Vector2(201, 66)
+ID = 8
+NPCName = "Caretaker"
+NPCSprite = "orchard"
+NPCDialogue = "orchard"
+NPCDialoguePart = "epilogue"
+disabledNPC = true
+orchardDisable = true
+dialogueRadius = 15.0
+
+[node name="NPCPirate" parent="." instance=ExtResource("6_uthkf")]
+visible = false
+position = Vector2(263, 28)
+ID = 9
+NPCName = "Pirate"
+NPCSprite = "pirate"
+NPCDialogue = "pirate"
+NPCDialoguePart = "epilogue"
+disabledNPC = true
+dialogueRadius = 15.0
+
+[node name="EpilogueCamera" type="Camera2D" parent="."]
+position = Vector2(144, 70)
+zoom = Vector2(4, 4)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_025sg")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="NavigationRegion2D"]
+vertices = PackedVector2Array(114, 29, 112, 54, 191, 55, 191, 24, 113, 24)
+
+[node name="NavigationObstacle2D2" type="NavigationObstacle2D" parent="NavigationRegion2D"]
+vertices = PackedVector2Array(313, 71, 312, 41, 343, 41, 344, 71)
+
+[node name="NavigationObstacle2D3" type="NavigationObstacle2D" parent="NavigationRegion2D"]
+vertices = PackedVector2Array(291, 64, 302, 64, 302, 55, 292, 53)
+
+[node name="NavigationObstacle2D4" type="NavigationObstacle2D" parent="NavigationRegion2D"]
+vertices = PackedVector2Array(355, 64, 365, 64, 365, 55, 355, 54)
+
+[node name="GoldEpilogueMarker" type="Marker2D" parent="."]
+position = Vector2(40, 86)
+
+[node name="GoldPickupSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_worfl")
+volume_db = 8.0
+pitch_scale = 0.8
+bus = &"Effect"
+
+[node name="DoorClosedEpilogue" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_auy7j")
+volume_db = 8.0
+pitch_scale = 0.5
+bus = &"Effect"
+
+[node name="CPUBoss" parent="." node_paths=PackedStringArray("dropMarker") instance=ExtResource("12_gksww")]
+position = Vector2(16, -195)
+scale = Vector2(0.08, 0.08)
+caveReady = true
+dropMarker = NodePath("../CPUDropMarker")
+
+[node name="CPUDropMarker" type="Marker2D" parent="."]
+position = Vector2(13, 65)
+
+[node name="SplashEffect" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_jm6c5")
+volume_db = 24.0
+bus = &"Effect"
+
+[connection signal="doorActionAreaEntered" from="DoorLivingroom" to="PlayerMap/DoorAction" method="_on_door_action_area_entered"]
+[connection signal="doorActionAreaExited" from="DoorLivingroom" to="PlayerMap/DoorAction" method="_on_door_action_area_exited"]
+[connection signal="doorActionAreaEntered" from="DoorLivingroomExit" to="PlayerMap/DoorAction" method="_on_door_action_area_entered"]
+[connection signal="doorActionAreaExited" from="DoorLivingroomExit" to="PlayerMap/DoorAction" method="_on_door_action_area_exited"]
+[connection signal="doorActionAreaEntered" from="DoorBedroomEnter" to="PlayerMap/DoorAction" method="_on_door_action_area_entered"]
+[connection signal="doorActionAreaExited" from="DoorBedroomEnter" to="PlayerMap/DoorAction" method="_on_door_action_area_exited"]
+[connection signal="doorActionAreaEntered" from="DoorExit" to="PlayerMap/DoorAction" method="_on_door_action_area_entered"]
+[connection signal="doorActionAreaExited" from="DoorExit" to="PlayerMap/DoorAction" method="_on_door_action_area_exited"]
+[connection signal="input_event" from="PlayerMap" to="PlayerMap" method="on_input_event"]
+[connection signal="transitionFinished" from="PlayerMap" to="." method="_on_player_map_transition_finished"]
+[connection signal="enterAction" from="PlayerMap/DoorAction" to="." method="_on_door_action_enter_action"]
+[connection signal="enterAction" from="PlayerMap/DoorAction" to="DoorLivingroom" method="_on_prompt_enter_action"]
+[connection signal="enterAction" from="PlayerMap/DoorAction" to="DoorLivingroomExit" method="_on_prompt_enter_action"]
+[connection signal="enterAction" from="PlayerMap/DoorAction" to="DoorBedroomEnter" method="_on_prompt_enter_action"]
+[connection signal="enterAction" from="PlayerMap/DoorAction" to="DoorExit" method="_on_prompt_enter_action"]
+[connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="NPCExchanger" method="_on_action_prompt_dialog_action"]
+[connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="NPCParish" method="_on_action_prompt_dialog_action"]
+[connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="NPCWoodsman" method="_on_action_prompt_dialog_action"]
+[connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="NPCOrchard" method="_on_action_prompt_dialog_action"]
+[connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="NPCPirate" method="_on_action_prompt_dialog_action"]
+[connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="CPUBoss" method="_on_action_prompt_dialog_action"]
+[connection signal="interactAction" from="PlayerMap/EnvironmentAction" to="." method="_on_prompt_interact_action"]
+[connection signal="interactAction" from="PlayerMap/EnvironmentAction" to="PlayerMap" method="_on_prompt_interact_action"]
+[connection signal="NPCActionAreaEntered" from="NPCExchanger" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_entered"]
+[connection signal="NPCActionAreaExit" from="NPCExchanger" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_exit"]
+[connection signal="body_entered" from="GoldArea" to="." method="_on_gold_area_body_entered"]
+[connection signal="NPCActionAreaEntered" from="NPCParish" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_entered"]
+[connection signal="NPCActionAreaExit" from="NPCParish" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_exit"]
+[connection signal="NPCActionAreaEntered" from="NPCWoodsman" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_entered"]
+[connection signal="NPCActionAreaExit" from="NPCWoodsman" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_exit"]
+[connection signal="NPCActionAreaEntered" from="NPCOrchard" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_entered"]
+[connection signal="NPCActionAreaExit" from="NPCOrchard" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_exit"]
+[connection signal="NPCActionAreaEntered" from="NPCPirate" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_entered"]
+[connection signal="NPCActionAreaExit" from="NPCPirate" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_exit"]
+[connection signal="CPUDialogueAreaEnter" from="CPUBoss" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_entered"]
+[connection signal="CPUDialogueAreaExit" from="CPUBoss" to="PlayerMap/ActionPrompt" method="_on_cpu_boss_cpu_dialogue_area_exit"]
+[connection signal="dropFinished" from="CPUBoss" to="." method="_on_cpu_boss_drop_finished"]

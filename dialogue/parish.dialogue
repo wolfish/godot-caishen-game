@@ -1,0 +1,142 @@
+~ start
+if Globals.dialogueTopic['parish.finalEnding']:
+	=> finalEnding
+if Globals.cpuKilled or Globals.cpuSpared:
+	=> ending
+if Globals.dialogueTopic["parish.intro"]:
+	=> questions
+if Globals.screenController:
+	<To skip typing dialogue touch screen>\n<To select dialogue option press it on screen>
+elif Globals.controllerEnabled:
+	<To skip typing dialogue press [img]res://sprites/ui/controller/button_a_icon.png[/img]>\n<To select dialogue option press [img]res://sprites/ui/controller/button_x_icon.png[/img]>
+else:
+	<To skip typing dialogue press [img]res://sprites/ui/key_space.png[/img]>\n<To select dialogue option press [img]res://sprites/ui/key_e.png[/img]>\n<You can also use the mouse in dialogues>
+if Globals.allowSkipIntro:
+	Parish: [shake]Welcome [shine]Caishen[/shine]![/shake] Thank you for coming so quickly!
+	- Let's cut to the chase, I know what to do!
+		Parish: Oh... Of course! If you have any questions I'll be here, good luck!
+		set Globals.dialogueTopic["parish.intro"] = true
+		do Globals.endDialogue()
+		=> END
+	- Of course, please continue
+		=> continueStart
+else:
+	Parish: [shake]Welcome [shine]Caishen[/shine]![/shake] Thank you for coming so quickly!
+	=> continueStart
+
+~ continueStart
+Parish: It was me who called for your help, because a great misfortune fell on us!
+Parish: Several months ago, our [color=red]Mayor[/color] brought an [shake]AI[/shake] model to the village
+Parish: It has immediately taken all jobs, and nobody could afford to pay rent any more, so we all lost our homes!
+Parish: The only home in the village belongs to [color=red]Mayor[/color], who is in cahoots with [shake]AI[/shake] and profits on our misfortune!
+Parish: Many of the villagers had to move out to look for jobs.\nThe last of us who stayed can barely make a living!
+Parish: Clearly a divine intervention is required!
+set Globals.dialogueTopic["parish.intro"] = true
+=> questions
+
+~ questions
+Parish: What do you want to know, [shine]Caishen[/shine]?
+- Where is that [shake]AI[/shake]? [if !Globals.gateKeyPicked]
+	Parish: It has hidden itself in a cave up north, where it is very cold.\nThere it has perfect conditions to work
+	Parish: We don't know what is going on in that cave.\nThey put up a big gate preventing anyone from entering, and only the [color=red]Mayor[/color] has access there
+	=> questions
+- Maybe I should just talk to the [color=red]Mayor[/color]? [if !Globals.dialogueTopic["parish.mayorTalked"]]
+	Parish: You can try, but it won't solve anything.\nThat man had sold his soul to artificial intelligence!
+	Parish: He only cares about money, not people!
+	=> questions
+- Do you know how I can open the gate up north? [if Globals.dialogueTopic["parish.mayorTalked"] and !Globals.gateOpen and !Globals.gateKeyPicked]
+	Parish: I'm afraid only [color=red]Mayor[/color] has access there and he won't let anyone in
+	Parish: You will need to find another way to open that gate
+	Parish: Maybe try helping people in the village, and you find a way?
+	=> questions
+- What kind of help do you need? [if !Globals.chestKey]
+	Parish: Look around our village, talk to people and try to help them
+	Parish: With your aid our financial situation will improve, and we could start to recover
+	set Globals.dialogueTopic["parish.questAsk"] = true
+	=> questions
+- What can I do for you? [if Globals.dialogueTopic["parish.questAsk"] and Globals.trashPicked != Globals.maxTrash]
+	Parish: I'm just a humble servant, I cannot see how others suffer
+	Parish: You will help me if you help the others, but if you insist, please clean the beach from all the trash
+	=> questions
+- [color=green]I cleaned the beach![/color] [if !Globals.dialogueTopic["parish.trashInformed"] and Globals.trashPicked >= Globals.maxTrash]
+	do Globals.grantAchievement(Globals.ACHIEVEMENTS.BEACH_CLEANER)
+	Parish: Thank you, [shine]Caishen[/shine]!
+	Parish: It's a small step towards improvement, but an important one
+	Parish: Now, please help others in the village!
+	do Globals.dialogueTopic["parish.trashInformed"] = true
+	=> questions
+- [color=green]I saved harvest in orchard![/color] [if !Globals.dialogueTopic['parish.orchardInformed'] and Globals.orchardSaved]
+	Parish: That's great news! Our village makes a lot of money on cherry exports!
+	Parish: And now we have at least some break from all that damn honking!
+	Parish: Great job, [shine]Caishen[/shine]!
+	set Globals.dialogueTopic['parish.orchardInformed'] = true
+	=> questions
+- [color=red]I couldn't save harvest in orchard[/color] [if !Globals.dialogueTopic['parish.orchardInformed'] and Globals.orchardFailed]
+	Parish: Oh no... Our village made a lot of money on cherry exports...
+	Parish: Now our financial situation will worsen even more...
+	Parish: Well, at least we have some break from all that damn honking!
+	set Globals.dialogueTopic['parish.orchardInformed'] = true
+	=> questions
+- [color=green]I opened the gate up north![/color] [if !Globals.dialogueTopic['parish.gateOpen'] and Globals.gateOpen]
+	Parish: Great! Now go up to the cave and finish this!
+	set Globals.dialogueTopic['parish.gateOpen'] = true
+	=> questions
+- [color=green]I have access card for the gate![/color] [if !Globals.dialogueTopic['parish.gateKey'] and Globals.gateKeyPicked]
+	Parish: Perfect! Finish your tasks in the village and go up north!
+	set Globals.dialogueTopic['parish.gateKey'] = true
+	=> questions
+- [color=green]I helped Pirate to raise his flag![/color] [if !Globals.dialogueTopic['parish.pirateTalked'] and Globals.pirateFlagDone]
+	Parish: Great! I know this man very well, it's a shame he decided to become a Pirate and leave the village
+	Parish: But if that is his true dream, then I wish him luck
+	set Globals.dialogueTopic['parish.pirateTalked'] = true
+	=> questions
+- [color=red]I couldn't help the Pirate[/color] [if !Globals.dialogueTopic['parish.pirateTalked'] and Globals.pirateFailed]
+	Parish: It's a shame, but he is a capable man, I'm sure he will be ok
+	Parish: Try to help the others
+	set Globals.dialogueTopic['parish.pirateTalked'] = true
+	=> questions
+- I got a key, which [color=red]Mayor[/color] threw into the sea [if !Globals.gateKeyPicked and Globals.chestKey]
+	Parish: Threw into the sea? Interesting...
+	Parish: Last night I saw [color=red]Mayor[/color] hiding a big chest in the forest to the east
+	Parish: Maybe you should look over there?
+	=> questions
+- Thank you, that's all
+	Parish: Come back to me if you have any questions, or if you manage to help somebody!
+	do Globals.endDialogue()
+	=> END
+do Globals.endDialogue()
+=> END
+
+~ ending
+Parish: You came back, [shine]Caishen[/shine]!\nThe earthquakes were felt throughout all the village!
+Parish: If you are here, that means you won!\nHow did it end?
+- [shake]AI[/shake] is dead, I have its RAM chip! [if Globals.cpuKilled]
+	=> cpuKilled
+- I spared [shake]AI[/shake]'s life, it's not harmful anymore [if Globals.cpuSpared]
+	=> cpuSpared
+=> END
+
+~ cpuKilled
+Parish: [wave]Praise you, [shine]Caishen[/shine]![/wave]
+Parish: Thanks to this RAM chip our village will recover from financial crisis!
+Parish: There is one thing left to do...
+=> finalEnding
+
+~ cpuSpared
+Parish: You are very merciful [shine]Caishen[/shine].\nBut are you sure it won't turn on us again?
+Parish: I'll trust your wisdom.\nThere is one thing left to do...
+=> finalEnding
+
+~ finalEnding
+Parish: [color=red]Mayor[/color] has to pay for his crimes!
+Parish: When you're ready, meet us in his house!\nI'll gather everyone there
+set Globals.dialogueTopic['parish.finalEnding'] = true
+do Globals.endDialogue()
+=> END
+
+~ epilogue
+Parish: Thank you again, for everything you did for us
+Parish: You can now go back to your rest, we will handle everything from now on
+Parish: Praise you, [shine]Caishen[/shine]!
+do Globals.endDialogue()
+=> END

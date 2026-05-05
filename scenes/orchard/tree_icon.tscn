@@ -1,0 +1,93 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/tree_icon.gd" id="1_wva3x"]
+[ext_resource type="Texture2D" path="res://sprites/orchard/tree_icon.png" id="2_6xjm6"]
+[ext_resource type="Shader" path="res://shaders/aura.gdshader" id="2_t8p5c"]
+[ext_resource type="AudioStream" path="res://sound/effect/orchard/tree_dead.wav" id="4_t8p5c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_77jon"]
+resource_local_to_scene = true
+shader = ExtResource("2_t8p5c")
+shader_parameter/maxLineWidth = 10.0
+shader_parameter/minLineWidth = 5.0
+shader_parameter/speed = 4.0
+shader_parameter/blockSize = 20.0
+shader_parameter/color = Color(0.384073, 0.748174, 1.15514e-06, 1)
+shader_parameter/tolerance = 0.1
+
+[sub_resource type="Animation" id="Animation_t8p5c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TreeDeadEffect:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_6xjm6"]
+resource_name = "blink"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TreeDeadEffect:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_77jon"]
+_data = {
+&"RESET": SubResource("Animation_t8p5c"),
+&"blink": SubResource("Animation_6xjm6")
+}
+
+[node name="TreeIcon" type="Node2D"]
+script = ExtResource("1_wva3x")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_77jon")
+texture = ExtResource("2_6xjm6")
+
+[node name="TreeIconAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_77jon")
+}
+
+[node name="TreeDeadEffect" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_t8p5c")
+bus = &"Effect"

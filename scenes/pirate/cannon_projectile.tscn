@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/cannon_projectile.gd" id="1_0mvfh"]
+[ext_resource type="Texture2D" path="res://sprites/pirate/cannon_projectile.png" id="1_1jai2"]
+[ext_resource type="Shader" path="res://shaders/fireball.gdshader" id="2_qgp6w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0mvfh"]
+shader = ExtResource("2_qgp6w")
+shader_parameter/fire_color = Color(1, 0.33, 0.068, 1)
+shader_parameter/fire_power_factor = 2.0
+shader_parameter/fire_intensity = 3.0
+shader_parameter/fire_start = 1.0
+shader_parameter/ball_size = 1.0
+shader_parameter/roughness = 0.675
+shader_parameter/detail = 6
+shader_parameter/scale = 4.0
+shader_parameter/lacunarity = 2.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qgp6w"]
+radius = 4.12311
+
+[node name="CannonProjectile" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_0mvfh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_1jai2")
+
+[node name="FireShader" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_0mvfh")
+offset_left = -35.0
+offset_top = -20.0
+offset_right = 5.0
+offset_bottom = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_qgp6w")

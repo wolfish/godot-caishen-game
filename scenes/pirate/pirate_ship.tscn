@@ -1,0 +1,125 @@
+[gd_scene load_steps=15 format=4]
+
+[ext_resource type="Texture2D" path="res://sprites/pirate/map_ship.png" id="1_qiwm2"]
+[ext_resource type="TileSet" path="res://sprites/worldmap/world_map.tres" id="2_5miot"]
+[ext_resource type="TileSet" path="res://sprites/worldmap/water.tres" id="3_txc7x"]
+[ext_resource type="Texture2D" path="res://sprites/pirate/map_flag.png" id="4_gbg6i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_welwb"]
+atlas = ExtResource("4_gbg6i")
+region = Rect2(0, 0, 25, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swe4x"]
+atlas = ExtResource("4_gbg6i")
+region = Rect2(25, 0, 25, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcwdh"]
+atlas = ExtResource("4_gbg6i")
+region = Rect2(50, 0, 25, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wds0"]
+atlas = ExtResource("4_gbg6i")
+region = Rect2(75, 0, 25, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkvuu"]
+atlas = ExtResource("4_gbg6i")
+region = Rect2(100, 0, 25, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bx60a"]
+atlas = ExtResource("4_gbg6i")
+region = Rect2(125, 0, 25, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h86hv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_welwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swe4x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcwdh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wds0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkvuu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bx60a")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_gbg6i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShipSprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_txc7x"]
+resource_name = "idle"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShipSprite:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0523599, 0.0, -0.0523599, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_welwb"]
+_data = {
+&"RESET": SubResource("Animation_gbg6i"),
+&"idle": SubResource("Animation_txc7x")
+}
+
+[node name="PirateShip" type="Node2D"]
+
+[node name="ShipSprite" type="Sprite2D" parent="."]
+z_index = 2
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_qiwm2")
+
+[node name="ShipFlagSprite" type="AnimatedSprite2D" parent="ShipSprite"]
+visible = false
+position = Vector2(-40, -127.5)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_h86hv")
+autoplay = "default"
+frame_progress = 0.145825
+
+[node name="ShipWaterTile" type="TileMapLayer" parent="."]
+z_index = 3
+tile_map_data = PackedByteArray("AAD8/wMAAAAPABMAAAD9/wMAAAAPABMAAAD+/wMAAAAPABMAAAD//wMAAAAPABMAAAAAAAMAAAAPABMAAAABAAMAAAAPABMAAAA=")
+tile_set = ExtResource("2_5miot")
+
+[node name="ShipWaterDecorTile" type="TileMapLayer" parent="ShipWaterTile"]
+z_index = 4
+tile_map_data = PackedByteArray("AAD9/wMAAQAVAA0AAAAAAAMAAQAVAA0AAAABAAMAAQAVAA0AAAD//wMAAQAWAA0AAAD+/wMAAQAWAA0AAAD8/wMAAQAWAA0AAAA=")
+tile_set = ExtResource("3_txc7x")
+
+[node name="ShipAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_welwb")
+}
+autoplay = "idle"

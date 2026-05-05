@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="1_brkkq"]
+
+[resource]
+shader = ExtResource("1_brkkq")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 0.5
+shader_parameter/intensityY = 0.5
+shader_parameter/seed = 42.0

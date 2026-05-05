@@ -1,0 +1,109 @@
+~ start
+if Globals.orchardSaved:
+	=> orchardSaved
+if Globals.orchardFailed:
+	=> orchardFailed
+if Globals.orchardTalked:
+	Caretaker: [shake]What now?![/shake]
+	=> talk
+else:
+	set Globals.orchardTalked = true
+	Caretaker: Why are you interrupting me?!
+	Caretaker: Can't you see I'm trying to scare all those birds?! No time to talk!
+	Caretaker: I lost my house because of that [shake]AI[/shake], I won't lose my cherry orchard to the birds!
+	=> talk
+
+~ talk
+- Can I help?
+	Caretaker: You wanna help? Then grab an airhorn and start honking on those damn birds!
+	Caretaker: Do you need me to explain it to you, or will you manage it yourself?
+	- Please explain
+		=> explain
+	- I'll manage
+		do Globals.playerInstance.get_node('OrchardHUD').showAll()
+		=> beforeStart
+- Sorry, I'll go away
+	Caretaker: They're gonna eat all my cherries if I stop!
+	do Globals.endDialogue()
+	=> END
+do Globals.endDialogue()
+=> END
+
+
+~ explain
+do Globals.playerInstance.get_node('OrchardHUD').get_node('HUDAnimation').play('show_clock')
+Caretaker: You need to protect trees in the orchard for 2 minutes
+Caretaker: You run from tree to tree honking on birds to scare them away
+Caretaker: Birds are scared of the horn only when they sit on trees, during flight they are too busy
+Caretaker: Those damn birds will come back after a few seconds so you have to keep scaring them away!
+do Globals.playerInstance.get_node('OrchardHUD').presentGood()
+do Globals.playerInstance.get_node('OrchardHUD').get_node('HUDAnimation').play('show_icons')
+Caretaker: There are 8 trees in the orchard, try to keep their status in green by scaring away all the birds from each tree
+do Globals.playerInstance.get_node('OrchardHUD').presentBad()
+Caretaker: When birds are close to eating all cherries from a tree, its status will change to red
+do Globals.playerInstance.get_node('OrchardHUD').presentDead()
+Caretaker: If you leave even one bird on a tree, eventually it will eat all cherries and harvest from that tree will be lost
+do Globals.playerInstance.get_node('OrchardHUD').presentMedium()
+Caretaker: Right now every tree status is yellow, the birds are eating cherries, but harvests are still big enough
+Caretaker: Which icon is from which tree? You have to figure it out yourself by running around the orchard looking for birds!\nIcons only indicate that there are trees that need attention
+Caretaker: For me to make a living at least 3 trees need to survive, of course the more trees survive, the better
+Caretaker: Did you understand everything?
+- I did
+	=> beforeStart
+- No, please repeat
+	=> explainAgain
+=> END
+
+
+~ explainAgain
+do Globals.playerInstance.get_node('OrchardHUD').resetVisibility()
+Caretaker: Yeah, you didn't strike me as a bright one... Listen again
+=> explain
+
+
+~ beforeStart
+Caretaker: So, [shake]ARE YOU READY?[/shake]
+- [shake]YES![/shake]
+	set Globals.orchardInProgress = true
+	do Globals.orchardActionStarted.emit()
+	do Globals.endDialogue()
+- No, I changed my mind
+	do Globals.playerInstance.get_node('OrchardHUD').resetVisibility()
+	Caretaker: [shake]What?![/shake] You will pay me for all the cherries birds ate while we talked!
+	do Globals.endDialogue()
+	=> END
+=> END
+
+
+~ orchardSaved
+Caretaker: At last, some break from those damn birds
+Caretaker: Thank you for your help, I can rest for a while, but tomorrow early morning I will sound the airhorn again
+Caretaker: That is my destiny
+do Globals.endDialogue()
+=> END!
+
+~ orchardFailed
+Caretaker: [wave]WHAT HAVE YOU DONE?![/wave] They ate all my cherries!
+Caretaker: How will I make a living now?!\nGo away!
+do Globals.endDialogue()
+=> END!
+
+~ epilogue
+if Globals.cpuKilled:
+	Caretaker: Finally, we got rid of him
+if Globals.cpuSpared:
+	Caretaker: Squeezed him like a cherry!
+	Caretaker: He deserved that! Now maybe the [shake]AI[/shake] will finally get rid of all those birds!
+if Globals.orchardSaved:
+	Caretaker: Thanks to your aid, my orchard is safe
+	Caretaker: Thank you again!
+	do Globals.endDialogue()
+	=> END
+if Globals.orchardFailed:
+	Caretaker: Fortunately, you are going away too
+	Caretaker: You are not cut out for work in an orchard
+	Caretaker: Goodbye and hopefully we will not see each other again!
+	do Globals.endDialogue()
+	=> END
+do Globals.endDialogue()
+=> END

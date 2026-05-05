@@ -1,0 +1,82 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/wall_lamp.gd" id="1_0asfw"]
+[ext_resource type="Texture2D" path="res://sprites/boss/wall_lamp.png" id="2_7o12q"]
+[ext_resource type="Texture2D" path="res://sprites/boss/corona.png" id="3_7o12q"]
+[ext_resource type="AudioStream" path="res://sound/effect/boss/metal_button_press2.wav" id="4_syeiu"]
+[ext_resource type="AudioStream" path="res://sound/effect/boss/flicker.ogg" id="5_7o12q"]
+
+[sub_resource type="Animation" id="Animation_7o12q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LampSprite/LampLight:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_0asfw"]
+resource_name = "dim"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LampSprite/LampLight:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jres3"]
+_data = {
+&"RESET": SubResource("Animation_7o12q"),
+&"dim": SubResource("Animation_0asfw")
+}
+
+[node name="WallLamp" type="Node2D"]
+script = ExtResource("1_0asfw")
+
+[node name="LampSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_7o12q")
+
+[node name="LampLight" type="PointLight2D" parent="LampSprite"]
+visible = false
+position = Vector2(-1.5, -1)
+scale = Vector2(1.02344, 1)
+color = Color(1.5, 1.5, 0, 1)
+shadow_enabled = true
+texture = ExtResource("3_7o12q")
+texture_scale = 2.0
+
+[node name="SwitchSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_syeiu")
+max_distance = 200.0
+bus = &"Cave"
+
+[node name="FlickerSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_7o12q")
+volume_db = 2.0
+max_distance = 200.0
+bus = &"Cave"
+
+[node name="FlickerTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_jres3")
+}
+autoplay = "dim"
+
+[connection signal="timeout" from="FlickerTimer" to="." method="_on_flicker_timer_timeout"]

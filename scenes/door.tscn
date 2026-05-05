@@ -1,0 +1,43 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1_hpvv5"]
+[ext_resource type="Texture2D" path="res://sprites/interior/door_external.png" id="2_83dcw"]
+[ext_resource type="PackedScene" path="res://balloon/balloon.tscn" id="3_83dcw"]
+[ext_resource type="AudioStream" path="res://sound/effect/env/door_open.ogg" id="3_la1wf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdjg"]
+size = Vector2(16, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_la1wf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_la1wf"]
+radius = 60.208
+
+[node name="Door" type="StaticBody2D"]
+script = ExtResource("1_hpvv5")
+sprite = 3
+enterance = 1
+
+[node name="DoorSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_83dcw")
+
+[node name="DoorCollission" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_uvdjg")
+
+[node name="DoorActionArea" type="Area2D" parent="."]
+
+[node name="DoorActionCollission" type="CollisionShape2D" parent="DoorActionArea"]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_la1wf")
+
+[node name="PirateActionCollission" type="CollisionShape2D" parent="DoorActionArea"]
+shape = SubResource("CircleShape2D_la1wf")
+disabled = true
+
+[node name="DoorPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_la1wf")
+
+[node name="DoorDialogue" parent="." instance=ExtResource("3_83dcw")]
+
+[connection signal="body_entered" from="DoorActionArea" to="." method="_on_door_action_area_body_entered"]
+[connection signal="body_exited" from="DoorActionArea" to="." method="_on_door_action_area_body_exited"]

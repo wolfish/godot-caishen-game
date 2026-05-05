@@ -1,0 +1,406 @@
+[gd_scene load_steps=37 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc.gd" id="1_hwkja"]
+[ext_resource type="Texture2D" path="res://sprites/npc/hat1.png" id="1_tl2vt"]
+[ext_resource type="Texture2D" path="res://sprites/npc/hat2.png" id="2_hwkja"]
+[ext_resource type="Texture2D" path="res://sprites/npc/exchanger1.png" id="2_nyaq3"]
+[ext_resource type="Texture2D" path="res://sprites/npc/master1.png" id="3_0tygy"]
+[ext_resource type="Texture2D" path="res://sprites/npc/exchanger2.png" id="3_yf2ql"]
+[ext_resource type="Texture2D" path="res://sprites/npc/master2.png" id="4_sptji"]
+[ext_resource type="PackedScene" path="res://balloon/balloon.tscn" id="8_0tygy"]
+[ext_resource type="Texture2D" path="res://sprites/npc/mayor_side1.png" id="8_ewlk4"]
+[ext_resource type="Texture2D" path="res://sprites/npc/mayor_side2.png" id="9_bw2c7"]
+[ext_resource type="Texture2D" path="res://sprites/npc/mayor_walk.png" id="10_gc4mq"]
+[ext_resource type="Texture2D" path="res://sprites/npc/orchard_idle1.png" id="10_pvipr"]
+[ext_resource type="Texture2D" path="res://sprites/npc/orchard_idle2.png" id="11_n0klm"]
+[ext_resource type="Texture2D" path="res://sprites/npc/orchard_walk.png" id="12_n0klm"]
+[ext_resource type="Texture2D" path="res://sprites/npc/parish_ram.png" id="15_bw2c7"]
+[ext_resource type="Texture2D" path="res://sprites/npc/parish_side1.png" id="15_gc4mq"]
+[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="15_yf2ql"]
+[ext_resource type="Texture2D" path="res://sprites/npc/parish_side2.png" id="16_2gr28"]
+[ext_resource type="Texture2D" path="res://sprites/npc/pirate1.png" id="19_15fp6"]
+[ext_resource type="AudioStream" path="res://sound/effect/orchard/horn.ogg" id="19_u2tho"]
+[ext_resource type="Texture2D" path="res://sprites/npc/pirate2.png" id="20_bll4x"]
+[ext_resource type="AudioStream" path="res://sound/effect/boss/blink.wav" id="26_2gr28"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gr28"]
+atlas = ExtResource("10_gc4mq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkdcp"]
+atlas = ExtResource("10_gc4mq")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15fp6"]
+atlas = ExtResource("10_gc4mq")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2tho"]
+atlas = ExtResource("12_n0klm")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca6vw"]
+atlas = ExtResource("12_n0klm")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8u8m"]
+atlas = ExtResource("12_n0klm")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gl1un"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nyaq3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_yf2ql")
+}],
+"loop": true,
+"name": &"exchanger",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nyaq3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_yf2ql")
+}],
+"loop": true,
+"name": &"exchanger_talk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tl2vt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_hwkja")
+}],
+"loop": true,
+"name": &"hat",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tl2vt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_hwkja")
+}],
+"loop": true,
+"name": &"hat_talk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0tygy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sptji")
+}],
+"loop": true,
+"name": &"master",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0tygy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sptji")
+}],
+"loop": true,
+"name": &"master_talk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_ewlk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_bw2c7")
+}],
+"loop": true,
+"name": &"mayor_side",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_ewlk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_bw2c7")
+}],
+"loop": true,
+"name": &"mayor_side_talk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gr28")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkdcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15fp6")
+}],
+"loop": true,
+"name": &"mayor_walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_pvipr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_n0klm")
+}],
+"loop": true,
+"name": &"orchard",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_pvipr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_n0klm")
+}],
+"loop": true,
+"name": &"orchard_talk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2tho")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca6vw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8u8m")
+}],
+"loop": true,
+"name": &"orchard_walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_bw2c7")
+}],
+"loop": true,
+"name": &"parish_ram",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_gc4mq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2gr28")
+}],
+"loop": true,
+"name": &"parish_side",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_gc4mq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2gr28")
+}],
+"loop": true,
+"name": &"parish_side_talk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_15fp6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_bll4x")
+}],
+"loop": true,
+"name": &"pirate",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_15fp6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_bll4x")
+}],
+"loop": true,
+"name": &"pirate_talk",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wuru7"]
+radius = 5.0
+height = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0tygy"]
+radius = 20.0
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_8gbmn"]
+polygon = PackedVector2Array(-6, 7, -6, -5, -4, -7, 4, -7, 6, -5, 6, 7)
+
+[sub_resource type="Animation" id="Animation_8gbmn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NPCLabelLayer/NPCLabel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPCLabelLayer/NPCLabel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pvipr"]
+resource_name = "lable_fade_in"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NPCLabelLayer/NPCLabel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPCLabelLayer/NPCLabel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_n0klm"]
+resource_name = "label_fade_out"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NPCLabelLayer/NPCLabel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPCLabelLayer/NPCLabel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u2tho"]
+_data = {
+&"RESET": SubResource("Animation_8gbmn"),
+&"label_fade_in": SubResource("Animation_pvipr"),
+&"label_fade_out": SubResource("Animation_n0klm")
+}
+
+[node name="NPC" type="AnimatableBody2D"]
+script = ExtResource("1_hwkja")
+
+[node name="NPCSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_gl1un")
+animation = &"pirate_talk"
+autoplay = "master"
+
+[node name="NPCCollission" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_wuru7")
+
+[node name="NPCBalloon" parent="." instance=ExtResource("8_0tygy")]
+visible = false
+next_action = &"dialogue_next"
+skip_action = &"dialogue_skip"
+
+[node name="NPCDialogueArea" type="Area2D" parent="."]
+
+[node name="NPCDialogueCollission" type="CollisionShape2D" parent="NPCDialogueArea"]
+shape = SubResource("CircleShape2D_0tygy")
+
+[node name="NPCOccluder" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_8gbmn")
+
+[node name="NPCAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_u2tho")
+}
+
+[node name="NPCLabelLayer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="NPCLabel" type="RichTextLabel" parent="NPCLabelLayer"]
+modulate = Color(1, 1, 1, 0)
+z_index = 99
+z_as_relative = false
+clip_contents = false
+layout_mode = 0
+offset_left = -49.0
+offset_top = -30.0
+offset_right = 52.0
+offset_bottom = -10.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("15_yf2ql")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[wave freq=8 amp=12][center]NAME[/center][/wave]"
+
+[node name="Honk" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_u2tho")
+volume_db = 8.0
+max_distance = 200.0
+bus = &"Effect"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="Blink" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("26_2gr28")
+volume_db = 8.0
+bus = &"Effect"
+
+[connection signal="body_entered" from="NPCDialogueArea" to="." method="_on_npc_dialogue_area_body_entered"]
+[connection signal="body_exited" from="NPCDialogueArea" to="." method="_on_npc_dialogue_area_body_exited"]

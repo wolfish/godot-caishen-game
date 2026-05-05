@@ -1,0 +1,143 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/pirate/ladder2.png" id="1_alnhg"]
+[ext_resource type="Script" path="res://scripts/ladder.gd" id="1_eo787"]
+[ext_resource type="Texture2D" path="res://sprites/pirate/ladder1.png" id="2_dmf3m"]
+[ext_resource type="Texture2D" path="res://sprites/pirate/ladder3.png" id="3_eo787"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7pxxg"]
+size = Vector2(20, 4)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_3tbjj"]
+a = Vector2(1, -11)
+b = Vector2(1, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area_top"]
+size = Vector2(20, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area_mid"]
+size = Vector2(20, 26)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_hf7o0"]
+b = Vector2(0, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area_low"]
+size = Vector2(20, 67)
+
+[node name="Ladder" type="Node2D"]
+script = ExtResource("1_eo787")
+
+[node name="LadderStaticConnector" type="StaticBody2D" parent="."]
+position = Vector2(0, 4)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderStaticConnector"]
+position = Vector2(0, -19)
+shape = SubResource("RectangleShape2D_7pxxg")
+
+[node name="PinJoint2D5" type="PinJoint2D" parent="."]
+position = Vector2(8, -13)
+node_a = NodePath("../LadderStaticConnector")
+node_b = NodePath("../LadderTop")
+
+[node name="PinJoint2D6" type="PinJoint2D" parent="."]
+position = Vector2(-8, -13)
+node_a = NodePath("../LadderStaticConnector")
+node_b = NodePath("../LadderTop")
+
+[node name="LadderTop" type="RigidBody2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="LadderTop"]
+texture = ExtResource("1_alnhg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderTop"]
+position = Vector2(7, -3)
+shape = SubResource("SegmentShape2D_3tbjj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LadderTop"]
+position = Vector2(-9, -3)
+shape = SubResource("SegmentShape2D_3tbjj")
+
+[node name="LadderArea" type="Area2D" parent="LadderTop"]
+collision_layer = 0
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="LadderTop/LadderArea"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_area_top")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="."]
+position = Vector2(-8, 11)
+node_a = NodePath("../LadderTop")
+node_b = NodePath("../LadderMid")
+softness = 1.0
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="."]
+position = Vector2(8, 11)
+node_a = NodePath("../LadderTop")
+node_b = NodePath("../LadderMid")
+softness = 1.0
+
+[node name="LadderMid" type="RigidBody2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="LadderMid"]
+position = Vector2(0, 24)
+texture = ExtResource("2_dmf3m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderMid"]
+position = Vector2(7, 20)
+shape = SubResource("SegmentShape2D_3tbjj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LadderMid"]
+position = Vector2(-9, 20)
+shape = SubResource("SegmentShape2D_3tbjj")
+
+[node name="LadderArea" type="Area2D" parent="LadderMid"]
+collision_layer = 0
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="LadderMid/LadderArea"]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_area_mid")
+
+[node name="PinJoint2D3" type="PinJoint2D" parent="."]
+position = Vector2(-8, 35)
+node_a = NodePath("../LadderMid")
+node_b = NodePath("../LadderLow")
+softness = 1.0
+
+[node name="PinJoint2D4" type="PinJoint2D" parent="."]
+position = Vector2(8, 35)
+node_a = NodePath("../LadderMid")
+node_b = NodePath("../LadderLow")
+softness = 1.0
+
+[node name="LadderLow" type="RigidBody2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="LadderLow"]
+position = Vector2(0, 43)
+texture = ExtResource("3_eo787")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderLow"]
+position = Vector2(8, 33)
+shape = SubResource("SegmentShape2D_hf7o0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LadderLow"]
+position = Vector2(-8, 33)
+shape = SubResource("SegmentShape2D_hf7o0")
+
+[node name="LadderArea" type="Area2D" parent="LadderLow"]
+collision_layer = 0
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="LadderLow/LadderArea"]
+position = Vector2(0, 17.5)
+shape = SubResource("RectangleShape2D_area_low")
+
+[connection signal="body_exited" from="LadderTop/LadderArea" to="." method="_on_ladder_area_exited"]
+[connection signal="body_exited" from="LadderMid/LadderArea" to="." method="_on_ladder_area_exited"]
+[connection signal="body_exited" from="LadderLow/LadderArea" to="." method="_on_ladder_area_exited"]

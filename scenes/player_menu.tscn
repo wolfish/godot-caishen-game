@@ -1,0 +1,221 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front.png" id="1_4xbf4"]
+[ext_resource type="Script" path="res://scripts/player_menu.gd" id="1_rohny"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front_breath.png" id="2_rohny"]
+[ext_resource type="Texture2D" path="res://sprites/player/menu/caishen_sleep1.png" id="3_0s4ws"]
+[ext_resource type="Texture2D" path="res://sprites/player/menu/caishen_sleep2.png" id="4_k6dmj"]
+[ext_resource type="Texture2D" path="res://sprites/player/menu/caishen_left.png" id="5_bknte"]
+[ext_resource type="Texture2D" path="res://sprites/player/menu/caishen_right.png" id="6_0jn4r"]
+[ext_resource type="Texture2D" path="res://sprites/player/menu/caishen_left_walk1.png" id="7_3p7xp"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_left.png" id="7_ymodt"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_back.png" id="8_a3l74"]
+[ext_resource type="Texture2D" path="res://sprites/player/menu/caishen_front.png" id="8_k6dmj"]
+[ext_resource type="Texture2D" path="res://sprites/player/menu/caishen_left_walk2.png" id="8_ymodt"]
+[ext_resource type="Texture2D" path="res://sprites/player/menu/caishen_right_walk1.png" id="9_a3l74"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_right.png" id="9_ae76k"]
+[ext_resource type="Texture2D" path="res://sprites/player/menu/caishen_right_walk2.png" id="10_ae76k"]
+[ext_resource type="Texture2D" path="res://sprites/player/menu/zzz.png" id="12_0s4ws"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front_walk1.png" id="12_cepoa"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front_walk2.png" id="13_8e3fj"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_back_walk1.png" id="18_a1bjo"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_back_walk2.png" id="19_6vu1e"]
+[ext_resource type="Shader" path="res://shaders/fireball.gdshader" id="21_8e3fj"]
+[ext_resource type="AudioStream" path="res://sound/effect/boss/fire.ogg" id="22_a1bjo"]
+[ext_resource type="AudioStream" path="res://sound/effect/ui/intro/Fly 3.wav" id="23_6vu1e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cepoa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4xbf4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rohny")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0s4ws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k6dmj")
+}],
+"loop": true,
+"name": &"sleep",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_k6dmj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ymodt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_a3l74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ae76k")
+}],
+"loop": true,
+"name": &"spin_start",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_bknte")
+}],
+"loop": true,
+"name": &"stand_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_0jn4r")
+}],
+"loop": true,
+"name": &"stand_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0s4ws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0s4ws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0s4ws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_k6dmj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0s4ws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0s4ws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_k6dmj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0s4ws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_k6dmj")
+}],
+"loop": false,
+"name": &"wake_up",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_cepoa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_8e3fj")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_3p7xp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ymodt")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_a3l74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ae76k")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_a1bjo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_6vu1e")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8e3fj"]
+radius = 4.0
+height = 14.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a1bjo"]
+shader = ExtResource("21_8e3fj")
+shader_parameter/fire_color = Color(1, 0.33, 0.068, 1)
+shader_parameter/fire_power_factor = 2.0
+shader_parameter/fire_intensity = 3.0
+shader_parameter/fire_start = 1.0
+shader_parameter/ball_size = 1.0
+shader_parameter/roughness = 0.675
+shader_parameter/detail = 6
+shader_parameter/scale = 4.0
+shader_parameter/lacunarity = 2.0
+
+[node name="PlayerMenu" type="CharacterBody2D"]
+scale = Vector2(3, 3)
+script = ExtResource("1_rohny")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cepoa")
+animation = &"idle"
+autoplay = "sleep"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_8e3fj")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(1.33333, -9.66667)
+amount = 4
+texture = ExtResource("12_0s4ws")
+lifetime = 0.2
+speed_scale = 0.1
+use_fixed_seed = true
+seed = 2583464125
+direction = Vector2(1, -1)
+spread = 5.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 100.0
+
+[node name="FireballEffect" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_a1bjo")
+offset_left = 20.0
+offset_top = -41.0
+offset_right = 71.0
+offset_bottom = -1.0
+rotation = 1.5708
+
+[node name="FireballSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("22_a1bjo")
+volume_db = 6.0
+bus = &"Effect"
+
+[node name="StartSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_6vu1e")
+volume_db = 3.0
+bus = &"Effect"

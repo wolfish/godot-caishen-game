@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/static_object.gd" id="1_2t4ra"]
+[ext_resource type="Texture2D" path="res://sprites/pirate/box1.png" id="2_rie0x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cmbt3"]
+size = Vector2(16, 23)
+
+[node name="StaticObject" type="StaticBody2D"]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_2t4ra")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_rie0x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_cmbt3")

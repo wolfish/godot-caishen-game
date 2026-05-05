@@ -1,0 +1,81 @@
+# Special Thanks
+- Dawid Trybułowski
+
+# Used Assets:
+
+## Graphics:
+- [16x16 8-bit RPG character set](https://opengameart.org/content/16x16-8-bit-rpg-character-set) by [devurandom](https://opengameart.org/users/devurandom) (NPC sprites, modified)
+- [Rogue Advanture Interior](https://elvgames.itch.io/rogue-adventure-interior) by [ElvGames](https://elvgames.itch.io)
+- [Pixelart Forest Asset Pack](https://zedpxl.itch.io/pixel-16-woods-v2-asset-pack) by [zedpxl](https://zedpxl.itch.io/) (Map tileset, modified)
+- [Top Down - Mobs - Warhog](https://admurin.itch.io/top-down-mobs-warhog) by [Admurin](https://admurin.itch.io/)
+- [Game icons](https://opengameart.org/content/game-icons) by [Kenney](https://opengameart.org/users/kenney)
+- [Recycle items set](https://opengameart.org/content/recycle-items-set) by [Clint Bellanger](https://opengameart.org/users/clint-bellanger)
+- [700+ RPG Icons](https://opengameart.org/content/700-rpg-icons) by [Lorc](http://www.reddit.com/user/Lorc)
+- [Flare Effect](https://opengameart.org/content/flare-effect) by [leeor_net](https://opengameart.org/users/leeornet)
+- [Lens-Flares and Particles](https://opengameart.org/content/lens-flares-and-particles) by [hc](https://opengameart.org/users/hc)
+- [16x16 Floppy Disk Spinning Animation](https://omniclause.itch.io/16x16-floppy-disk-spinning-animation) by [Omniclause](https://omniclause.itch.io/)
+- [Broken glass](https://opengameart.org/content/broken-glass) by [Cookie](https://opengameart.org/users/cookie)
+- [Cloudy Pack](https://jan-elijo.itch.io/cloudy-pack) by [Jan Elijo](https://jan-elijo.itch.io/)
+- [Tiny Creatures](https://opengameart.org/content/tiny-creatures) by [Clint Bellanger](https://opengameart.org/users/clint-bellanger) (modified)
+- [LPC Fruit Trees](https://opengameart.org/content/lpc-fruit-trees) by [bluecarrot16](https://opengameart.org/users/bluecarrot16) (modified)
+- [Game City Backgrounds Pixel Art](https://free-game-assets.itch.io/game-city-backgrounds-pixel-art) by [Craftpix](http://craftpix.net)
+- [Smoke/Shotgun Muzzle Flash Texture](https://opengameart.org/content/smokeshotgun-muzzle-flash-texture) by [marsonfire](https://opengameart.org/users/marsonfire)
+- [Pirate Bay Pixel 2D Tileset](https://free-game-assets.itch.io/pirate-bay-tileset-pixel-art) by [Craftpix](http://craftpix.net)
+- [Pirate Captain and Warriors Pixel Art Sprite Pack](https://free-game-assets.itch.io/pirate-bay-bosses-pixel-art-pack) by [Craftpix](http://craftpix.net)
+
+## Sound
+- [Gull Sounds](https://opengameart.org/content/gull-sounds) by [AntumDeluge](https://opengameart.org/users/antumdeluge)
+- [Beach Ocean Waves](https://opengameart.org/content/beach-ocean-waves) by [jasinski](http://www.freesound.org/people/jasinski/)
+- [Guttural Vocals](https://opengameart.org/content/guttural-vocals) by [Ogrebane](https://opengameart.org/users/ogrebane)
+- [Stream Sounds](https://opengameart.org/content/stream-sounds) by [kurt](https://opengameart.org/users/kurt)
+- [Foot walking step sounds on stone, water, snow, wood and dirt](https://opengameart.org/content/foot-walking-step-sounds-on-stone-water-snow-wood-and-dirt) by [Jute](http://alturl.com/quao)
+- [Sound Effects Pack](https://opengameart.org/content/sound-effects-pack) by [OwlishMedia](https://opengameart.org/users/owlishmedia)
+- [Breaking Bottle](https://opengameart.org/content/breaking-bottle) by [spookymodem](https://opengameart.org/users/spookymodem)
+- [static noise similar to an untuned tv (also known as white noise)](https://opengameart.org/content/static-noise-similar-untuned-tv-also-known-white-noise) by [thebardofblasphemy](https://opengameart.org/users/thebardofblasphemy)
+- [25 CC0 bang / firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx) by [rubberduck](https://opengameart.org/users/rubberduck)
+- [Electric Buzz](https://opengameart.org/content/electric-buzz) by [themightyglider](https://opengameart.org/users/themightyglider)
+- [Metal Interactions](https://opengameart.org/content/metal-interactions) by [qubodup](https://opengameart.org/users/qubodup)
+- [Moving Boulder](https://opengameart.org/content/moving-boulder) by [themightyglider](https://opengameart.org/users/themightyglider)
+[Crow caw](https://opengameart.org/content/crow-caw) by [zeroisnotnull](https://opengameart.org/users/zeroisnotnull)
+- [Crows singing](https://opengameart.org/content/crows-singing) by [IngasD](https://opengameart.org/users/ignasd)
+- [Ticking clock](https://opengameart.org/content/ticking-clock) by [bart](https://opengameart.org/users/bart)
+- [Squish Sounds Effects](https://opengameart.org/content/squish-sounds-effects) by [EZduzziteh](https://opengameart.org/users/ezduzziteh)
+
+## Music
+- [Blueberries](https://opengameart.org/content/blueberries) by [Viktor Kraus](https://opengameart.org/users/viktor-kraus)
+- [8 Bit Prairie](https://opengameart.org/content/8-bit-prairie) by [Tarush Singhal](https://opengameart.org/users/tarush-singhal)
+- [Snowland Town](https://opengameart.org/content/snowland-town) by [Matthew Pablo](https://opengameart.org/users/matthew-pablo)
+- [8-bit Forest Theme](https://opengameart.org/content/8-bit-forest-theme) by [Wolfgang_](https://opengameart.org/users/wolfgang)
+- [Shop Song](https://opengameart.org/content/shop-song) by [ben7654](https://opengameart.org/users/ben7654)
+- [CPU Showdown](https://opengameart.org/content/cpu-showdown) by [Mega Pixel Music Lab](https://opengameart.org/users/mega-pixel-music-lab)
+- [Horror Loop](https://opengameart.org/content/horror-loop) by [TinyWorlds](https://opengameart.org/users/tinyworlds)
+- [Game over short jingle](https://opengameart.org/content/game-over-short-jingle) by [Kosmo The Cat](https://opengameart.org/users/kosmo-the-cat)
+- [Game Over](https://opengameart.org/content/game-over-6) by [adn_adn](https://opengameart.org/users/adnadn)
+- [8bit Adventure](https://opengameart.org/content/8bit-adventure) by [CodeManu](https://opengameart.org/users/codemanu)
+- [Stereotypical Asian Town](https://opengameart.org/content/stereotypical-asian-town) by [M. A. S. D.](https://opengameart.org/users/m-a-s-d)
+- [dance music 1](https://opengameart.org/content/dance-music-1) by [dogchicken](https://opengameart.org/users/dogchicken)
+- [Pirate tavern loop](https://opengameart.org/content/pirate-tavern-loop) by [Emma_MA](https://opengameart.org/users/emmama)
+- [Beach Sports Theme](https://opengameart.org/content/beach-sports-theme-loop) by [Trex0n](https://opengameart.org/users/trex0n)
+
+## Plugins
+- [Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager) by [nathanhoad](https://github.com/nathanhoad) (dialogue system)
+- [Virtual Joystick Godot](https://github.com/MarcoFazioRandom/Virtual-Joystick-Godot/tree/Main) by [MarcoFazioRandom](https://github.com/MarcoFazioRandom)
+
+## Fonts
+- [Pixelify-Sans](https://github.com/eifetx/Pixelify-Sans) by The Pixelify Sans Project Authors
+- [Orbitron](https://github.com/theleagueof/orbitron) by [Matt McInerney](https://pixelspread.com/)
+- [Tiny5](https://fonts.google.com/specimen/Tiny5) by [Stefan Schmidt](https://fonts.google.com/?query=Stefan%20Schmidt)
+
+## Shaders
+- [Diamond-based Screen Transition](https://godotshaders.com/shader/diamond-based-screen-transition/) by [mackatap](https://godotshaders.com/author/mackatap/)
+- [2D wind sway](https://godotshaders.com/shader/2d-wind-sway/) by [multiple authors](https://godotshaders.com/shader/2d-wind-sway/)
+- [Random displacement animation](https://godotshaders.com/shader/random-displacement-animation-easy-ui-animation/) by [enekoassets](https://godotshaders.com/author/enekoassets/)
+- [2D Fireworks ver 2.1](https://godotshaders.com/shader/2dfireworks/) by [xcv145336](https://godotshaders.com/author/xcv145336/)
+- [Universal Transition Shader](https://godotshaders.com/shader/universal-transition-shader/) by [Cashew OldDew](Universal Transition Shader)
+- [Transparent Lightning](https://godotshaders.com/shader/transparent-lightning/) by [Beider](https://godotshaders.com/author/beider/)
+- [Rain and Snow with Parallax Effect](https://godotshaders.com/shader/rain-and-snow-with-parallax-scrolling-effect/) by [Steampunkdemon](https://godotshaders.com/author/steampunkdemon/)
+- [Various Canvas Outlines](https://godotshaders.com/shader/various-canvas-outlines/) by [NahtreX](https://godotshaders.com/author/nahtrex/)
+- [Fireball or Candle fire shader](https://godotshaders.com/shader/fireball-or-candle-fire-shader/) by [mujtaba-io](https://godotshaders.com/author/mujtaba-io/)
+- [VHS and CRT monitor effect](https://godotshaders.com/shader/vhs-and-crt-monitor-effect/) by [pend00](VHS and CRT monitor effect)
+- [Glitch Effect Shader](https://godotshaders.com/shader/glitch-effect-shader-for-godot-engine-4/) by [arlez80](https://godotshaders.com/author/arlez80/)
+- [Wave Line Shader](https://godotshaders.com/shader/wave-line-shader-with-asymmetric-falloff-feature/) by [sarram](https://godotshaders.com/author/sarram/)

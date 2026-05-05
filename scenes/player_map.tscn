@@ -1,0 +1,750 @@
+[gd_scene load_steps=54 format=3]
+
+[ext_resource type="Script" path="res://scripts/player_map.gd" id="1_brrfo"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front.png" id="2_s0mp4"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front_breath.png" id="3_l26dh"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_left.png" id="4_m0vw1"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_right.png" id="4_shr8l"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_back.png" id="4_w453p"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_back_walk1.png" id="5_8oir8"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front_walk1.png" id="5_d0fne"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front_walk2.png" id="6_6ls8p"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_back_walk2.png" id="6_d0fne"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_right_walk1.png" id="8_w1j8n"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_right_walk2.png" id="9_1lh5n"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_left_walk1.png" id="9_t60k7"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_left_walk2.png" id="10_2osvo"]
+[ext_resource type="Shader" path="res://shaders/transition.gdshader" id="15_t60k7"]
+[ext_resource type="PackedScene" path="res://balloon/balloon.tscn" id="16_2osvo"]
+[ext_resource type="AudioStream" path="res://sound/effect/steps/stepgrass_1.wav" id="17_f2m3m"]
+[ext_resource type="AudioStream" path="res://sound/effect/steps/jump.ogg" id="18_1j2q3"]
+[ext_resource type="Texture2D" path="res://sprites/player/heart_full.png" id="19_areyd"]
+[ext_resource type="Animation" path="res://themes/animation/health_down_1.res" id="20_4c7y6"]
+[ext_resource type="AudioStream" path="res://sound/effect/boss/hit.wav" id="21_bapkp"]
+[ext_resource type="AudioStream" path="res://sound/effect/boss/cpu_death.ogg" id="22_8ukyy"]
+[ext_resource type="AudioStream" path="res://sound/effect/boss/player_healing.wav" id="23_ldmvk"]
+[ext_resource type="AudioStream" path="res://sound/effect/orchard/horn.ogg" id="25_toub6"]
+[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="26_0pbcv"]
+[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="27_jxu8s"]
+[ext_resource type="AudioStream" path="res://sound/effect/pirate/landing.wav" id="29_ijgf0"]
+[ext_resource type="AudioStream" path="res://sound/effect/ui/pickup.wav" id="30_cbhyh"]
+[ext_resource type="AudioStream" path="res://sound/effect/env/chest_open.ogg" id="30_t0yw5"]
+[ext_resource type="AudioStream" path="res://sound/effect/env/door_closed.ogg" id="31_fgush"]
+[ext_resource type="Texture2D" path="res://sprites/player/muzzleflash.png" id="32_fgush"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l26dh"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": ExtResource("2_s0mp4")
+}, {
+"duration": 4.0,
+"texture": ExtResource("3_l26dh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s0mp4")
+}],
+"loop": true,
+"name": &"stand_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_m0vw1")
+}],
+"loop": true,
+"name": &"stand_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_shr8l")
+}],
+"loop": true,
+"name": &"stand_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_w453p")
+}],
+"loop": true,
+"name": &"stand_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_d0fne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6ls8p")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_t60k7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2osvo")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_w1j8n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1lh5n")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_8oir8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_d0fne")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m0vw1"]
+radius = 4.0
+height = 14.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2osvo"]
+shader = ExtResource("15_t60k7")
+shader_parameter/progress = 0.0
+shader_parameter/diamondPixelSize = 10.0
+
+[sub_resource type="Animation" id="Animation_2osvo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoadingText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_t60k7"]
+resource_name = "trans_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoadingText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_f2m3m"]
+resource_name = "trans_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1j2q3"]
+_data = {
+&"RESET": SubResource("Animation_2osvo"),
+&"trans_in": SubResource("Animation_t60k7"),
+&"trans_out": SubResource("Animation_f2m3m")
+}
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_t60k7"]
+polygon = PackedVector2Array(-4, 7, -5, 5, -5, 2, -4, 0, -4, -2, -3, -3, -3, -7, 3, -7, 3, 7)
+
+[sub_resource type="Animation" id="Animation_bapkp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerHealthBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerHealthBar/Health1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerHealthBar/Health2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PlayerHealthBar/Health1:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-9, -1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PlayerHealthBar/Health2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PlayerHealthBar/Health3:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(9, -1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PlayerSprite:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8qhmq"]
+resource_name = "health_down_2"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerHealthBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 1.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerHealthBar/Health2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.196078), Color(1, 1, 1, 1), Color(1, 1, 1, 0.196078), Color(1, 1, 1, 1), Color(1, 1, 1, 0.196078), Color(1, 1, 1, 1), Color(1, 1, 1, 0.196078), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8ukyy"]
+resource_name = "health_restore"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerHealthBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerHealthBar/Health1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-9, -1), Vector2(-9, -2), Vector2(-9, -1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerHealthBar/Health2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.8, 1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -1), Vector2(0, -2), Vector2(0, -1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PlayerHealthBar/Health3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.4, 1.6, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(9, -1), Vector2(9, -2), Vector2(9, -1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PlayerSprite:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 1, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0pbcv"]
+resource_name = "health_start"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerHealthBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerHealthBar/Health1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-9, -1), Vector2(-9, -2), Vector2(-9, -1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerHealthBar/Health2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.8, 1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -1), Vector2(0, -2), Vector2(0, -1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PlayerHealthBar/Health3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.4, 1.6, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(9, -1), Vector2(9, -2), Vector2(9, -1)]
+}
+
+[sub_resource type="Animation" id="Animation_ldmvk"]
+resource_name = "health_zero"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerHealthBar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 1.8, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8ukyy"]
+_data = {
+&"RESET": SubResource("Animation_bapkp"),
+&"health_down_1": ExtResource("20_4c7y6"),
+&"health_down_2": SubResource("Animation_8qhmq"),
+&"health_restore": SubResource("Animation_8ukyy"),
+&"health_start": SubResource("Animation_0pbcv"),
+&"health_zero": SubResource("Animation_ldmvk")
+}
+
+[sub_resource type="Animation" id="Animation_toub6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wgx0s"]
+resource_name = "player_hit_grace"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.0784314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.0784314), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0pbcv"]
+_data = {
+&"RESET": SubResource("Animation_toub6"),
+&"player_hit_grace": SubResource("Animation_wgx0s")
+}
+
+[sub_resource type="Gradient" id="Gradient_foot1"]
+colors = PackedColorArray(0.576471, 0.67451, 0.796078, 1, 0.05, 0.02, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_land1"]
+colors = PackedColorArray(0.55, 0.34, 0.12, 1, 0.28, 0.16, 0.05, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ijgf0"]
+shader = ExtResource("26_0pbcv")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 0.5
+shader_parameter/intensityY = 0.5
+shader_parameter/seed = 42.0
+
+[sub_resource type="Gradient" id="Gradient_t0yw5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_t0yw5"]
+load_path = "res://.godot/imported/footstep.png-4ead7c7fc50e83c030512deb3f08b0f4.ctex"
+
+[node name="PlayerMap" type="CharacterBody2D"]
+z_index = 1
+script = ExtResource("1_brrfo")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_l26dh")
+animation = &"stand_up"
+autoplay = "idle"
+
+[node name="PlayerCollission" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("CapsuleShape2D_m0vw1")
+
+[node name="PlayerCamera" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+
+[node name="IdleTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="TransitionRect" type="ColorRect" parent="."]
+z_index = 100
+z_as_relative = false
+material = SubResource("ShaderMaterial_2osvo")
+offset_left = -440.0
+offset_top = -333.0
+offset_right = 143.0
+offset_bottom = 14.0
+scale = Vector2(1.5, 1.5)
+color = Color(0, 0, 0, 1)
+
+[node name="TransitionAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1j2q3")
+}
+
+[node name="PlayerLightOccluder" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_t60k7")
+
+[node name="PlayerBalloon" parent="." instance=ExtResource("16_2osvo")]
+next_action = &"dialogue_next"
+skip_action = &"dialogue_skip"
+
+[node name="PlayerWalkEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("17_f2m3m")
+volume_db = 10.0
+bus = &"Effect"
+
+[node name="PlayerAudioListener" type="AudioListener2D" parent="."]
+current = true
+
+[node name="PlayerJump" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("18_1j2q3")
+volume_db = -6.0
+bus = &"Effect"
+
+[node name="PlayerHealthBar" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-1, -13)
+
+[node name="Health1" type="Sprite2D" parent="PlayerHealthBar"]
+position = Vector2(-9, -1)
+texture = ExtResource("19_areyd")
+
+[node name="Health2" type="Sprite2D" parent="PlayerHealthBar"]
+position = Vector2(0, -1)
+texture = ExtResource("19_areyd")
+
+[node name="Health3" type="Sprite2D" parent="PlayerHealthBar"]
+position = Vector2(9, -1)
+texture = ExtResource("19_areyd")
+
+[node name="HealthAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_8ukyy")
+}
+
+[node name="HitGraceAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_0pbcv")
+}
+
+[node name="PlayerHit" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("21_bapkp")
+volume_db = 12.0
+bus = &"Effect"
+
+[node name="PlayerDeath" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("22_8ukyy")
+bus = &"Effect"
+
+[node name="PlayerHealing" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("23_ldmvk")
+
+[node name="FootstepTrail" type="Node2D" parent="."]
+
+[node name="FootLeft" type="CPUParticles2D" parent="FootstepTrail"]
+modulate = Color(1, 1, 1, 0.588235)
+z_index = -1
+position = Vector2(-3, 4)
+emitting = false
+amount = 3
+lifetime = 2.5
+one_shot = true
+explosiveness = 1.0
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 3.0
+damping_min = 8.0
+damping_max = 8.0
+scale_amount_max = 1.5
+color = Color(0.576471, 0.67451, 0.796078, 1)
+color_ramp = SubResource("Gradient_foot1")
+
+[node name="FootRight" type="CPUParticles2D" parent="FootstepTrail"]
+modulate = Color(1, 1, 1, 0.588235)
+z_index = -1
+position = Vector2(3, 4)
+emitting = false
+amount = 3
+lifetime = 2.5
+one_shot = true
+explosiveness = 1.0
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 3.0
+damping_min = 8.0
+damping_max = 8.0
+scale_amount_max = 1.5
+color = Color(0.576471, 0.67451, 0.796078, 1)
+color_ramp = SubResource("Gradient_foot1")
+
+[node name="Horn" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("25_toub6")
+volume_db = 8.0
+bus = &"Effect"
+
+[node name="LandingDust" type="CPUParticles2D" parent="."]
+position = Vector2(0, 5)
+emitting = false
+amount = 12
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.95
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, 280)
+initial_velocity_min = 40.0
+initial_velocity_max = 85.0
+damping_min = 12.0
+damping_max = 12.0
+scale_amount_min = 2.0
+scale_amount_max = 3.5
+color = Color(0.55, 0.34, 0.12, 1)
+color_ramp = SubResource("Gradient_land1")
+
+[node name="LoadingText" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 99
+material = SubResource("ShaderMaterial_ijgf0")
+offset_left = -4.0
+offset_top = 57.0
+offset_right = 191.0
+offset_bottom = 105.0
+theme_override_colors/table_border = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("27_jxu8s")
+theme_override_font_sizes/normal_font_size = 24
+text = "LOADING..."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Land" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("29_ijgf0")
+bus = &"Effect"
+
+[node name="Gain" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("30_cbhyh")
+volume_db = 6.0
+bus = &"Effect"
+
+[node name="Open" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("30_t0yw5")
+bus = &"Effect"
+
+[node name="Closed" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("31_fgush")
+bus = &"Effect"
+
+[node name="ColdBreath" type="CPUParticles2D" parent="."]
+position = Vector2(0, -2)
+emitting = false
+amount = 1
+texture = ExtResource("32_fgush")
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 10.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 20.0
+initial_velocity_max = 80.0
+color_ramp = SubResource("Gradient_t0yw5")
+
+[node name="ColdBreathTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="FootstepTexture" type="TextureRect" parent="."]
+visible = false
+offset_right = 4.0
+offset_bottom = 4.0
+texture = SubResource("CompressedTexture2D_t0yw5")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
+[connection signal="animation_finished" from="TransitionAnimation" to="." method="_on_transition_animation_animation_finished"]
+[connection signal="animation_started" from="TransitionAnimation" to="." method="_on_transition_animation_started"]
+[connection signal="animation_finished" from="HitGraceAnimation" to="." method="_on_hit_grace_animation_finished"]
+[connection signal="animation_started" from="HitGraceAnimation" to="." method="_on_hit_grace_animation_started"]
+[connection signal="timeout" from="ColdBreathTimer" to="." method="_on_cold_breath_timer_timeout"]

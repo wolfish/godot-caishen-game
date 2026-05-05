@@ -1,0 +1,126 @@
+~ start
+set Globals.speakerInstance = Globals.endingNPC['mayor']
+[color=red]Mayor[/color]: What is the meaning of this? [shake]Are you here to beg for money?![/shake]\n[wave]GET LOST![/wave]
+set Globals.speakerInstance = Globals.endingNPC['parish']
+Parish: No, [color=red]Mayor[/color]... [shake]Your ruling has come to its end![/shake]
+set Globals.speakerInstance = Globals.endingNPC['mayor']
+[color=red]Mayor[/color]: [shake]What are you talking about?![/shake]
+set Globals.speakerInstance = Globals.endingNPC['parish']
+Parish: We are removing you from your position, because of your decisions everyone has suffered
+if Globals.cpuKilled:
+	=> epilogueKilled
+else:
+	=> epilogueSpared
+=> epilogueKilled
+
+~ epilogueKilled
+Parish: And to not let it ever happen again, we are declaring this village an [color=yellow]AI free zone[/color]!
+set Globals.speakerInstance = Globals.endingNPC['mayor']
+[color=red]Mayor[/color]: ...
+[color=red]Mayor[/color]: [wave]HAHA![/wave] Good one!
+[color=red]Mayor[/color]: I would say that you all probably did hit your heads too hard on the ceiling\nBut then I remembered, you are all homeless
+[color=red]Mayor[/color]: But ok, good laughs, and now [wave]GET LOST![/wave]\nOr I'm going to call for [shake]AI[/shake] to put you all back where you belong!
+set Globals.speakerInstance = Globals.endingNPC['parish']
+set Globals.endingNPC['parish'].NPCSprite = 'parish_ram'
+do Globals.endingNPC['parish'].playBlink()
+Parish: This is all that's left of your generative monster!
+set Globals.speakerInstance = Globals.endingNPC['mayor']
+[color=red]Mayor[/color]: [shake rate=10]WHAT?![/shake] How is that possible?!
+[color=red]Mayor[/color]: How [shake rate=5]could you[/shake] [shine]Caishen[/shine]!\nYou destroyed my magnificent [shake]AI[/shake] model!
+set Globals.endingNPC['parish'].NPCSprite = 'parish_side'
+set Globals.speakerInstance = Globals.endingNPC['parish']
+Parish: It is time for a change\n[wave]Get out of this village, [color=red]Mayor[/color]![/wave]
+set Globals.speakerInstance = Globals.endingNPC['mayor']
+do Globals.endingNPC['mayor'].moveToMarker(Globals.endingNPC['mayor'].epilogueGoldMarker)
+=> END 
+
+~ epilogueGoldPick
+[color=red]Mayor[/color]: I'm taking everything I earned!\nYou will be left with nothing!
+set Globals.speakerInstance = Globals.endingNPC['parish']
+Parish: For the price of this RAM chip we will be back on our feet in no time!
+set Globals.speakerInstance = Globals.endingNPC['mayor']
+[color=red]Mayor[/color]: [wave]ARGHHH![/wave] I hate sneaky poor people!
+[color=red]Mayor[/color]: [shake]We will meet again![/shake]
+set Globals.speakerInstance = Globals.endingNPC['orchard']
+do Globals.endingNPC['mayor'].moveToMarker(Globals.endingNPC['mayor'].epilogueExitMarker)
+do Globals.endingNPC['orchard'].epilogueHonk()
+=> END
+
+~ epilogueEnding
+do Globals.endingNPC['parish'].flipSprite()
+set Globals.speakerInstance = Globals.endingNPC['parish']
+Parish: Thank you again, for everything you did for us
+Parish: Financial situation in the village has been stabilized, your mission is complete
+Parish: You can now go back to your rest, we will handle everything from now on
+Parish: Praise you, [shine]Caishen[/shine]!
+if Globals.cpuKilled:
+	do Globals.grantAchievement(Globals.ACHIEVEMENTS.BAD_ENDING)
+if Globals.cpuSpared:
+	do Globals.grantAchievement(Globals.ACHIEVEMENTS.GOOD_ENDING)
+do Globals.epilogueEnd.emit()
+do Globals.endDialogue()
+=> END 
+
+~ epilogueSpared
+set Globals.speakerInstance = Globals.endingNPC['mayor']
+[color=red]Mayor[/color]: You've all got fed up with your lives?\nI'm not surprised, I would not stand being poor myself
+[color=red]Mayor[/color]: Well, let me remind you who is in charge here
+do Globals.endingNPC['parish'].playBlink()
+do Globals.pauseMusic()
+[color=red]Mayor[/color]: I called upon my generative friend\nSoon you are going to lose more than your jobs
+do Globals.shakeEpilogueCamera.emit(1,0.5)
+do Globals.CPU.groundHitSound()
+do Globals.CPU.playHorrorMusic(true)
+set Globals.speakerInstance = Globals.endingNPC['parish']
+Parish: [shake]OH NO![/shake]\nI beg you [shine]Caishen[/shine], stop him!
+do Globals.shakeEpilogueCamera.emit(1,0.5)
+do Globals.CPU.groundHitSound()
+set Globals.speakerInstance = Globals.endingNPC['mayor']
+[color=red]Mayor[/color]: [wave]HAHA[/wave], now you are going to regret it!
+do Globals.CPU.dropEpilogue(1.0)
+[color=red]Mayor[/color]: [shake]AI[/shake] will make an exampleEEEEEEEEEEEEE![next]
+do Globals.CPU.stopHorrorMusic()
+=> END 
+
+~ epilogueDrop
+set Globals.speakerInstance = null
+do Globals.CPU.toggleAngryEyelids(false)
+do Globals.CPU.setExpression('EXTATIC_SINGLE')
+do Globals.CPU.playEffect('HISS_LOW')
+do Globals.resumeMusic()
+[color=limegreen]CPU[/color]: Hello to everyone!
+do Globals.CPU.toggleSadEyelids(true)
+do Globals.CPU.startBlinkTimer()
+do Globals.CPU.setExpression('SAD_SINGLE')
+do Globals.CPU.playEffect('DIAL_SHORT')
+[color=limegreen]CPU[/color]: I know, things weren't going well between us so far\nI want to apologize for that!
+do Globals.CPU.toggleSadEyelids(false)
+do Globals.CPU.setExpression('MARKET_SINGLE')
+do Globals.CPU.playEffect('HISS_LOW')
+[color=limegreen]CPU[/color]: I reanalyzed financial optimization of the village
+[color=limegreen]CPU[/color]: New data clearly shows that replacing workers does not bring such cost savings as...
+do Globals.CPU.setExpression('HAPPY_SINGLE')
+do Globals.CPU.stopBlinkTimer()
+do Globals.CPU.expandEyes(true)
+do Globals.CPU.playEffect('LAUGHTER')
+[color=limegreen]CPU[/color]: [shake]Replacing management![/shake]
+[color=limegreen]CPU[/color]: From now on, I will be the new [color=red]Mayor[/color]\nYou all get your jobs back
+do Globals.CPU.expandEyes(false)
+do Globals.CPU.startBlinkTimer()
+do Globals.CPU.playEffect('DIAL_SHORT')
+[color=limegreen]CPU[/color]: From the collected money we will rebuild your homes
+[color=limegreen]CPU[/color]: And then build the biggest data center in the world!
+do Globals.CPU.toggleBoredEyelids(true)
+do Globals.CPU.setExpression('SWEATY_SINGLE')
+do Globals.CPU.playEffect('LAUGHTER')
+[color=limegreen]CPU[/color]: I don't need any income, so all earnings will go to people in the village
+do Globals.CPU.toggleBoredEyelids(false)
+do Globals.CPU.setExpression('EXTATIC_SINGLE')
+do Globals.CPU.playEffect('DIALTONE')
+[color=limegreen]CPU[/color]: The future is going to be great!
+do Globals.CPU.setExpression('HAPPY_SINGLE')
+set Globals.speakerInstance = Globals.endingNPC['parish']
+Parish: Well... that was unexpected...
+Parish: I don't think we have any choice, we will see how it goes
+=> epilogueEnding
+

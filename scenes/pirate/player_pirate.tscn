@@ -1,0 +1,318 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Script" path="res://scripts/player_pirate.gd" id="1_ab8iw"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front.png" id="2_recq4"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front_breath.png" id="3_gium7"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_left.png" id="4_mcdhe"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_right.png" id="5_7gadu"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_back.png" id="6_h8nb3"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front_walk1.png" id="7_dlmyf"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_front_walk2.png" id="8_rbb3l"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_left_walk1.png" id="9_dhm7f"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_left_walk2.png" id="10_uewd4"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_right_walk1.png" id="11_vkxg5"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_right_walk2.png" id="12_rae2k"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_back_walk1.png" id="13_ex6ut"]
+[ext_resource type="Texture2D" path="res://sprites/player/map/caishen_back_walk2.png" id="14_n1rx8"]
+[ext_resource type="Shader" path="res://shaders/transition.gdshader" id="15_r7vgy"]
+[ext_resource type="PackedScene" path="res://balloon/balloon.tscn" id="16_dkese"]
+[ext_resource type="AudioStream" path="res://sound/effect/steps/stepgrass_1.wav" id="17_yypx5"]
+[ext_resource type="AudioStream" path="res://sound/effect/steps/jump.ogg" id="18_3my5b"]
+[ext_resource type="AudioStream" path="res://sound/effect/boss/hit.wav" id="19_jua76"]
+[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="20_d7i26"]
+[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="21_qilyf"]
+[ext_resource type="AudioStream" path="res://sound/effect/pirate/landing.wav" id="22_gg3bv"]
+[ext_resource type="AudioStream" path="res://sound/effect/ui/pickup.wav" id="23_a4nyp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gahlg"]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": ExtResource("2_recq4")
+}, {
+"duration": 4.0,
+"texture": ExtResource("3_gium7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_recq4")
+}],
+"loop": true,
+"name": &"stand_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_mcdhe")
+}],
+"loop": true,
+"name": &"stand_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_7gadu")
+}],
+"loop": true,
+"name": &"stand_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_h8nb3")
+}],
+"loop": true,
+"name": &"stand_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_dlmyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rbb3l")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_dhm7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_uewd4")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_vkxg5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_rae2k")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_ex6ut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_n1rx8")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6ul67"]
+radius = 4.0
+height = 14.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tlibe"]
+shader = ExtResource("15_r7vgy")
+shader_parameter/progress = 1.0
+shader_parameter/diamondPixelSize = 10.0
+
+[sub_resource type="Animation" id="Animation_2osvo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoadingText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_t60k7"]
+resource_name = "trans_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoadingText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_f2m3m"]
+resource_name = "trans_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TransitionRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1j2q3"]
+_data = {
+&"RESET": SubResource("Animation_2osvo"),
+&"trans_in": SubResource("Animation_t60k7"),
+&"trans_out": SubResource("Animation_f2m3m")
+}
+
+[sub_resource type="Gradient" id="Gradient_reihb"]
+colors = PackedColorArray(0.55, 0.34, 0.12, 1, 0.28, 0.16, 0.05, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oo7ys"]
+shader = ExtResource("20_d7i26")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 0.5
+shader_parameter/intensityY = 0.5
+shader_parameter/seed = 42.0
+
+[node name="PlayerPirate" type="CharacterBody2D"]
+collision_layer = 3
+script = ExtResource("1_ab8iw")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_gahlg")
+animation = &"stand_up"
+autoplay = "idle"
+
+[node name="PlayerCollission" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("CapsuleShape2D_6ul67")
+
+[node name="PlayerCamera" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+
+[node name="IdleTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="TransitionRect" type="ColorRect" parent="."]
+z_index = 100
+z_as_relative = false
+material = SubResource("ShaderMaterial_tlibe")
+offset_left = -440.0
+offset_top = -333.0
+offset_right = 143.0
+offset_bottom = 14.0
+scale = Vector2(1.5, 1.5)
+color = Color(0, 0, 0, 1)
+
+[node name="TransitionAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1j2q3")
+}
+
+[node name="PlayerBalloon" parent="." instance=ExtResource("16_dkese")]
+next_action = &"dialogue_next"
+skip_action = &"dialogue_skip"
+
+[node name="PlayerWalkEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("17_yypx5")
+volume_db = 10.0
+bus = &"Effect"
+
+[node name="PlayerAudioListener" type="AudioListener2D" parent="."]
+current = true
+
+[node name="PlayerJump" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("18_3my5b")
+bus = &"Effect"
+
+[node name="PlayerHit" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_jua76")
+volume_db = 12.0
+bus = &"Effect"
+
+[node name="LandingDust" type="CPUParticles2D" parent="."]
+position = Vector2(0, 5)
+emitting = false
+amount = 12
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.95
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, 280)
+initial_velocity_min = 40.0
+initial_velocity_max = 85.0
+damping_min = 12.0
+damping_max = 12.0
+scale_amount_min = 2.0
+scale_amount_max = 3.5
+color = Color(0.55, 0.34, 0.12, 1)
+color_ramp = SubResource("Gradient_reihb")
+
+[node name="LoadingText" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 99
+material = SubResource("ShaderMaterial_oo7ys")
+offset_left = -4.0
+offset_top = 57.0
+offset_right = 191.0
+offset_bottom = 105.0
+theme_override_colors/table_border = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("21_qilyf")
+theme_override_font_sizes/normal_font_size = 24
+text = "LOADING..."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Land" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("22_gg3bv")
+bus = &"Effect"
+
+[node name="Gain" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("23_a4nyp")
+volume_db = 6.0
+bus = &"Effect"
+
+[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer_timeout"]
+[connection signal="animation_finished" from="TransitionAnimation" to="." method="_on_transition_animation_animation_finished"]
+[connection signal="animation_started" from="TransitionAnimation" to="." method="_on_transition_animation_started"]

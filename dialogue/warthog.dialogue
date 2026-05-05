@@ -1,0 +1,11 @@
+~ start
+<Warthog looks at you with approval>
+- Pet
+	set Globals.warthogPet = true
+	do Globals.petWarthog.emit()
+	do Globals.endDialogue()
+	=> END
+- Leave
+	do Globals.endDialogue()
+	=> END
+=> END

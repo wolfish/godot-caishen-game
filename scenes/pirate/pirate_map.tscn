@@ -1,0 +1,348 @@
+[gd_scene load_steps=25 format=4]
+
+[ext_resource type="Script" path="res://scripts/pirate_map.gd" id="1_nmyje"]
+[ext_resource type="Texture2D" path="res://sprites/pirate/front_decor.png" id="2_3v0c4"]
+[ext_resource type="TileSet" path="res://sprites/pirate/pirate_map.tres" id="2_yp440"]
+[ext_resource type="PackedScene" path="res://scenes/pirate/seesaw2d.tscn" id="4_1f5d1"]
+[ext_resource type="Texture2D" path="res://sprites/pirate/cliffs.png" id="7_j0ai3"]
+[ext_resource type="PackedScene" path="res://scenes/pirate/static_object.tscn" id="7_mpcxr"]
+[ext_resource type="PackedScene" path="res://scenes/pirate/rope_rigid.tscn" id="8_ek8jc"]
+[ext_resource type="PackedScene" path="res://scenes/cloud_spawner.tscn" id="8_j0ai3"]
+[ext_resource type="PackedScene" path="res://scenes/pirate/cannon.tscn" id="8_yp440"]
+[ext_resource type="PackedScene" path="res://scenes/pirate/ladder.tscn" id="9_ek8jc"]
+[ext_resource type="Texture2D" path="res://sprites/pirate/map_flag.png" id="11_n54ms"]
+[ext_resource type="AudioStream" path="res://sound/effect/env/gull_01.ogg" id="12_4mpdk"]
+[ext_resource type="AudioStream" path="res://sound/effect/env/ocean.ogg" id="12_gvnhr"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3v0c4"]
+distance = 79.9999
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3wq7n"]
+
+[sub_resource type="Gradient" id="Gradient_3v0c4"]
+colors = PackedColorArray(0, 0.104374, 1, 1, 0.705882, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3wq7n"]
+gradient = SubResource("Gradient_3v0c4")
+fill_from = Vector2(0.985507, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvnhr"]
+atlas = ExtResource("11_n54ms")
+region = Rect2(0, 0, 25, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4mpdk"]
+atlas = ExtResource("11_n54ms")
+region = Rect2(25, 0, 25, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2i8o"]
+atlas = ExtResource("11_n54ms")
+region = Rect2(50, 0, 25, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhhtu"]
+atlas = ExtResource("11_n54ms")
+region = Rect2(75, 0, 25, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1oa0g"]
+atlas = ExtResource("11_n54ms")
+region = Rect2(100, 0, 25, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibrxh"]
+atlas = ExtResource("11_n54ms")
+region = Rect2(125, 0, 25, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rmist"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvnhr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4mpdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2i8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhhtu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1oa0g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibrxh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="PirateMap" type="StaticBody2D"]
+script = ExtResource("1_nmyje")
+
+[node name="ShipGround" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAkACAAAAAAAAgAAAAkACEAAAAAAAkAAAAkAB4AAAAGAAgAAAAkAB8AAAAGAAkAAAAkABwAAAAGAAgAAAAkAB0AAAAGAAkAAAAkABoAAAAGAAgAAAAkABsAAAAGAAkAAAAkABgAAAAGAAgAAAAkABkAAAAGAAkAAAAkABYAAAAGAAgAAAAkABcAAAAGAAkAAAAkABQAAAAGAAgAAAAkABUAAAAGAAkAAAAkABIAAAAGAAgAAAAkABMAAAAGAAkAAAAkABAAAAAGAAgAAAAkABEAAAAGAAkAAAAkAA4AAAAGAAgAAAAkAA8AAAAGAAkAAAAkAAwAAAAGAAgAAAAkAA0AAAAGAAkAAAAkAAoAAAAGAAgAAAAkAAsAAAAGAAkAAAAkAAgAAAAGAAgAAAAkAAkAAAAGAAkAAAAkAAYAAAAGAAgAAAAkAAcAAAAGAAkAAAAkAAQAAAAGAAgAAAAkAAUAAAAGAAkAAAAkAAIAAAAGAAgAAAAkAAMAAAAGAAkAAAAkAAEAAAAGAAkAAAAkAP7/AAAGAAgAAAAkAP//AAAGAAkAAAAkAPz/AAAGAAgAAAAkAP3/AAAGAAkAAAAkAPr/AAAGAAgAAAAkAPv/AAAGAAkAAAAkAPj/AAAGAAgAAAAkAPn/AAAGAAkAAAAkAPb/AAAGAAgAAAAkAPf/AAAGAAkAAAAkAPT/AAAGAAgAAAAkAPX/AAAGAAkAAAAkAPL/AAAGAAgAAAAkAPP/AAAGAAkAAAAkAPD/AAAGAAgAAAAkAPH/AAAGAAkAAAAkAO7/AAAGAAgAAAAkAO//AAAGAAkAAAAkAOz/AAAGAAgAAAAkAO3/AAAGAAkAAAAkAOr/AAAGAAgAAAAkAOv/AAAGAAkAAAAkAOj/AAAGAAgAAAAkAOn/AAAGAAkAAAAkAOb/AAAGAAgAAAAkAOf/AAAGAAkAAAAkAOT/AAAGAAgAAAAkAOX/AAAGAAkAAAAkAOL/AAAGAAgAAAAkAOP/AAAGAAkAAAAkAOD/AAAGAAgAAAAkAOH/AAAGAAkAAAAkAN7/AAAGAAgAAAAkAN//AAAGAAkAAAAQACAAAAAAAAgAAAAQACEAAAAAAAkAAAAQAB4AAAAGAAgAAAAQAB8AAAAGAAkAAAAQABwAAAAGAAgAAAAQAB0AAAAGAAkAAAAQABoAAAAGAAgAAAAQABsAAAAGAAkAAAAQABgAAAAGAAgAAAAQABkAAAAGAAkAAAAQABYAAAAGAAgAAAAQABcAAAAGAAkAAAAQABQAAAAGAAgAAAAQABUAAAAGAAkAAAAQABIAAAAGAAgAAAAQABMAAAAGAAkAAAAQABAAAAAGAAgAAAAQABEAAAAGAAkAAAAQAA4AAAAGAAgAAAAQAA8AAAAGAAkAAAAQAAwAAAAGAAgAAAAQAA0AAAAGAAkAAAAQAAoAAAAGAAgAAAAQAAsAAAAGAAkAAAAQAAgAAAAGAAgAAAAQAAkAAAAGAAkAAAAQAAYAAAAGAAgAAAAQAAcAAAAGAAkAAAAQAAQAAAAGAAgAAAAQAAUAAAAGAAkAAAAQAAIAAAAGAAgAAAAQAAMAAAAGAAkAAAAQAAAAAAAGAAkAAAAQAAEAAAAGAAkAAAAQAP//AAAGAAgAAAAQAP3/AAAGAAgAAAAQAP7/AAAGAAkAAAAQAPv/AAAGAAgAAAAQAPz/AAAGAAkAAAAQAPn/AAAGAAgAAAAQAPr/AAAGAAkAAAAQAPf/AAAGAAgAAAAQAPj/AAAGAAkAAAAQAPX/AAAGAAgAAAAQAPb/AAAGAAkAAAAQAPP/AAAGAAgAAAAQAPT/AAAGAAkAAAAQAPH/AAAGAAgAAAAQAPL/AAAGAAkAAAA5AB4AAAAGAAgAAAA5AB8AAAAGAAkAAAA5ABwAAAAGAAgAAAA5AB0AAAAQAAoAAAA5ABoAAAAGAAgAAAA5ABsAAAAGAAkAAAA5ABgAAAAGAAgAAAA5ABkAAAAGAAkAAAA5ABYAAAAGAAgAAAA5ABcAAAAGAAkAAAA5ABQAAAAGAAgAAAA5ABUAAAAGAAkAAAA5ABIAAAAGAAgAAAA5ABMAAAAGAAkAAAA5ABAAAAAGAAgAAAA5ABEAAAAGAAkAAAA5AA4AAAAGAAgAAAA5AA8AAAAGAAkAAAA5AAwAAAAGAAgAAAA5AA0AAAAGAAkAAAA5AAoAAAAGAAgAAAA5AAsAAAAGAAkAAAA5AAgAAAAGAAgAAAA5AAkAAAAGAAkAAAA5AAYAAAAGAAgAAAA5AAcAAAAGAAkAAAA5AAQAAAAGAAgAAAA5AAUAAAAGAAkAAAA5AAIAAAAMAAoAAAA5AAMAAAAMAAsAAAAQAO//AAAQAAoAAAAQAPD/AAAQAAsAAAAPAO//AAANAAgAAAARAO//AAAQAAgAAAAQAO3/AAAGAAgAAAAQAO7/AAAGAAkAAAAkAAAAAAAGAAgAAAA5AAAAAAAGAAgAAAA5AAEAAAAGAAkAAAA4AAIAAAANAAgAAAA4AB0AAAAHAAoAAAA3AB0AAAAHAAoAAAA6AB0AAAAHAAoAAAA7AB0AAAAHAAoAAAA2AB0AAAAHAAoAAAA1AB4AAAAAABgAAAAzACAAAAAAABgAAAAxACIAAAAAABgAAAA1AB0AAAAPAAoAAAA5ACAAAAAAAAgAAAA5ACEAAAAAAAkAAAA=")
+tile_set = ExtResource("2_yp440")
+
+[node name="Deck" type="TextureRect" parent="."]
+z_index = 5
+offset_top = 410.0
+offset_right = 1152.0
+offset_bottom = 656.0
+texture = ExtResource("2_3v0c4")
+expand_mode = 1
+
+[node name="WorldBoundRight" type="CollisionShape2D" parent="."]
+position = Vector2(1140, 68)
+rotation = 4.71239
+shape = SubResource("WorldBoundaryShape2D_3v0c4")
+
+[node name="WorldBoundLeft" type="CollisionShape2D" parent="."]
+position = Vector2(-77, 68)
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_3v0c4")
+
+[node name="WorldBoundDown" type="CollisionShape2D" parent="."]
+position = Vector2(533, 543)
+shape = SubResource("WorldBoundaryShape2D_3wq7n")
+
+[node name="ParallaxBackground" type="Node2D" parent="."]
+z_index = -1
+
+[node name="SkyGradient" type="Parallax2D" parent="ParallaxBackground"]
+
+[node name="Background" type="TextureRect" parent="ParallaxBackground/SkyGradient"]
+z_index = -1
+offset_top = -850.0
+offset_right = 1154.0
+offset_bottom = 650.0
+texture = SubResource("GradientTexture2D_3wq7n")
+
+[node name="Parallax2D" type="Parallax2D" parent="ParallaxBackground"]
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="TextureRect" type="TextureRect" parent="ParallaxBackground/Parallax2D"]
+modulate = Color(1, 1, 1, 0.545098)
+offset_left = 3.0
+offset_top = 201.0
+offset_right = 1155.0
+offset_bottom = 525.0
+texture = ExtResource("7_j0ai3")
+
+[node name="CloudSpawner" parent="." instance=ExtResource("8_j0ai3")]
+position = Vector2(-33, -818)
+
+[node name="FlagSquare" type="Node2D" parent="."]
+
+[node name="WallBlock" type="Node2D" parent="FlagSquare"]
+
+[node name="StaticObject" parent="FlagSquare/WallBlock" instance=ExtResource("7_mpcxr")]
+position = Vector2(317, 531)
+objectType = 2
+
+[node name="StaticObject2" parent="FlagSquare/WallBlock" instance=ExtResource("7_mpcxr")]
+position = Vector2(334, 531)
+objectType = 2
+
+[node name="StaticObject3" parent="FlagSquare/WallBlock" instance=ExtResource("7_mpcxr")]
+position = Vector2(351, 531)
+objectType = 2
+
+[node name="StaticObject4" parent="FlagSquare/WallBlock" instance=ExtResource("7_mpcxr")]
+position = Vector2(317, 507)
+objectType = 2
+
+[node name="StaticObject5" parent="FlagSquare/WallBlock" instance=ExtResource("7_mpcxr")]
+position = Vector2(334, 507)
+objectType = 2
+
+[node name="StaticObject6" parent="FlagSquare/WallBlock" instance=ExtResource("7_mpcxr")]
+position = Vector2(351, 507)
+objectType = 2
+
+[node name="StaticObject7" parent="FlagSquare/WallBlock" instance=ExtResource("7_mpcxr")]
+position = Vector2(317, 484)
+objectType = 2
+
+[node name="StaticObject8" parent="FlagSquare/WallBlock" instance=ExtResource("7_mpcxr")]
+position = Vector2(334, 484)
+objectType = 2
+
+[node name="StaticObject9" parent="FlagSquare/WallBlock" instance=ExtResource("7_mpcxr")]
+position = Vector2(351, 484)
+objectType = 2
+
+[node name="Seesaw" parent="FlagSquare" instance=ExtResource("4_1f5d1")]
+position = Vector2(213, 420)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="Seesaw2" parent="FlagSquare" instance=ExtResource("4_1f5d1")]
+position = Vector2(71, 333)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="Cannon" parent="FlagSquare" instance=ExtResource("8_yp440")]
+position = Vector2(103, 526)
+
+[node name="FlagLayer" type="TileMapLayer" parent="FlagSquare"]
+tile_map_data = PackedByteArray("AAALAAsAAAANAAgAAAAKAAsAAAAMAAgAAAAMAAsAAAAQAAgAAAAOAAsAAAAQAAgAAAANAAsAAAANAAgAAAAPAAsAAAAQAAgAAAAQAAsAAAAOAAoAAAAJAAsAAAAPAAoAAAA=")
+tile_set = ExtResource("2_yp440")
+
+[node name="Ladder" parent="FlagSquare" instance=ExtResource("9_ek8jc")]
+position = Vector2(176, 195)
+
+[node name="RopeRigid" parent="FlagSquare" instance=ExtResource("8_ek8jc")]
+position = Vector2(263, 130)
+rotation = 0.251327
+
+[node name="Main" type="Node2D" parent="."]
+
+[node name="MainLayer" type="TileMapLayer" parent="Main"]
+tile_map_data = PackedByteArray("AAA5ABMAAAAEAAoAAAA4ABMAAAAQAAgAAAA3ABMAAAANAAgAAAA2ABMAAAAPAAoAAAAkAAUAAAAIAAoAAAAlAAUAAAAHAAoAAAAjAAUAAAAHAAoAAAAmAAUAAAAQAAgAAAAnAAUAAAAQAAgAAAAiAAUAAAAQAAgAAAAhAAUAAAAQAAgAAAAoAAUAAAAOAAoAAAAgAAUAAAAPAAoAAAA6ABMAAAAQAAgAAAA7ABMAAAAOAAoAAAA6AAIAAAAMAAgAAAA7AAIAAAAOAAoAAAA3AAIAAAAPAAoAAAAQAP3/AAAMAAoAAAARAP3/AAAQAAgAAAASAP3/AAAOAAoAAAAPAP3/AAAQAAgAAAAOAP3/AAAPAAoAAAAkAOH/AAAMAAoAAAAlAOH/AAAQAAgAAAAjAOH/AAAQAAgAAAAmAOH/AAAQAAgAAAAiAOH/AAAQAAgAAAAnAOH/AAAQAAgAAAAhAOH/AAAQAAgAAAAoAOH/AAAOAAoAAAAgAOH/AAAPAAoAAAA=")
+tile_set = ExtResource("2_yp440")
+
+[node name="Ladder" parent="Main" instance=ExtResource("9_ek8jc")]
+visible = false
+position = Vector2(884, 323)
+
+[node name="Seesaw" parent="Main" instance=ExtResource("4_1f5d1")]
+position = Vector2(793, 254)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="Seesaw2" parent="Main" instance=ExtResource("4_1f5d1")]
+position = Vector2(413, -1)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="Cannon" parent="Main" instance=ExtResource("8_yp440")]
+position = Vector2(284, -62)
+
+[node name="StaticObject" parent="Main" instance=ExtResource("7_mpcxr")]
+position = Vector2(534, 73)
+
+[node name="StaticObject2" parent="Main" instance=ExtResource("7_mpcxr")]
+position = Vector2(534, 54)
+
+[node name="Cannon2" parent="Main" instance=ExtResource("8_yp440")]
+position = Vector2(284, -287)
+
+[node name="Seesaw3" parent="Main" instance=ExtResource("4_1f5d1")]
+position = Vector2(584, -84)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="Seesaw4" parent="Main" instance=ExtResource("4_1f5d1")]
+position = Vector2(732, -149)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="Seesaw5" parent="Main" instance=ExtResource("4_1f5d1")]
+position = Vector2(584, -222)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="Seesaw6" parent="Main" instance=ExtResource("4_1f5d1")]
+position = Vector2(433, -268)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="Seesaw7" parent="Main" instance=ExtResource("4_1f5d1")]
+position = Vector2(584, -354)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="Seesaw8" parent="Main" instance=ExtResource("4_1f5d1")]
+position = Vector2(734, -399)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="Seesaw9" parent="Main" instance=ExtResource("4_1f5d1")]
+position = Vector2(701, 175)
+maxAngleDegrees = 40.0
+springStiffness = 2.0
+dampingFactor = 0.5
+playerTorque = 0.3
+landingImpact = 5.0
+
+[node name="RopeRigid" parent="Main" instance=ExtResource("8_ek8jc")]
+position = Vector2(584, -18)
+
+[node name="RopeRigid2" parent="Main" instance=ExtResource("8_ek8jc")]
+position = Vector2(584, -182)
+
+[node name="RopeRigid3" parent="Main" instance=ExtResource("8_ek8jc")]
+position = Vector2(584, -316)
+
+[node name="RopeRigid4" parent="Main" instance=ExtResource("8_ek8jc")]
+position = Vector2(584, -446)
+
+[node name="PirateFlag" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(612, -524)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_rmist")
+autoplay = "default"
+frame_progress = 0.187285
+
+[node name="RestartMarker" type="Marker2D" parent="."]
+position = Vector2(760, 534)
+
+[node name="Effects" type="Node2D" parent="."]
+
+[node name="Gulls1" type="AudioStreamPlayer2D" parent="Effects"]
+position = Vector2(912, -447)
+stream = ExtResource("12_4mpdk")
+volume_db = 6.0
+max_distance = 1000.0
+bus = &"Effect"
+
+[node name="Gulls2" type="AudioStreamPlayer2D" parent="Effects"]
+position = Vector2(152, -561)
+stream = ExtResource("12_4mpdk")
+volume_db = 6.0
+max_distance = 150.0
+bus = &"Effect"
+
+[node name="Sea" type="AudioStreamPlayer2D" parent="Effects"]
+position = Vector2(596, 527)
+stream = ExtResource("12_gvnhr")
+volume_db = 6.0
+autoplay = true
+bus = &"Effect"
+
+[node name="GullsTimer" type="Timer" parent="Effects"]
+autostart = true
+
+[connection signal="timeout" from="Effects/GullsTimer" to="." method="_on_gulls_timer_timeout"]

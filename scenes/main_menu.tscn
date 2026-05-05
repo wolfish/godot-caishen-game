@@ -1,0 +1,1223 @@
+[gd_scene load_steps=73 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_wu84c"]
+[ext_resource type="AudioStream" path="res://sound/music/temple.ogg" id="2_1468l"]
+[ext_resource type="PackedScene" path="res://scenes/game_logo.tscn" id="2_ekxnf"]
+[ext_resource type="StyleBox" path="res://themes/primary_button.tres" id="4_flqon"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/fastForward.png" id="5_rcqid"]
+[ext_resource type="StyleBox" path="res://themes/cancel_focus_button.tres" id="6_q13xq"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/trophy.png" id="7_7b55j"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/wrench.png" id="8_5pajh"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/question.png" id="9_j7ex8"]
+[ext_resource type="StyleBox" path="res://themes/negative_button.tres" id="10_a8gd2"]
+[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/door.png" id="11_hstxw"]
+[ext_resource type="FontFile" path="res://fonts/PixelifySans-Bold.ttf" id="12_7b55j"]
+[ext_resource type="PackedScene" path="res://scenes/options_menu.tscn" id="13_rcqid"]
+[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="15_svtp6"]
+[ext_resource type="Texture2D" path="res://sprites/clouds/Sunny/Cloud-10.png" id="16_j7ex8"]
+[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="17_1dfpl"]
+[ext_resource type="PackedScene" path="res://scenes/player_menu.tscn" id="17_j7ex8"]
+[ext_resource type="PackedScene" path="res://scenes/credits.tscn" id="18_a8gd2"]
+[ext_resource type="AudioStream" path="res://sound/music/Adventure.ogg" id="19_01xyg"]
+[ext_resource type="Shader" path="res://shaders/fireworks.gdshader" id="19_hstxw"]
+[ext_resource type="FontFile" path="res://fonts/Tiny5-Regular.ttf" id="19_q13xq"]
+[ext_resource type="PackedScene" path="res://scenes/achievements.tscn" id="20_8egab"]
+[ext_resource type="Texture2D" path="res://sprites/ui/key_esc.png" id="24_xyero"]
+[ext_resource type="Material" path="res://themes/button_displacement.tres" id="26_6h3lr"]
+[ext_resource type="StyleBox" path="res://themes/primary_focus_button.tres" id="27_4puye"]
+[ext_resource type="Texture2D" path="res://sprites/ui/key_w.png" id="27_dj67d"]
+[ext_resource type="Texture2D" path="res://sprites/ui/key_s.png" id="28_6vcge"]
+[ext_resource type="Texture2D" path="res://sprites/ui/f1_key.png" id="28_u43bj"]
+[ext_resource type="Texture2D" path="res://sprites/ui/key_d.png" id="29_ip0br"]
+[ext_resource type="Texture2D" path="res://sprites/ui/key_a.png" id="30_xyero"]
+[ext_resource type="Texture2D" path="res://sprites/ui/controller/button_start.png" id="31_c6nra"]
+[ext_resource type="Texture2D" path="res://sprites/ui/key_space.png" id="31_tcusk"]
+[ext_resource type="Shader" path="res://shaders/universal_transition.gdshader" id="32_dj67d"]
+[ext_resource type="Texture2D" path="res://sprites/ui/controller/dpad_anim.png" id="32_qw82i"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="33_6vcge"]
+[ext_resource type="Texture2D" path="res://sprites/ui/controller/stick_anim.png" id="33_qw82i"]
+[ext_resource type="Texture2D" path="res://sprites/ui/controller/button_a.png" id="34_1468l"]
+[ext_resource type="PackedScene" path="res://scenes/confirmation_box.tscn" id="34_ip0br"]
+[ext_resource type="PackedScene" path="res://scenes/sound_ui.tscn" id="36_tcusk"]
+[ext_resource type="PackedScene" path="res://scenes/cloud_spawner.tscn" id="37_cloud"]
+
+[sub_resource type="Gradient" id="Gradient_l6cm7"]
+colors = PackedColorArray(0, 0.431373, 1, 1, 0.776471, 0.85098, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ekxnf"]
+gradient = SubResource("Gradient_l6cm7")
+use_hdr = true
+repeat = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8egab"]
+shader = ExtResource("19_hstxw")
+shader_parameter/s11 = 0.8
+shader_parameter/s33 = 0.13
+shader_parameter/s55 = 0.16
+shader_parameter/s77 = 0.9
+shader_parameter/s99 = 6.5
+shader_parameter/Praticle_num = 15
+shader_parameter/Range = 0.75
+shader_parameter/speed = 1.0
+shader_parameter/gravity = 0.5
+shader_parameter/TimeStep = 5
+shader_parameter/ShneyMagnitude = 1.0
+
+[sub_resource type="Animation" id="Animation_3wgol"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MenuContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("IntroText1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("IntroText2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("IntroText3:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Fireworks:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MenuMusic:volume_db")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("IntroText4:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("IntroText5:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("IntroText6:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Controls:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("GameLogo:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("IntroMusic:playing")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("MenuContainer:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_ip0br"]
+resource_name = "end_intro"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Controls:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qywvv"]
+resource_name = "start_intro"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MenuContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("IntroText1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 1, 8, 8.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("IntroText2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3, 3.5, 8, 8.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("IntroText3:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(6, 6.5, 8, 8.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Fireworks:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MenuMusic:volume_db")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -60.0]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PlayerMenu")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(10),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"wakeUp"
+}]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("IntroText4:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(11, 11.5, 19, 19.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("IntroText5:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(13, 13.5, 19, 19.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("IntroText6:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(16, 16.5, 19, 19.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Controls:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(19.5, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("GameLogo:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("IntroMusic:playing")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/13/type = "method"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("PlayerMenu")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(20),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"menuControl"
+}]
+}
+tracks/14/type = "method"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath(".")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"startFireworks"
+}]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("MenuContainer:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1acrt"]
+_data = {
+&"RESET": SubResource("Animation_3wgol"),
+&"end_intro": SubResource("Animation_ip0br"),
+&"start_intro": SubResource("Animation_qywvv")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1acrt"]
+shader = ExtResource("15_svtp6")
+shader_parameter/interval = 0.3
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 1.0
+shader_parameter/intensityY = 1.0
+shader_parameter/seed = 42.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1468l"]
+shader = ExtResource("15_svtp6")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 0.5
+shader_parameter/intensityY = 0.5
+shader_parameter/seed = 42.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_01xyg"]
+shader = ExtResource("15_svtp6")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 0.5
+shader_parameter/intensityY = 0.5
+shader_parameter/seed = 42.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wadof"]
+shader = ExtResource("15_svtp6")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 0.5
+shader_parameter/intensityY = 0.5
+shader_parameter/seed = 42.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b4jiv"]
+shader = ExtResource("15_svtp6")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 0.5
+shader_parameter/intensityY = 0.5
+shader_parameter/seed = 42.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4jiv"]
+atlas = ExtResource("32_qw82i")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68b7m"]
+atlas = ExtResource("32_qw82i")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vanrq"]
+atlas = ExtResource("32_qw82i")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybca7"]
+atlas = ExtResource("32_qw82i")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k5xsf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4jiv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68b7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vanrq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybca7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_68b7m"]
+shader = ExtResource("15_svtp6")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 0.5
+shader_parameter/intensityY = 0.5
+shader_parameter/seed = 42.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5xsf"]
+atlas = ExtResource("33_qw82i")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71lbq"]
+atlas = ExtResource("33_qw82i")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akqfu"]
+atlas = ExtResource("33_qw82i")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb34c"]
+atlas = ExtResource("33_qw82i")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sgh51"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5xsf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71lbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akqfu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mb34c")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6h3lr"]
+distance = -187.0
+
+[sub_resource type="Gradient" id="Gradient_dj67d"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6vcge"]
+gradient = SubResource("Gradient_dj67d")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6vcge"]
+shader = ExtResource("32_dj67d")
+shader_parameter/use_sprite_alpha = true
+shader_parameter/use_transition_texture = false
+shader_parameter/transition_type = 2
+shader_parameter/position = Vector2(0.5, 0.5)
+shader_parameter/invert = false
+shader_parameter/grid_size = Vector2(1, 1)
+shader_parameter/rotation_angle = 0.0
+shader_parameter/global_x_mirror = false
+shader_parameter/global_y_mirror = false
+shader_parameter/local_x_mirror = false
+shader_parameter/local_y_mirror = false
+shader_parameter/stagger = Vector2(0, 0)
+shader_parameter/cumulative_stagger_flip = false
+shader_parameter/cumulative_stagger = Vector2(0, 0)
+shader_parameter/stagger_frequency = Vector2i(2, 2)
+shader_parameter/flip_frequency = Vector2i(1, 1)
+shader_parameter/basic_feather = 0.0
+shader_parameter/mask_texture = SubResource("GradientTexture2D_6vcge")
+shader_parameter/use_mask_size = false
+shader_parameter/mask_size = Vector2(100, 100)
+shader_parameter/edges = 6
+shader_parameter/shape_feather = 1.0
+shader_parameter/sectors = 1
+shader_parameter/clock_feather = 0.0
+shader_parameter/progress = 2.0
+shader_parameter/progress_bias = Vector2(0, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ekxnf"]
+
+[sub_resource type="Animation" id="Animation_6vcge"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoadingText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dj67d"]
+resource_name = "finish_intro"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [2.0, -1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LoadingText:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.75, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ip0br"]
+_data = {
+&"RESET": SubResource("Animation_6vcge"),
+&"finish_intro": SubResource("Animation_dj67d")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qw82i"]
+shader = ExtResource("15_svtp6")
+shader_parameter/interval = 0.5
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 1.0
+shader_parameter/intensityY = 1.0
+shader_parameter/seed = 42.0
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_wu84c")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_1468l")
+autoplay = true
+bus = &"Music"
+
+[node name="Background" type="TextureRect" parent="."]
+offset_left = 1160.0
+offset_top = -5.0
+offset_right = 1848.0
+offset_bottom = 1166.0
+rotation = 1.5708
+texture = SubResource("GradientTexture2D_ekxnf")
+metadata/_edit_lock_ = true
+
+[node name="GameLogo" parent="." instance=ExtResource("2_ekxnf")]
+z_index = 1
+position = Vector2(19, 35)
+
+[node name="OptionsMenu" parent="." instance=ExtResource("13_rcqid")]
+visible = false
+offset = Vector2(5, 5)
+transform = Transform2D(3, 0, 0, 3, 5, 5)
+
+[node name="CloudSpawner" parent="." instance=ExtResource("37_cloud")]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = 1
+offset_left = 674.0
+offset_top = 370.0
+offset_right = 873.0
+offset_bottom = 460.0
+texture = ExtResource("16_j7ex8")
+
+[node name="PlayerMenu" parent="." instance=ExtResource("17_j7ex8")]
+z_index = 1
+position = Vector2(765, 407)
+
+[node name="Credits" parent="." instance=ExtResource("18_a8gd2")]
+layer = 3
+visible = false
+
+[node name="Achievements" parent="." instance=ExtResource("20_8egab")]
+layer = 4
+visible = false
+
+[node name="Fireworks" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_8egab")
+offset_left = -20.0
+offset_top = -15.0
+offset_right = 1166.0
+offset_bottom = 711.0
+color = Color(1, 1, 1, 0)
+
+[node name="IntroAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1acrt")
+}
+
+[node name="IntroMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_01xyg")
+volume_db = 4.0
+bus = &"Music"
+
+[node name="FireworksEffect" type="AudioStreamPlayer" parent="."]
+volume_db = 10.0
+max_polyphony = 6
+bus = &"Effect"
+
+[node name="FireworksTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="IntroText1" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+material = SubResource("ShaderMaterial_1acrt")
+offset_left = 686.0
+offset_top = 3.0
+offset_right = 1101.0
+offset_bottom = 217.0
+theme_override_colors/default_color = Color(1, 0.909804, 0.592157, 1)
+theme_override_fonts/normal_font = ExtResource("19_q13xq")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "GOD OF PROSPERITY"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroText2" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+material = SubResource("ShaderMaterial_1acrt")
+offset_left = 235.0
+offset_top = 151.0
+offset_right = 930.0
+offset_bottom = 365.0
+theme_override_colors/default_color = Color(1, 0.909804, 0.592157, 1)
+theme_override_fonts/normal_font = ExtResource("19_q13xq")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "WAS SLEEPING IN HEAVEN"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroText3" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+material = SubResource("ShaderMaterial_1acrt")
+offset_left = 383.0
+offset_top = 458.0
+offset_right = 798.0
+offset_bottom = 672.0
+theme_override_colors/default_color = Color(0.999003, 0.232614, 0.166436, 1)
+theme_override_fonts/normal_font = ExtResource("19_q13xq")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[shake]BUT SUDDENLY...[/shake]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+
+[node name="KeyW" type="TextureRect" parent="Controls"]
+visible = false
+material = ExtResource("26_6h3lr")
+offset_left = 220.0
+offset_top = 288.0
+offset_right = 260.0
+offset_bottom = 328.0
+texture = ExtResource("27_dj67d")
+
+[node name="KeyS" type="TextureRect" parent="Controls"]
+visible = false
+material = ExtResource("26_6h3lr")
+offset_left = 220.0
+offset_top = 332.0
+offset_right = 260.0
+offset_bottom = 372.0
+texture = ExtResource("28_6vcge")
+
+[node name="KeyD" type="TextureRect" parent="Controls"]
+visible = false
+material = ExtResource("26_6h3lr")
+offset_left = 264.0
+offset_top = 333.0
+offset_right = 304.0
+offset_bottom = 373.0
+texture = ExtResource("29_ip0br")
+
+[node name="KeyA" type="TextureRect" parent="Controls"]
+visible = false
+material = ExtResource("26_6h3lr")
+offset_left = 175.0
+offset_top = 333.0
+offset_right = 215.0
+offset_bottom = 373.0
+texture = ExtResource("30_xyero")
+
+[node name="IntroText1" type="RichTextLabel" parent="Controls"]
+material = SubResource("ShaderMaterial_1acrt")
+offset_left = 28.0
+offset_top = 459.0
+offset_right = 443.0
+offset_bottom = 673.0
+theme_override_colors/default_color = Color(0.998556, 0.100272, 0.0452211, 1)
+theme_override_fonts/normal_font = ExtResource("12_7b55j")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "START"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeySpace" type="TextureRect" parent="Controls"]
+visible = false
+material = ExtResource("26_6h3lr")
+offset_left = 159.0
+offset_top = 468.0
+offset_right = 312.0
+offset_bottom = 537.0
+texture = ExtResource("31_tcusk")
+
+[node name="IntroText2" type="RichTextLabel" parent="Controls"]
+material = SubResource("ShaderMaterial_1acrt")
+offset_left = 34.0
+offset_top = 297.0
+offset_right = 449.0
+offset_bottom = 511.0
+theme_override_colors/default_color = Color(1, 0.909804, 0.592157, 1)
+theme_override_fonts/normal_font = ExtResource("12_7b55j")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "MOVE"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyEsc" type="TextureRect" parent="Controls"]
+visible = false
+material = SubResource("ShaderMaterial_1468l")
+offset_left = 20.0
+offset_top = 139.0
+offset_right = 60.0
+offset_bottom = 179.0
+texture = ExtResource("24_xyero")
+
+[node name="KeyF1" type="TextureRect" parent="Controls"]
+visible = false
+material = SubResource("ShaderMaterial_01xyg")
+offset_left = 70.0
+offset_top = 140.0
+offset_right = 110.0
+offset_bottom = 180.0
+texture = ExtResource("28_u43bj")
+
+[node name="EscKeyText" type="RichTextLabel" parent="Controls"]
+material = SubResource("ShaderMaterial_1acrt")
+offset_left = 58.0
+offset_top = 53.0
+offset_right = 473.0
+offset_bottom = 267.0
+theme_override_colors/default_color = Color(1, 0.909804, 0.592157, 1)
+theme_override_fonts/normal_font = ExtResource("12_7b55j")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "MENU / PAUSE"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyEscController" type="TextureRect" parent="Controls"]
+material = SubResource("ShaderMaterial_wadof")
+offset_left = 62.0
+offset_top = 127.0
+offset_right = 126.0
+offset_bottom = 191.0
+texture = ExtResource("31_c6nra")
+
+[node name="KeyMoveDpad" type="AnimatedSprite2D" parent="Controls"]
+material = SubResource("ShaderMaterial_b4jiv")
+position = Vector2(182, 340)
+sprite_frames = SubResource("SpriteFrames_k5xsf")
+autoplay = "default"
+frame_progress = 0.911375
+
+[node name="KeyMoveStick" type="AnimatedSprite2D" parent="Controls"]
+material = SubResource("ShaderMaterial_68b7m")
+position = Vector2(303, 340)
+sprite_frames = SubResource("SpriteFrames_sgh51")
+autoplay = "default"
+frame_progress = 0.237846
+
+[node name="KeyAController" type="TextureRect" parent="Controls"]
+material = SubResource("ShaderMaterial_wadof")
+offset_left = 202.0
+offset_top = 467.0
+offset_right = 266.0
+offset_bottom = 531.0
+texture = ExtResource("34_1468l")
+
+[node name="IntroText4" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+material = SubResource("ShaderMaterial_1acrt")
+offset_left = 231.0
+offset_right = 926.0
+offset_bottom = 214.0
+theme_override_colors/default_color = Color(1, 0.911569, 0.593572, 1)
+theme_override_fonts/normal_font = ExtResource("19_q13xq")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "FROM THE VILLAGE IN THE EAST SOMEONE SET OFF FIREWORKS
+"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroText5" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+material = SubResource("ShaderMaterial_1acrt")
+offset_left = 235.0
+offset_top = 146.0
+offset_right = 930.0
+offset_bottom = 360.0
+theme_override_colors/default_color = Color(1, 0.909804, 0.592157, 1)
+theme_override_fonts/normal_font = ExtResource("19_q13xq")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "MEANING THAT THEY ARE IN TROUBLE"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroText6" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+material = SubResource("ShaderMaterial_1acrt")
+offset_left = 9.0
+offset_top = 442.0
+offset_right = 1170.0
+offset_bottom = 656.0
+theme_override_colors/default_color = Color(0.999003, 0.232614, 0.166436, 1)
+theme_override_fonts/normal_font = ExtResource("19_q13xq")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[shake]CAISHEN RUSHED TO HELP THEM![/shake]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WorldBoundaries" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundaries"]
+position = Vector2(570, 446)
+shape = SubResource("WorldBoundaryShape2D_6h3lr")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WorldBoundaries"]
+position = Vector2(188, 252)
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_6h3lr")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldBoundaries"]
+position = Vector2(966, 370)
+rotation = -1.5708
+shape = SubResource("WorldBoundaryShape2D_6h3lr")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="WorldBoundaries"]
+position = Vector2(580, 189)
+rotation = 3.14159
+shape = SubResource("WorldBoundaryShape2D_6h3lr")
+
+[node name="AudioListener2D" type="AudioListener2D" parent="."]
+position = Vector2(599, 348)
+current = true
+
+[node name="Transition" type="ColorRect" parent="."]
+z_index = 6
+material = SubResource("ShaderMaterial_6vcge")
+offset_right = 1180.0
+offset_bottom = 650.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="MenuContainer" type="PanelContainer" parent="."]
+z_index = 2
+offset_right = 354.0
+offset_bottom = 647.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ekxnf")
+
+[node name="MarginContainer2" type="MarginContainer" parent="MenuContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="NewGameButton" type="Button" parent="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_top = NodePath("../ExitButton")
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = ExtResource("27_4puye")
+theme_override_styles/normal = ExtResource("4_flqon")
+text = "NEW GAME"
+icon = ExtResource("5_rcqid")
+
+[node name="AchievmentsButton" type="Button" parent="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = ExtResource("27_4puye")
+theme_override_styles/normal = ExtResource("4_flqon")
+text = "ACHIEVEMENTS"
+icon = ExtResource("7_7b55j")
+
+[node name="OptionsButton" type="Button" parent="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = ExtResource("27_4puye")
+theme_override_styles/normal = ExtResource("4_flqon")
+text = "OPTIONS"
+icon = ExtResource("8_5pajh")
+
+[node name="CreditsButton" type="Button" parent="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = ExtResource("27_4puye")
+theme_override_styles/normal = ExtResource("4_flqon")
+text = "CREDITS"
+icon = ExtResource("9_j7ex8")
+
+[node name="ExitButton" type="Button" parent="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../NewGameButton")
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = ExtResource("6_q13xq")
+theme_override_styles/normal = ExtResource("10_a8gd2")
+text = "EXIT"
+icon = ExtResource("11_hstxw")
+
+[node name="MarginContainer2" type="MarginContainer" parent="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="IntroFinishAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ip0br")
+}
+
+[node name="SkipIntro" parent="." instance=ExtResource("34_ip0br")]
+visible = false
+confirmationText = "Do you want to skip intro?"
+confirmationAction = 3
+
+[node name="PauseMenu" parent="." instance=ExtResource("33_6vcge")]
+visible = false
+
+[node name="SoundUI" parent="." instance=ExtResource("36_tcusk")]
+
+[node name="LoadingText" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 99
+material = SubResource("ShaderMaterial_qw82i")
+offset_left = 702.0
+offset_top = 544.0
+offset_right = 1151.0
+offset_bottom = 646.0
+theme_override_colors/table_border = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("17_1dfpl")
+theme_override_font_sizes/normal_font_size = 48
+text = "LOADING..."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Version" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0.392157)
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("17_1dfpl")
+text = "v1.1.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 0
+
+[node name="ControllerHintIcon" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -18.0
+offset_right = -8.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("34_1468l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WebExit" parent="." instance=ExtResource("34_ip0br")]
+visible = false
+confirmationText = "JUST CLOSE THIS TAB OR BROWSER :)"
+
+[connection signal="visibility_changed" from="OptionsMenu" to="." method="_on_options_menu_visibility_changed"]
+[connection signal="descentFinished" from="PlayerMenu" to="." method="_on_player_menu_descent_finished"]
+[connection signal="descentStarted" from="PlayerMenu" to="." method="_on_player_menu_descent_started"]
+[connection signal="visibility_changed" from="Credits" to="." method="_on_credits_visibility_changed"]
+[connection signal="visibility_changed" from="Achievements" to="." method="_on_achievements_visibility_changed"]
+[connection signal="animation_finished" from="IntroAnimation" to="." method="_on_intro_animation_finished"]
+[connection signal="timeout" from="FireworksTimer" to="." method="_on_fireworks_timer_timeout"]
+[connection signal="focus_entered" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/NewGameButton" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/NewGameButton" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/NewGameButton" to="SoundUI" method="_on_warning_displayed"]
+[connection signal="focus_entered" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/AchievmentsButton" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/AchievmentsButton" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/AchievmentsButton" to="." method="_on_achievments_button_pressed"]
+[connection signal="pressed" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/AchievmentsButton" to="SoundUI" method="_on_button_click"]
+[connection signal="focus_entered" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/OptionsButton" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/OptionsButton" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/OptionsButton" to="SoundUI" method="_on_button_click"]
+[connection signal="focus_entered" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/CreditsButton" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/CreditsButton" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/CreditsButton" to="SoundUI" method="_on_button_click"]
+[connection signal="focus_entered" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/ExitButton" to="SoundUI" method="_on_button_focus_entered"]
+[connection signal="mouse_entered" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/ExitButton" to="SoundUI" method="_on_button_mouse_entered"]
+[connection signal="pressed" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="MenuContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer2/VBoxContainer/ExitButton" to="SoundUI" method="_on_action_confirmed"]
+[connection signal="animation_finished" from="IntroFinishAnimation" to="." method="_on_intro_finish_animation_finished"]
+[connection signal="confirmed" from="SkipIntro" to="." method="_on_skip_intro_confirmed"]
+[connection signal="rejected" from="SkipIntro" to="." method="_on_skip_intro_rejected"]
+[connection signal="confirmed" from="WebExit" to="." method="_on_web_exit_confirmed"]
+[connection signal="rejected" from="WebExit" to="." method="_on_web_exit_confirmed"]

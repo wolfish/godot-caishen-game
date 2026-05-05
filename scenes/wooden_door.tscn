@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/worldmap/door2x1_2.png" id="2_0c2ck"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n6vha"]
+size = Vector2(13, 12)
+
+[node name="WoodenDoor" type="Area2D"]
+
+[node name="DoorTexture" type="Sprite2D" parent="."]
+scale = Vector2(0.726191, 0.869048)
+texture = ExtResource("2_0c2ck")
+
+[node name="DoorCollission" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_n6vha")

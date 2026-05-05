@@ -1,0 +1,46 @@
+~ start
+if Globals.dialogueTopic['woodsman.intro']:
+	=> questions
+Woodsman: [wave]Hello [shine]Caishen[/shine]![/wave]\nIf you are going into the forest, you'd better watch out!
+Woodsman: There's an angry warthog on the loose! It attacks everything it sees!
+Woodsman: One hit can take down anyone! Including you!
+set Globals.dialogueTopic['woodsman.intro'] = true
+=> questions
+
+~ questions
+Woodsman: Got any questions?
+- What's a warthog?
+	Woodsman: It's just a pig, but from Africa
+	Woodsman: Normally, it's pretty tame, but when financial problems started it had gone mad!
+	Woodsman: Until the situation in the village is resolved, keep your distance from it!
+	=> questions
+- What can I do for you? [if !Globals.dialogueTopic['woodsman.questAsk']]
+	Woodsman: For me? Nothing. I'm not homeless like the rest. I live in the forest.
+	Woodsman: I was always keeping away from all those "conveniences" of modern world, so the [shake]AI[/shake] crisis didn't affect me
+	Woodsman: I'm standing here to keep an eye on the warthog, so it won't get out of the forest and attack somebody
+	Woodsman: But thank you for asking!
+	set Globals.dialogueTopic['woodsman.questAsk'] = true
+	=> questions
+- What's with that chest in the woods? [if Globals.dialogueTopic['woodsman.chest'] and !Globals.chestKey]
+	Woodsman: Yeah, I saw it too but it is locked
+	Woodsman: I don't know how to open it, try visiting the Pirate on ship
+	Woodsman: He's a local smartass, maybe he can help somehow
+	=> questions
+- Thanks, that's all
+	do Globals.endDialogue()
+	=> END
+=> END
+
+~ epilogue
+if Globals.cpuKilled:
+	Woodsman: Haha, look at him running! Like a doe in the woods!
+if Globals.cpuSpared:
+	Woodsman: Well... He had it coming for trusting that [shake]AI[/shake] so much
+Woodsman: The financial situation has improved, I can see it by the behavior of creatures in the woods
+if Globals.warthogPet:
+	Woodsman: But you saw that yourself when you visited the warthog!
+else:
+	Woodsman: Before you came here, you could visit the warthog in the woods to see it for yourself
+Woodsman: Thank you, [shine]Caishen[/shine], and goodbye!
+do Globals.endDialogue()
+=> END!

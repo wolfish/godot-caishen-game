@@ -1,0 +1,2609 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/epilogue/frame.png" id="1_6m6kc"]
+[ext_resource type="Script" path="res://scripts/epilogue_image.gd" id="1_q3hf0"]
+[ext_resource type="Texture2D" path="res://sprites/epilogue/moon.png" id="2_43qwq"]
+[ext_resource type="Texture2D" path="res://sprites/epilogue/sky.png" id="2_ln658"]
+[ext_resource type="Texture2D" path="res://sprites/flares/sparkle.png" id="4_6do5a"]
+[ext_resource type="Texture2D" path="res://sprites/flares/star.png" id="4_43qwq"]
+[ext_resource type="Texture2D" path="res://sprites/epilogue/killed_back.png" id="7_85ssu"]
+[ext_resource type="Texture2D" path="res://sprites/epilogue/village_houses.png" id="7_wmrqi"]
+[ext_resource type="Texture2D" path="res://sprites/flares/i0.png" id="8_7a8re"]
+[ext_resource type="Texture2D" path="res://sprites/flares/quadangle.png" id="8_cgs1j"]
+[ext_resource type="Texture2D" path="res://sprites/epilogue/killed_front.png" id="8_xpbl8"]
+[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="9_3lapx"]
+[ext_resource type="FontFile" path="res://fonts/Tiny5-Regular.ttf" id="10_e6qe8"]
+[ext_resource type="AudioStream" path="res://sound/effect/orchard/Crows.ogg" id="11_nkjqj"]
+[ext_resource type="Texture2D" path="res://sprites/epilogue/street_lamps.png" id="12_cgs1j"]
+[ext_resource type="Texture2D" path="res://sprites/epilogue/spared_back.png" id="13_uy5ba"]
+[ext_resource type="Texture2D" path="res://sprites/orchard/crow_flap.png" id="13_vvue7"]
+[ext_resource type="Texture2D" path="res://sprites/epilogue/muzzleflash.png" id="14_3sx6q"]
+[ext_resource type="Texture2D" path="res://sprites/orchard/crow_idle.png" id="14_nkjqj"]
+[ext_resource type="PackedScene" path="res://scenes/cpu_boss.tscn" id="15_fhwav"]
+[ext_resource type="Texture2D" path="res://sprites/epilogue/spared_front.png" id="15_q3qyc"]
+[ext_resource type="AudioStream" path="res://sound/effect/orchard/horn.ogg" id="18_y2r74"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7lw5r"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_b7ju6"]
+blend_mode = 1
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y2r74"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_vvue7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_nkjqj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3sx6q"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3lapx"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e6qe8"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Animation_b7ju6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StreetLamp1:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StreetLamp2:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StreetLamp3:energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("StreetLamp4:energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.5]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("StreetLamp5:energy")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("StreetLamp6:energy")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_cgs1j"]
+resource_name = "pulse"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StreetLamp1:energy")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StreetLamp2:energy")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StreetLamp3:energy")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("StreetLamp4:energy")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("StreetLamp5:energy")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("StreetLamp6:energy")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.5, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vvue7"]
+_data = {
+&"RESET": SubResource("Animation_b7ju6"),
+&"pulse": SubResource("Animation_cgs1j")
+}
+
+[sub_resource type="Environment" id="Environment_7lw5r"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.5
+glow_bloom = 0.2
+glow_hdr_threshold = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_85ssu"]
+shader = ExtResource("9_3lapx")
+shader_parameter/interval = 0.3
+shader_parameter/timeDelay = 0.0
+shader_parameter/intensityX = 0.5
+shader_parameter/intensityY = 0.5
+shader_parameter/seed = 42.0
+
+[sub_resource type="Animation" id="Animation_nkjqj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frame/Sky:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-15, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Frame/Moon:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(62, 42)]
+}
+
+[sub_resource type="Animation" id="Animation_vvue7"]
+resource_name = "scroll_sky"
+length = 60.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frame/Sky:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-15, 0), Vector2(-800, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Frame/Moon:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 30, 60),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-117, 96), Vector2(520, -80), Vector2(1107, 140)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y2r74"]
+_data = {
+&"RESET": SubResource("Animation_nkjqj"),
+&"scroll_sky": SubResource("Animation_vvue7")
+}
+
+[sub_resource type="Animation" id="Animation_uy5ba"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("KilledSubtitles/KilledSub1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("KilledSubtitles/KilledSub1:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("KilledSubtitles/KilledSub2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("KilledSubtitles/KilledSub2:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("KilledSubtitles/KilledSub3:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("KilledSubtitles/KilledSub3:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Frame/KilledBack:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Frame/KilledBack:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Frame/KilledFront:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Frame/KilledFront:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("KilledSubtitles/KilledSub4:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("KilledSubtitles/KilledSub4:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("KilledSubtitles/KilledSub5:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("KilledSubtitles/KilledSub5:modulate")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath(".:modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("SparedSubtitles/SparedSub1:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("SparedSubtitles/SparedSub2:modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("SparedSubtitles/SparedSub3:modulate")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("SparedSubtitles/SparedSub4:modulate")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("SparedSubtitles/SparedSub5:modulate")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Frame/SparedBack:modulate")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Frame/SparedFront:modulate")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_q3qyc"]
+resource_name = "epilogue_ended"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3sx6q"]
+resource_name = "epilogue_started"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_y2r74"]
+resource_name = "killed_ending"
+length = 40.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("KilledSubtitles/KilledSub1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 2, 6, 6.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("KilledSubtitles/KilledSub1:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("KilledSubtitles/KilledSub2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(7),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("KilledSubtitles/KilledSub2:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(7, 7.5, 12, 12.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("KilledSubtitles/KilledSub3:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(13),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("KilledSubtitles/KilledSub3:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(13, 13.5, 19.5, 20),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Frame/KilledBack:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(12.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Frame/KilledBack:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(12.5, 13),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Frame/KilledFront:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(20),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Frame/KilledFront:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(20, 20.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("KilledSubtitles/KilledSub4:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(20.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("KilledSubtitles/KilledSub4:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(20.5, 21, 27, 27.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("KilledSubtitles/KilledSub5:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(28),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("KilledSubtitles/KilledSub5:modulate")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(28, 28.5, 39.5, 40),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fhwav"]
+resource_name = "spared_ending"
+length = 38.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SparedSubtitles/SparedSub1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 1.5, 9, 9.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SparedSubtitles/SparedSub2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(9.5, 10, 16, 16.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SparedSubtitles/SparedSub3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(16.5, 17, 23, 23.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SparedSubtitles/SparedSub4:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(23.5, 24, 30, 30.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SparedSubtitles/SparedSub5:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(30.5, 31, 37, 37.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Frame/SparedBack:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(16.5, 17),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Frame/SparedFront:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(23.5, 24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3sx6q"]
+_data = {
+&"RESET": SubResource("Animation_uy5ba"),
+&"epilogue_ended": SubResource("Animation_q3qyc"),
+&"epilogue_started": SubResource("Animation_3sx6q"),
+&"killed_ending": SubResource("Animation_y2r74"),
+&"spared_ending": SubResource("Animation_fhwav")
+}
+
+[node name="EpilogueImage" type="Node2D"]
+modulate = Color(1, 1, 1, 0)
+script = ExtResource("1_q3hf0")
+
+[node name="Frame" type="TextureRect" parent="."]
+clip_contents = true
+offset_left = 26.0
+offset_top = 24.0
+offset_right = 1126.0
+offset_bottom = 624.0
+texture = ExtResource("1_6m6kc")
+metadata/_edit_lock_ = true
+
+[node name="Sky" type="TextureRect" parent="Frame"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = -15.0
+offset_right = 1905.0
+offset_bottom = 602.0
+texture = ExtResource("2_ln658")
+metadata/_edit_lock_ = true
+
+[node name="Sparkles" type="Node2D" parent="Frame/Sky"]
+
+[node name="WhiteSparkle1" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(38, 90)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="WhiteSparkle2" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(350, 47)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="BlueSparkle1" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.285389, 0.552538, 0.773552, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(306, 226)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle1" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(410, 210)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="RedSparkle1" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(1, 0.202978, 0.231603, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(422, 50)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="WhiteSparkle3" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(542, 274)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="WhiteSparkle4" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(666, 354)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="WhiteSparkle5" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(810, 314)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="WhiteSparkle6" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(914, 166)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="WhiteSparkle7" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1038, 182)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle2" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(650, 38)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle3" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(846, 170)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle4" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(966, 206)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle5" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1102, 194)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="RedSparkle2" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(1, 0.202978, 0.231603, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(942, 186)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle6" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(966, 494)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle7" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1306, 66)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle8" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1390, 26)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle9" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1530, 74)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle10" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1558, 198)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="YellowSparkle11" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+modulate = Color(0.88454, 0.845687, 0.175124, 1)
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1650, 198)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="WhiteSparkle8" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1470, 26)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="WhiteSparkle9" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1578, 58)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="WhiteSparkle10" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1838, 22)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="WhiteSparkle11" type="Sprite2D" parent="Frame/Sky/Sparkles"]
+material = SubResource("CanvasItemMaterial_7lw5r")
+position = Vector2(1690, 190)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_6do5a")
+
+[node name="SparkleTimer" type="Timer" parent="Frame/Sky/Sparkles"]
+wait_time = 0.2
+autostart = true
+
+[node name="Moon" type="TextureRect" parent="Frame"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 62.0
+offset_top = 42.0
+offset_right = 193.0
+offset_bottom = 173.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_43qwq")
+
+[node name="PointLight2D" type="PointLight2D" parent="Frame/Moon"]
+z_index = 10
+position = Vector2(66.25, 67.5)
+scale = Vector2(6.00513, 4.83447)
+color = Color(0.956863, 0.917647, 0.458824, 1)
+energy = 0.8
+texture = ExtResource("4_43qwq")
+metadata/_edit_lock_ = true
+
+[node name="KilledBack" type="TextureRect" parent="Frame"]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+light_mask = 2
+layout_mode = 0
+offset_left = -6.0
+offset_top = 184.0
+offset_right = 1094.0
+offset_bottom = 599.0
+texture = ExtResource("7_85ssu")
+
+[node name="WindowLight1" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(82.7, 207.5)
+scale = Vector2(0.104687, 0.164062)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight2" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(71, 207.5)
+scale = Vector2(0.104687, 0.164062)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight3" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(21, 246)
+scale = Vector2(0.104687, 0.164062)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight4" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(128, 333)
+scale = Vector2(0.104687, 0.164062)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight5" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(83, 364)
+scale = Vector2(0.104687, 0.164062)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight6" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(1003, 207.75)
+scale = Vector2(0.104687, 0.175781)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight7" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(1054, 246)
+scale = Vector2(0.104687, 0.175781)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight8" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(691, 66.5)
+scale = Vector2(0.078125, 0.195312)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight9" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(700, 66.5)
+scale = Vector2(0.078125, 0.195312)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight10" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(700, 87.25)
+scale = Vector2(0.078125, 0.199219)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight11" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(691, 87.25)
+scale = Vector2(0.078125, 0.199219)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight12" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(606, 186)
+scale = Vector2(0.5, 0.109375)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight13" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(606, 314)
+scale = Vector2(0.5, 0.109375)
+texture = ExtResource("8_cgs1j")
+
+[node name="BigWindowLow" type="Sprite2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(598, 141.5)
+scale = Vector2(0.171875, 0.132812)
+texture = ExtResource("8_cgs1j")
+
+[node name="BigWindowUp" type="Polygon2D" parent="Frame/KilledBack"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(598, 131)
+scale = Vector2(0.167969, 0.0859375)
+texture = ExtResource("8_cgs1j")
+polygon = PackedVector2Array(-17.8604, -46.5454, -65.4883, 58.1819, 53.5811, 58.1819, 5.95361, -46.5454)
+uv = PackedVector2Array(0, 0, 0, 128, 128, 128, 128, 0)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="Crow1" type="AnimatedSprite2D" parent="Frame"]
+show_behind_parent = true
+position = Vector2(295, 553)
+sprite_frames = SubResource("SpriteFrames_y2r74")
+autoplay = "default"
+frame_progress = 0.1451
+
+[node name="CrowSound" type="AudioStreamPlayer2D" parent="Frame/Crow1"]
+stream = ExtResource("11_nkjqj")
+bus = &"Echo"
+
+[node name="Crow2" type="AnimatedSprite2D" parent="Frame"]
+show_behind_parent = true
+position = Vector2(337, 567)
+sprite_frames = SubResource("SpriteFrames_y2r74")
+autoplay = "default"
+frame_progress = 0.0117135
+
+[node name="CrowSound" type="AudioStreamPlayer2D" parent="Frame/Crow2"]
+stream = ExtResource("11_nkjqj")
+bus = &"Echo"
+
+[node name="Crow3" type="AnimatedSprite2D" parent="Frame"]
+show_behind_parent = true
+position = Vector2(316, 553)
+sprite_frames = SubResource("SpriteFrames_y2r74")
+autoplay = "default"
+frame_progress = 0.0117135
+
+[node name="CrowSound" type="AudioStreamPlayer2D" parent="Frame/Crow3"]
+stream = ExtResource("11_nkjqj")
+bus = &"Echo"
+
+[node name="KilledFront" type="TextureRect" parent="Frame"]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 98.0
+offset_right = 1110.0
+offset_bottom = 598.0
+texture = ExtResource("8_xpbl8")
+
+[node name="WindowLight1" type="Sprite2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(875.65, 227)
+scale = Vector2(0.146094, 0.234375)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight2" type="Sprite2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(937, 192.375)
+scale = Vector2(0.146094, 0.228516)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight3" type="Sprite2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(569.5, 417.5)
+scale = Vector2(0.117188, 0.195312)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight4" type="Sprite2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(739, 453)
+scale = Vector2(0.0781248, 0.125)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight5" type="Sprite2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(749, 453)
+scale = Vector2(0.0781248, 0.125)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight6" type="Polygon2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(749, 439)
+scale = Vector2(0.0781248, 0.125)
+texture = ExtResource("8_cgs1j")
+polygon = PackedVector2Array(-64, -72, -64, 64, 64, 64, 64, 8)
+uv = PackedVector2Array(0, 0, 0, 128, 128, 128, 128, 0)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="WindowLight7" type="Polygon2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(739, 439)
+scale = Vector2(0.0781248, 0.125)
+texture = ExtResource("8_cgs1j")
+polygon = PackedVector2Array(-64, -8, -64, 64, 64, 64, 64.001, -88)
+uv = PackedVector2Array(0, 0, 0, 128, 128, 128, 128, 0)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="WindowLight8" type="Sprite2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(1030, 406)
+scale = Vector2(0.0781248, 0.109375)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight9" type="Sprite2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(1040, 406)
+scale = Vector2(0.0781248, 0.109375)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight10" type="Sprite2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(1030, 418)
+scale = Vector2(0.0781248, 0.109375)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight11" type="Sprite2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(1040, 418)
+scale = Vector2(0.0781248, 0.109375)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight12" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(1005, 376)
+scale = Vector2(0.0781248, 0.109375)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight13" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(1014, 376)
+scale = Vector2(0.0781248, 0.109375)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight14" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(1005, 387.5)
+scale = Vector2(0.0781248, 0.101562)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight15" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(1014, 387.5)
+scale = Vector2(0.0781248, 0.101562)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight16" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(937, 399.5)
+scale = Vector2(0.140625, 0.226563)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight17" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(874.5, 158)
+scale = Vector2(0.148437, 0.226563)
+texture = ExtResource("8_cgs1j")
+
+[node name="BigWindowLow" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(776.25, 212)
+scale = Vector2(0.167969, 0.1875)
+texture = ExtResource("8_cgs1j")
+
+[node name="BigWindowUp" type="Polygon2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(776, 199)
+scale = Vector2(0.167969, 0.0859375)
+texture = ExtResource("8_cgs1j")
+polygon = PackedVector2Array(-17.8604, -46.5454, -65.4883, 58.1819, 53.5811, 58.1819, 5.95361, -46.5454)
+uv = PackedVector2Array(0, 0, 0, 128, 128, 128, 128, 0)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="WindowLight20" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(739, 350)
+scale = Vector2(0.0781244, 0.125)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight21" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(748, 350)
+scale = Vector2(0.0781244, 0.125)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight22" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(804, 316)
+scale = Vector2(0.0781244, 0.125)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight23" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(813, 316)
+scale = Vector2(0.0781244, 0.125)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight24" type="Polygon2D" parent="Frame/KilledFront"]
+modulate = Color(0.717647, 0.694118, 0.439216, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(739, 335)
+scale = Vector2(0.0781248, 0.125)
+texture = ExtResource("8_cgs1j")
+polygon = PackedVector2Array(-64, -8, -64, 64, 64, 64, 64.001, -71.9998)
+uv = PackedVector2Array(0, 0, 0, 128, 128, 128, 128, 0)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="WindowLight25" type="Polygon2D" parent="Frame/KilledFront"]
+modulate = Color(0.717647, 0.694118, 0.439216, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(748, 336)
+scale = Vector2(0.0781248, 0.125)
+texture = ExtResource("8_cgs1j")
+polygon = PackedVector2Array(-64.001, -71.9998, -64, 64, 64, 64, 64, 8)
+uv = PackedVector2Array(0, 0, 0, 128, 128, 128, 128, 0)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="WindowLight26" type="Polygon2D" parent="Frame/KilledFront"]
+modulate = Color(0.717647, 0.694118, 0.439216, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(804, 301)
+scale = Vector2(0.0781248, 0.125)
+texture = ExtResource("8_cgs1j")
+polygon = PackedVector2Array(-64, -8, -64, 64, 64, 64, 64.001, -71.9998)
+uv = PackedVector2Array(0, 0, 0, 128, 128, 128, 128, 0)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="WindowLight27" type="Polygon2D" parent="Frame/KilledFront"]
+modulate = Color(0.717647, 0.694118, 0.439216, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(813, 302)
+scale = Vector2(0.0781248, 0.125)
+texture = ExtResource("8_cgs1j")
+polygon = PackedVector2Array(-64.001, -71.9998, -64, 64, 64, 64, 64, 8)
+uv = PackedVector2Array(0, 0, 0, 128, 128, 128, 128, 0)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="WindowLight18" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(538, 447.75)
+scale = Vector2(0.125, 0.207031)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight19" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(510.5, 324.125)
+scale = Vector2(0.210938, 0.158203)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight28" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(536, 172)
+scale = Vector2(0.210938, 0.158203)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight29" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(376, 228)
+scale = Vector2(0.109375, 0.265625)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight30" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(449, 267)
+scale = Vector2(0.109375, 0.265625)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight31" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(376, 384)
+scale = Vector2(0.109375, 0.265625)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight32" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(183, 162.75)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight33" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(195, 162.75)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight34" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(183, 179)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight35" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(195, 179)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight36" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(252, 255)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight37" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(264, 255)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight38" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(252, 271)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight39" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(264, 271)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight40" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(184, 346)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight41" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(195, 346)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight42" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(184, 362)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight43" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(195, 362)
+scale = Vector2(0.0937499, 0.144531)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight44" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(19.5, 376.375)
+scale = Vector2(0.0703125, 0.103516)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight45" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(28, 376)
+scale = Vector2(0.0703125, 0.103516)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight46" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(28, 387.688)
+scale = Vector2(0.0703125, 0.098633)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight47" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(19.5, 387.844)
+scale = Vector2(0.0703125, 0.0961911)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight48" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(44.75, 418)
+scale = Vector2(0.0820312, 0.098633)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight49" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(54, 418)
+scale = Vector2(0.0781251, 0.098633)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight50" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(45, 406)
+scale = Vector2(0.0742187, 0.098633)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight51" type="Sprite2D" parent="Frame/KilledFront"]
+modulate = Color(0.71902, 0.695638, 0.439162, 1)
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(54, 406)
+scale = Vector2(0.0742187, 0.098633)
+texture = ExtResource("8_cgs1j")
+
+[node name="WindowLight52" type="Sprite2D" parent="Frame/KilledFront"]
+material = SubResource("CanvasItemMaterial_b7ju6")
+position = Vector2(897.5, 68)
+scale = Vector2(0.960938, 0.03125)
+texture = ExtResource("8_cgs1j")
+
+[node name="SparedBack" type="TextureRect" parent="Frame"]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+layout_mode = 0
+offset_left = 141.0
+offset_top = 248.0
+offset_right = 941.0
+offset_bottom = 721.0
+texture = ExtResource("13_uy5ba")
+metadata/_edit_lock_ = true
+
+[node name="Smoke2" type="CPUParticles2D" parent="Frame/SparedBack"]
+show_behind_parent = true
+position = Vector2(268, 125)
+amount = 32
+texture = ExtResource("14_3sx6q")
+lifetime = 10.0
+direction = Vector2(0.5, -1)
+spread = 10.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+angle_max = 25.0
+scale_amount_min = 0.8
+split_scale = true
+scale_curve_x = null
+scale_curve_y = null
+
+[node name="Smoke1" type="CPUParticles2D" parent="Frame/SparedBack"]
+show_behind_parent = true
+position = Vector2(89, 125)
+amount = 32
+texture = ExtResource("14_3sx6q")
+lifetime = 10.0
+direction = Vector2(0.5, -1)
+spread = 10.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+angle_max = 25.0
+scale_amount_min = 0.8
+split_scale = true
+scale_curve_x = null
+scale_curve_y = null
+
+[node name="Building1" type="Node2D" parent="Frame/SparedBack"]
+position = Vector2(1, -1)
+
+[node name="Light1" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(375, 51.5)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light2" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(395, 51)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light3" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(415, 51)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light4" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(518, 51.5)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light5" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(518, 85)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light6" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(497, 85)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light7" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(415, 120)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light8" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(435, 154)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light9" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(394, 223)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light10" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(414, 223)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light11" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(374, 223)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light12" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(435, 223)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light13" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(476, 257)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light14" type="Sprite2D" parent="Frame/SparedBack/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(558, 189)
+scale = Vector2(0.09375, 0.164063)
+texture = ExtResource("8_cgs1j")
+
+[node name="Building2" type="Node2D" parent="Frame/SparedBack"]
+
+[node name="Light1" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(660.5, 111.5)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light2" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(685, 111.5)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light3" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(710, 111.5)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light4" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(735, 111.5)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light5" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(760, 111)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light6" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(785, 111)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light7" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(660.5, 136)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light8" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(685, 136)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light9" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(710, 136)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light10" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(735, 136)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light11" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(760, 136)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light12" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(785, 136)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light13" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(685, 186)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light14" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(710, 186)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light15" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(736, 236)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light16" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(761, 236)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light17" type="Sprite2D" parent="Frame/SparedBack/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(661, 237)
+scale = Vector2(0.210938, 0.226562)
+texture = ExtResource("8_cgs1j")
+
+[node name="CPUBoss" parent="Frame" node_paths=PackedStringArray("dropMarker") instance=ExtResource("15_fhwav")]
+show_behind_parent = true
+position = Vector2(614, -276)
+scale = Vector2(0.15, 0.15)
+dropMarker = NodePath("../../CPUMarker")
+
+[node name="SparedFront" type="TextureRect" parent="Frame"]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+layout_mode = 0
+offset_top = 177.0
+offset_right = 1100.0
+offset_bottom = 824.0
+texture = ExtResource("15_q3qyc")
+
+[node name="Smoke1" type="CPUParticles2D" parent="Frame/SparedFront"]
+modulate = Color(0.617455, 0.617455, 0.617455, 1)
+show_behind_parent = true
+position = Vector2(981, 100)
+amount = 32
+texture = ExtResource("14_3sx6q")
+lifetime = 10.0
+direction = Vector2(0.3, -1)
+spread = 10.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+angle_max = 25.0
+scale_amount_min = 0.4
+scale_amount_max = 0.6
+split_scale = true
+scale_curve_x = null
+scale_curve_y = null
+
+[node name="Smoke2" type="CPUParticles2D" parent="Frame/SparedFront"]
+modulate = Color(0.615686, 0.615686, 0.615686, 0.447059)
+show_behind_parent = true
+position = Vector2(776, 80)
+amount = 32
+texture = ExtResource("14_3sx6q")
+lifetime = 10.0
+direction = Vector2(0.3, -1)
+spread = 4.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+angle_max = 25.0
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+split_scale = true
+scale_curve_x = null
+scale_curve_y = null
+
+[node name="Smoke3" type="CPUParticles2D" parent="Frame/SparedFront"]
+modulate = Color(0.615686, 0.615686, 0.615686, 0.368627)
+show_behind_parent = true
+position = Vector2(594, 249)
+amount = 60
+texture = ExtResource("14_3sx6q")
+lifetime = 10.0
+direction = Vector2(0.3, -1)
+spread = 3.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+angle_max = 5.0
+scale_amount_min = 0.2
+scale_amount_max = 0.3
+split_scale = true
+scale_curve_x = null
+scale_curve_y = null
+
+[node name="Smoke4" type="CPUParticles2D" parent="Frame/SparedFront"]
+modulate = Color(0.615686, 0.615686, 0.615686, 0.490196)
+show_behind_parent = true
+position = Vector2(105, 192)
+amount = 40
+texture = ExtResource("14_3sx6q")
+lifetime = 10.0
+direction = Vector2(0.3, -1)
+spread = 3.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+angle_max = 25.0
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+split_scale = true
+scale_curve_x = null
+scale_curve_y = null
+
+[node name="Smoke5" type="CPUParticles2D" parent="Frame/SparedFront"]
+modulate = Color(0.615686, 0.615686, 0.615686, 0.513726)
+show_behind_parent = true
+position = Vector2(30, 192)
+amount = 40
+texture = ExtResource("14_3sx6q")
+lifetime = 10.0
+direction = Vector2(0.3, -1)
+spread = 3.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+angle_max = 25.0
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+split_scale = true
+scale_curve_x = null
+scale_curve_y = null
+
+[node name="Smoke6" type="CPUParticles2D" parent="Frame/SparedFront"]
+modulate = Color(0.617455, 0.617455, 0.617455, 1)
+show_behind_parent = true
+position = Vector2(1058, 171)
+amount = 60
+texture = ExtResource("14_3sx6q")
+lifetime = 10.0
+direction = Vector2(0.3, -1)
+spread = 3.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+angle_max = 5.0
+scale_amount_min = 0.2
+scale_amount_max = 0.3
+split_scale = true
+scale_curve_x = null
+scale_curve_y = null
+
+[node name="Building1" type="Node2D" parent="Frame/SparedFront"]
+
+[node name="Light1" type="Sprite2D" parent="Frame/SparedFront/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(72, 221.625)
+scale = Vector2(0.09375, 0.119141)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light2" type="Sprite2D" parent="Frame/SparedFront/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(98, 221.625)
+scale = Vector2(0.09375, 0.119141)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light3" type="Sprite2D" parent="Frame/SparedFront/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(46, 255)
+scale = Vector2(0.09375, 0.119141)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light4" type="Sprite2D" parent="Frame/SparedFront/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(72, 272)
+scale = Vector2(0.09375, 0.119141)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light5" type="Sprite2D" parent="Frame/SparedFront/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(125, 255)
+scale = Vector2(0.09375, 0.119141)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light6" type="Sprite2D" parent="Frame/SparedFront/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(72, 306)
+scale = Vector2(0.09375, 0.119141)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light7" type="Sprite2D" parent="Frame/SparedFront/Building1"]
+modulate = Color(0.893583, 0.733815, 0.508483, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(125, 306)
+scale = Vector2(0.09375, 0.119141)
+texture = ExtResource("8_cgs1j")
+
+[node name="Building2" type="Node2D" parent="Frame/SparedFront"]
+
+[node name="Light1" type="Sprite2D" parent="Frame/SparedFront/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(361, 363.25)
+scale = Vector2(0.210938, 0.214843)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light2" type="Sprite2D" parent="Frame/SparedFront/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(387, 363.25)
+scale = Vector2(0.210938, 0.214843)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light3" type="Sprite2D" parent="Frame/SparedFront/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(440, 363.25)
+scale = Vector2(0.210938, 0.214843)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light4" type="Sprite2D" parent="Frame/SparedFront/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(546, 363.25)
+scale = Vector2(0.210938, 0.214843)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light5" type="Sprite2D" parent="Frame/SparedFront/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(572, 363.25)
+scale = Vector2(0.210938, 0.214843)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light6" type="Sprite2D" parent="Frame/SparedFront/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(343.875, 309)
+scale = Vector2(0.111328, 0.0917972)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light7" type="Sprite2D" parent="Frame/SparedFront/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(365, 309)
+scale = Vector2(0.111328, 0.0917972)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light8" type="Sprite2D" parent="Frame/SparedFront/Building2"]
+modulate = Color(0.819608, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(430, 309)
+scale = Vector2(0.111328, 0.0917972)
+texture = ExtResource("8_cgs1j")
+
+[node name="Building3" type="Node2D" parent="Frame/SparedFront"]
+
+[node name="Light1" type="Sprite2D" parent="Frame/SparedFront/Building3"]
+modulate = Color(0.981966, 0.683236, 0.343734, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(739, 166.5)
+scale = Vector2(0.125, 0.179688)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light2" type="Sprite2D" parent="Frame/SparedFront/Building3"]
+modulate = Color(0.981966, 0.683236, 0.343734, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(739, 209.75)
+scale = Vector2(0.125001, 0.175781)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light3" type="Sprite2D" parent="Frame/SparedFront/Building3"]
+modulate = Color(0.981966, 0.683236, 0.343734, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(816, 253)
+scale = Vector2(0.125001, 0.175781)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light4" type="Sprite2D" parent="Frame/SparedFront/Building3"]
+modulate = Color(0.981966, 0.683236, 0.343734, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(739, 340)
+scale = Vector2(0.125001, 0.175781)
+texture = ExtResource("8_cgs1j")
+
+[node name="Building4" type="Node2D" parent="Frame/SparedFront"]
+
+[node name="Light1" type="Sprite2D" parent="Frame/SparedFront/Building4"]
+modulate = Color(0.393199, 0.105423, 0.141315, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(904.5, 286.5)
+scale = Vector2(0.445313, 0.0703125)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light2" type="Sprite2D" parent="Frame/SparedFront/Building4"]
+modulate = Color(0.393199, 0.105423, 0.141315, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(904.5, 300)
+scale = Vector2(0.445313, 0.0703125)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light3" type="Sprite2D" parent="Frame/SparedFront/Building4"]
+modulate = Color(0.393199, 0.105423, 0.141315, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(904.5, 315)
+scale = Vector2(0.445313, 0.0703125)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light4" type="Sprite2D" parent="Frame/SparedFront/Building4"]
+modulate = Color(0.393199, 0.105423, 0.141315, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(957.75, 300.25)
+scale = Vector2(0.457032, 0.0742186)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light5" type="Sprite2D" parent="Frame/SparedFront/Building4"]
+modulate = Color(0.393199, 0.105423, 0.141315, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(1010, 286)
+scale = Vector2(0.457032, 0.0742186)
+texture = ExtResource("8_cgs1j")
+
+[node name="Light6" type="Sprite2D" parent="Frame/SparedFront/Building4"]
+modulate = Color(0.393199, 0.105423, 0.141315, 1)
+material = SubResource("CanvasItemMaterial_3sx6q")
+position = Vector2(1063, 300.625)
+scale = Vector2(0.457032, 0.0683594)
+texture = ExtResource("8_cgs1j")
+
+[node name="VillageHouses" type="TextureRect" parent="Frame"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 503.0
+offset_right = 1104.0
+offset_bottom = 596.0
+texture = ExtResource("7_wmrqi")
+
+[node name="VillageLights" type="Node2D" parent="Frame/VillageHouses"]
+
+[node name="VillageLightVert1" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(203, 29)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLightVert2" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(188, 54)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLightVert3" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(221, 47)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLightVert4" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(667, 22)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLightVert5" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(678, 40)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLightHori1" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(395, 38)
+rotation = 1.5708
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLightHori2" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(406, 49)
+rotation = 1.5708
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLightHori3" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(464, 35)
+rotation = 1.5708
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLightHori4" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(479, 60)
+rotation = 1.5708
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLight1" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(1, 1, 0.188235, 1)
+material = SubResource("CanvasItemMaterial_e6qe8")
+position = Vector2(20, 31)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_6do5a")
+
+[node name="VillageLight2" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(1, 1, 0.188235, 1)
+material = SubResource("CanvasItemMaterial_e6qe8")
+position = Vector2(46, 42)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_6do5a")
+
+[node name="VillageLight3" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(1, 1, 0.188235, 1)
+material = SubResource("CanvasItemMaterial_e6qe8")
+position = Vector2(327, 46)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_6do5a")
+
+[node name="VillageLight4" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(1, 1, 0.188235, 1)
+material = SubResource("CanvasItemMaterial_e6qe8")
+position = Vector2(305, 60)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_6do5a")
+
+[node name="VillageLight5" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(1, 1, 0.188235, 1)
+material = SubResource("CanvasItemMaterial_e6qe8")
+position = Vector2(528, 56)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_6do5a")
+
+[node name="VillageLight6" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(1, 1, 0.188235, 1)
+material = SubResource("CanvasItemMaterial_e6qe8")
+position = Vector2(594, 49)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_6do5a")
+
+[node name="VillageLight7" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(1, 1, 0.188235, 1)
+material = SubResource("CanvasItemMaterial_e6qe8")
+position = Vector2(616, 64)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_6do5a")
+
+[node name="VillageLight8" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(1, 1, 0.188235, 1)
+material = SubResource("CanvasItemMaterial_e6qe8")
+position = Vector2(1036, 51)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_6do5a")
+
+[node name="VillageLight9" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(1, 1, 0.188235, 1)
+material = SubResource("CanvasItemMaterial_e6qe8")
+position = Vector2(1073, 22)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_6do5a")
+
+[node name="VillageLightHori5" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(863, 57)
+rotation = 1.5708
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLightHori6" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(804, 24)
+rotation = 1.5708
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="VillageLightVert6" type="Sprite2D" parent="Frame/VillageHouses/VillageLights"]
+modulate = Color(0.720248, 0.674751, 0.0188576, 1)
+material = SubResource("CanvasItemMaterial_3lapx")
+position = Vector2(978, 60)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7a8re")
+
+[node name="StreetLights" type="TextureRect" parent="Frame"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 517.0
+offset_right = 1110.0
+offset_bottom = 620.0
+texture = ExtResource("12_cgs1j")
+
+[node name="StreetLamp1" type="PointLight2D" parent="Frame/StreetLights"]
+position = Vector2(148, 20)
+color = Color(1, 0.976471, 0.776471, 1)
+energy = 2.0
+texture = ExtResource("4_43qwq")
+
+[node name="StreetLamp2" type="PointLight2D" parent="Frame/StreetLights"]
+position = Vector2(310, 20)
+color = Color(1, 0.976471, 0.776471, 1)
+energy = 2.0
+texture = ExtResource("4_43qwq")
+metadata/_edit_lock_ = true
+
+[node name="StreetLamp3" type="PointLight2D" parent="Frame/StreetLights"]
+position = Vector2(470, 20)
+color = Color(1, 0.976471, 0.776471, 1)
+energy = 1.5
+texture = ExtResource("4_43qwq")
+metadata/_edit_lock_ = true
+
+[node name="StreetLamp4" type="PointLight2D" parent="Frame/StreetLights"]
+position = Vector2(632, 20)
+color = Color(1, 0.976471, 0.776471, 1)
+energy = 1.5
+texture = ExtResource("4_43qwq")
+
+[node name="StreetLamp5" type="PointLight2D" parent="Frame/StreetLights"]
+position = Vector2(791, 20)
+color = Color(1, 0.976471, 0.776471, 1)
+texture = ExtResource("4_43qwq")
+
+[node name="StreetLamp6" type="PointLight2D" parent="Frame/StreetLights"]
+position = Vector2(952, 20)
+color = Color(1, 0.976471, 0.776471, 1)
+texture = ExtResource("4_43qwq")
+
+[node name="StreetLampAnimation" type="AnimationPlayer" parent="Frame/StreetLights"]
+libraries = {
+&"": SubResource("AnimationLibrary_vvue7")
+}
+autoplay = "pulse"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.423651, 0.423651, 0.423651, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7lw5r")
+
+[node name="KilledSubtitles" type="CanvasLayer" parent="."]
+
+[node name="KilledSub1" type="RichTextLabel" parent="KilledSubtitles"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_85ssu")
+offset_left = 255.0
+offset_top = 36.0
+offset_right = 933.0
+offset_bottom = 280.0
+theme_override_colors/default_color = Color(0.842285, 0.783853, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_e6qe8")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "AFTER SELLING THE RAM CHIP EVERYONE IN THE VILLAGE REBUILT THEIR HOUSES"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KilledSub2" type="RichTextLabel" parent="KilledSubtitles"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_85ssu")
+offset_left = 255.0
+offset_top = 36.0
+offset_right = 933.0
+offset_bottom = 280.0
+theme_override_colors/default_color = Color(0.842285, 0.783853, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_e6qe8")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "NEWS ABOUT [shake]AI[/shake] FREE ZONE SPREAD AROUND THE WORLD"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KilledSub3" type="RichTextLabel" parent="KilledSubtitles"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_85ssu")
+offset_left = 259.0
+offset_top = 35.0
+offset_right = 937.0
+offset_bottom = 279.0
+theme_override_colors/default_color = Color(0.842285, 0.783853, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_e6qe8")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "SOON MANY CREATORS MOVED INTO THE VILLAGE CREATING NEW CITY"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KilledSub4" type="RichTextLabel" parent="KilledSubtitles"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_85ssu")
+offset_left = 261.0
+offset_top = 11.0
+offset_right = 939.0
+offset_bottom = 255.0
+theme_override_colors/default_color = Color(0.842285, 0.783853, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_e6qe8")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "IT HAS BECOME THE CAPITAL OF THE WORLD [shake]AI[/shake] REGULATORY COMMISSION"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KilledSub5" type="RichTextLabel" parent="KilledSubtitles"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_85ssu")
+offset_left = 259.0
+offset_top = 33.0
+offset_right = 977.0
+offset_bottom = 277.0
+theme_override_colors/default_color = Color(0.842285, 0.783853, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_e6qe8")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "VILLAGERS HELPED ENSURE THAT A CRISIS LIKE THE ONE THEY EXPERIENCED WILL NEVER HAPPEN AGAIN"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SparedSubtitles" type="CanvasLayer" parent="."]
+
+[node name="SparedSub1" type="RichTextLabel" parent="SparedSubtitles"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_85ssu")
+offset_left = 240.0
+offset_top = 36.0
+offset_right = 933.0
+offset_bottom = 280.0
+theme_override_colors/default_color = Color(0.842285, 0.783853, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_e6qe8")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "AFTER BECOMING [color=red]MAYOR[/color] [shake]AI[/shake] SPENT ALL FUNDS TO REBUILD HOUSES"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SparedSub2" type="RichTextLabel" parent="SparedSubtitles"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_85ssu")
+offset_left = 255.0
+offset_top = 36.0
+offset_right = 958.0
+offset_bottom = 280.0
+theme_override_colors/default_color = Color(0.842285, 0.783853, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_e6qe8")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "VILLAGERS WENT BACK TO THEIR PEACEFUL LIFES"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SparedSub3" type="RichTextLabel" parent="SparedSubtitles"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_85ssu")
+offset_left = 213.0
+offset_top = 55.0
+offset_right = 1000.0
+offset_bottom = 299.0
+theme_override_colors/default_color = Color(1, 0.289984, 0.198714, 1)
+theme_override_fonts/normal_font = ExtResource("10_e6qe8")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "SOON [shake]AI[/shake] STARTED BUILDING BIG DATA CENTER BESIDE THE VILLAGE"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SparedSub4" type="RichTextLabel" parent="SparedSubtitles"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_85ssu")
+offset_left = 263.0
+offset_top = 41.0
+offset_right = 941.0
+offset_bottom = 285.0
+theme_override_colors/default_color = Color(0.996078, 0.129412, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_e6qe8")
+theme_override_font_sizes/normal_font_size = 42
+bbcode_enabled = true
+text = "IT BECAME ENORMOUS AND ATTRACTED SPECIALISTS FROM ALL OVER THE WORLD"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SparedSub5" type="RichTextLabel" parent="SparedSubtitles"]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_85ssu")
+offset_left = 219.0
+offset_top = 43.0
+offset_right = 943.0
+offset_bottom = 287.0
+theme_override_colors/default_color = Color(0.996078, 0.129412, 0, 1)
+theme_override_fonts/normal_font = ExtResource("10_e6qe8")
+theme_override_font_sizes/normal_font_size = 42
+bbcode_enabled = true
+text = "VILLAGERS WERE LIVING IN THE SHADOW OF SERVERS FOR THE REST OF THEIR LIVES"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkyAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_y2r74")
+}
+
+[node name="EpilogueAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_3sx6q")
+}
+
+[node name="CrowMarker1" type="Marker2D" parent="."]
+position = Vector2(1027, -25)
+
+[node name="CrowMarker2" type="Marker2D" parent="."]
+position = Vector2(1092, -73)
+
+[node name="CrowMarker3" type="Marker2D" parent="."]
+position = Vector2(964, -79)
+
+[node name="EpilogueListener" type="AudioListener2D" parent="."]
+position = Vector2(580, 528)
+current = true
+
+[node name="Honk" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(258, 584)
+stream = ExtResource("18_y2r74")
+volume_db = 12.0
+bus = &"Echo"
+
+[node name="CPUMarker" type="Marker2D" parent="."]
+position = Vector2(604, 222)
+
+[connection signal="timeout" from="Frame/Sky/Sparkles/SparkleTimer" to="." method="_on_sparkle_timer_timeout"]
+[connection signal="animation_finished" from="EpilogueAnimation" to="." method="_on_epilogue_animation_finished"]
