@@ -1,10 +1,10 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=10 format=3 uid="uid://c8ujp6t6vxggs"]
 
-[ext_resource type="Texture2D" path="res://sprites/worldmap/burn1.png" id="1_8r20e"]
-[ext_resource type="Script" path="res://scripts/burn_field.gd" id="1_48drg"]
-[ext_resource type="Shader" path="res://shaders/lightning.gdshader" id="1_vjolx"]
-[ext_resource type="Texture2D" path="res://sprites/interior/corona.png" id="2_eaq0t"]
-[ext_resource type="AudioStream" path="res://sound/effect/ui/intro/fw_06.ogg" id="4_jgw57"]
+[ext_resource type="Texture2D" uid="uid://df0s5t08es8cb" path="res://sprites/worldmap/burn1.png" id="1_8r20e"]
+[ext_resource type="Script" uid="uid://n0v70p65sg3r" path="res://scripts/burn_field.gd" id="1_48drg"]
+[ext_resource type="Shader" uid="uid://cfg4vwrhvrjdp" path="res://shaders/lightning.gdshader" id="1_vjolx"]
+[ext_resource type="Texture2D" uid="uid://bkc15veyb0pf4" path="res://sprites/interior/corona.png" id="2_eaq0t"]
+[ext_resource type="AudioStream" uid="uid://dnff1cnegs6ym" path="res://sound/effect/ui/intro/fw_06.ogg" id="4_jgw57"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eaq0t"]
 shader = ExtResource("1_vjolx")
@@ -165,7 +165,7 @@ texture = ExtResource("2_eaq0t")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_jgw57")
-volume_db = 12.0
+volume_db = 8.0
 autoplay = true
 bus = &"Effect"
 

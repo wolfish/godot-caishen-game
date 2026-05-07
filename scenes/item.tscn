@@ -1,19 +1,19 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=27 format=3 uid="uid://bhx4pjyvpr4op"]
 
-[ext_resource type="Script" path="res://scripts/item.gd" id="1_a0ks6"]
-[ext_resource type="Texture2D" path="res://sprites/pirate/map_flag.png" id="2_ngcwe"]
-[ext_resource type="Texture2D" path="res://sprites/items/trash_bottle_beer.png" id="12_6rcit"]
-[ext_resource type="Texture2D" path="res://sprites/items/trash_bag.png" id="13_dxgow"]
-[ext_resource type="Texture2D" path="res://sprites/items/trash_bottle_soft.png" id="13_ierpy"]
-[ext_resource type="Texture2D" path="res://sprites/items/trash_bottle_water.png" id="14_bn33c"]
-[ext_resource type="Texture2D" path="res://sprites/items/trash_can_big.png" id="15_cqjlv"]
-[ext_resource type="Texture2D" path="res://sprites/items/trash_can_small.png" id="16_rrfqi"]
-[ext_resource type="Texture2D" path="res://sprites/items/trash_cup.png" id="17_7pm74"]
-[ext_resource type="Texture2D" path="res://sprites/items/trash_mug.png" id="18_or6sp"]
-[ext_resource type="Texture2D" path="res://sprites/items/trash_pizza.png" id="19_kytja"]
-[ext_resource type="Texture2D" path="res://sprites/items/trash_soda.png" id="20_ii35d"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="21_743hc"]
-[ext_resource type="AudioStream" path="res://sound/effect/ui/pickup.wav" id="24_rf8yr"]
+[ext_resource type="Script" uid="uid://mf36d4ffwy25" path="res://scripts/item.gd" id="1_a0ks6"]
+[ext_resource type="Texture2D" uid="uid://dcpv5sj73mcvf" path="res://sprites/pirate/map_flag.png" id="2_ngcwe"]
+[ext_resource type="Texture2D" uid="uid://dax7wqjyxdi34" path="res://sprites/items/trash_bottle_beer.png" id="12_6rcit"]
+[ext_resource type="Texture2D" uid="uid://chhwa3l4vqwdt" path="res://sprites/items/trash_bag.png" id="13_dxgow"]
+[ext_resource type="Texture2D" uid="uid://bavaijtp5xytt" path="res://sprites/items/trash_bottle_soft.png" id="13_ierpy"]
+[ext_resource type="Texture2D" uid="uid://vdjruof7wt2a" path="res://sprites/items/trash_bottle_water.png" id="14_bn33c"]
+[ext_resource type="Texture2D" uid="uid://da4j8701trcvr" path="res://sprites/items/trash_can_big.png" id="15_cqjlv"]
+[ext_resource type="Texture2D" uid="uid://bkwybyx40yxtx" path="res://sprites/items/trash_can_small.png" id="16_rrfqi"]
+[ext_resource type="Texture2D" uid="uid://ck6ds4byyfqyc" path="res://sprites/items/trash_cup.png" id="17_7pm74"]
+[ext_resource type="Texture2D" uid="uid://m0qbsmkjh24g" path="res://sprites/items/trash_mug.png" id="18_or6sp"]
+[ext_resource type="Texture2D" uid="uid://bsndlepfbmdb6" path="res://sprites/items/trash_pizza.png" id="19_kytja"]
+[ext_resource type="Texture2D" uid="uid://b1ficpl082yrv" path="res://sprites/items/trash_soda.png" id="20_ii35d"]
+[ext_resource type="FontFile" uid="uid://dwtpwp6sfk5c7" path="res://fonts/PixelifySans-Regular.ttf" id="21_743hc"]
+[ext_resource type="AudioStream" uid="uid://bri2egfs1ouge" path="res://sound/effect/ui/pickup.wav" id="24_rf8yr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ytmg"]
 atlas = ExtResource("2_ngcwe")
@@ -244,7 +244,7 @@ itemType = 1
 
 [node name="ItemSprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_m3bit")
-animation = &"pirate_flag"
+animation = &"trash_bottle_beer"
 
 [node name="ItemActionArea" type="Area2D" parent="."]
 

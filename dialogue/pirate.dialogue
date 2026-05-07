@@ -43,7 +43,7 @@ Pirate: Unfortunately, I'm pretty old and I'm afraid to climb up to the top of t
 Pirate: Could you climb up there and raise my flag?
 - Of course
 	set Globals.dialogueTopic['pirate.flag'] = true
-	Pirate: Splendid! I will be obliged and reveal a secret about our [color=red]Mayor[/color]
+	Pirate: Splendid! I will be grateful and reveal a secret about our [color=red]Mayor[/color]
 	if Globals.pirateFlag:
 		Pirate: I see you already have my flag, so let's cut to the chase
 		=> questStart

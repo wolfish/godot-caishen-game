@@ -42,20 +42,11 @@
 - [Squish Sounds Effects](https://opengameart.org/content/squish-sounds-effects) by [EZduzziteh](https://opengameart.org/users/ezduzziteh)
 
 ## Music
-- [Blueberries](https://opengameart.org/content/blueberries) by [Viktor Kraus](https://opengameart.org/users/viktor-kraus)
-- [8 Bit Prairie](https://opengameart.org/content/8-bit-prairie) by [Tarush Singhal](https://opengameart.org/users/tarush-singhal)
-- [Snowland Town](https://opengameart.org/content/snowland-town) by [Matthew Pablo](https://opengameart.org/users/matthew-pablo)
-- [8-bit Forest Theme](https://opengameart.org/content/8-bit-forest-theme) by [Wolfgang_](https://opengameart.org/users/wolfgang)
-- [Shop Song](https://opengameart.org/content/shop-song) by [ben7654](https://opengameart.org/users/ben7654)
-- [CPU Showdown](https://opengameart.org/content/cpu-showdown) by [Mega Pixel Music Lab](https://opengameart.org/users/mega-pixel-music-lab)
+- [POP Shamisen Music](https://shamisen-music.itch.io/pop-shamisen-music) by [Shamisen music](https://shamisen-music.itch.io/)
 - [Horror Loop](https://opengameart.org/content/horror-loop) by [TinyWorlds](https://opengameart.org/users/tinyworlds)
 - [Game over short jingle](https://opengameart.org/content/game-over-short-jingle) by [Kosmo The Cat](https://opengameart.org/users/kosmo-the-cat)
 - [Game Over](https://opengameart.org/content/game-over-6) by [adn_adn](https://opengameart.org/users/adnadn)
-- [8bit Adventure](https://opengameart.org/content/8bit-adventure) by [CodeManu](https://opengameart.org/users/codemanu)
 - [Stereotypical Asian Town](https://opengameart.org/content/stereotypical-asian-town) by [M. A. S. D.](https://opengameart.org/users/m-a-s-d)
-- [dance music 1](https://opengameart.org/content/dance-music-1) by [dogchicken](https://opengameart.org/users/dogchicken)
-- [Pirate tavern loop](https://opengameart.org/content/pirate-tavern-loop) by [Emma_MA](https://opengameart.org/users/emmama)
-- [Beach Sports Theme](https://opengameart.org/content/beach-sports-theme-loop) by [Trex0n](https://opengameart.org/users/trex0n)
 
 ## Plugins
 - [Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager) by [nathanhoad](https://github.com/nathanhoad) (dialogue system)

@@ -1,7 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=6 format=3 uid="uid://0hslj3ao4wb"]
 
-[ext_resource type="Script" path="res://scripts/broken_sparks.gd" id="1_1i83p"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/buzz.ogg" id="2_bbotg"]
+[ext_resource type="Script" uid="uid://c85e44ga88p5l" path="res://scripts/broken_sparks.gd" id="1_1i83p"]
+[ext_resource type="AudioStream" uid="uid://b8j6dg3ffxg5" path="res://sound/effect/boss/buzz.ogg" id="2_bbotg"]
 
 [sub_resource type="Gradient" id="Gradient_bbotg"]
 

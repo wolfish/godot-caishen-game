@@ -6,6 +6,7 @@ This is the gate protecting access to northern part of the village where AI resi
 - Put access card into the reader [if Globals.gateKeyPicked]
 	do Globals.openCPUGate.emit()
 	Access granted!\nThe gate is open
+	do Globals.endDialogue()
 	=> END
 do Globals.endDialogue()
 => END

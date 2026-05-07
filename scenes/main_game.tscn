@@ -1,26 +1,26 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=24 format=3 uid="uid://btlsw1g84vt8"]
 
-[ext_resource type="PackedScene" path="res://scenes/player_map.tscn" id="1_s3esy"]
-[ext_resource type="Script" path="res://scripts/main_game.gd" id="1_wi4c7"]
-[ext_resource type="PackedScene" path="res://scenes/world_map.tscn" id="2_72e8q"]
-[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="3_d2op2"]
+[ext_resource type="PackedScene" uid="uid://cau636i3r8b18" path="res://scenes/player_map.tscn" id="1_s3esy"]
+[ext_resource type="Script" uid="uid://bwnc6imfpe5m6" path="res://scripts/main_game.gd" id="1_wi4c7"]
+[ext_resource type="PackedScene" uid="uid://b5pm47wibliqf" path="res://scenes/world_map.tscn" id="2_72e8q"]
+[ext_resource type="PackedScene" uid="uid://cem7xgogic3bm" path="res://scenes/npc.tscn" id="3_d2op2"]
 [ext_resource type="PackedScene" path="res://scenes/action_prompt.tscn" id="5_ipu61"]
-[ext_resource type="PackedScene" path="res://scenes/fauna_npc.tscn" id="6_ygxny"]
+[ext_resource type="PackedScene" uid="uid://danftor4ktpde" path="res://scenes/fauna_npc.tscn" id="6_ygxny"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="8_2l77h"]
-[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="8_70vka"]
-[ext_resource type="PackedScene" path="res://scenes/orchard/orchard_hud.tscn" id="9_5luka"]
-[ext_resource type="PackedScene" path="res://scenes/item.tscn" id="10_nqdth"]
-[ext_resource type="TileSet" path="res://sprites/worldmap/water.tres" id="12_o6v7o"]
+[ext_resource type="PackedScene" uid="uid://6rum0bl70bcf" path="res://scenes/door.tscn" id="8_70vka"]
+[ext_resource type="PackedScene" uid="uid://bcbojtkck6f7k" path="res://scenes/orchard/orchard_hud.tscn" id="9_5luka"]
+[ext_resource type="PackedScene" uid="uid://bhx4pjyvpr4op" path="res://scenes/item.tscn" id="10_nqdth"]
+[ext_resource type="TileSet" uid="uid://biwgvlnywby6g" path="res://sprites/worldmap/water.tres" id="12_o6v7o"]
 [ext_resource type="PackedScene" path="res://scenes/confirmation_box.tscn" id="13_wjob3"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/boulder_drop.ogg" id="14_8xp80"]
+[ext_resource type="AudioStream" uid="uid://baed5wjf1dq8o" path="res://sound/effect/env/boulder_drop.ogg" id="14_8xp80"]
 [ext_resource type="PackedScene" path="res://scenes/pirate/pirate_ship.tscn" id="15_sp04v"]
+[ext_resource type="AudioStream" uid="uid://c4wgts8u5faog" path="res://sound/music/jakigan.ogg" id="16_ibnub"]
 [ext_resource type="PackedScene" path="res://scenes/orchard/orchard_tree.tscn" id="16_ihbck"]
-[ext_resource type="PackedScene" path="res://scenes/orchard/starling.tscn" id="17_vnsdt"]
-[ext_resource type="AudioStream" path="res://sound/music/orchard.ogg" id="18_ikqpi"]
-[ext_resource type="PackedScene" path="res://scenes/environment.tscn" id="20_5wboo"]
-[ext_resource type="AudioStream" path="res://sound/effect/orchard/win.ogg" id="20_ibnub"]
-[ext_resource type="AudioStream" path="res://sound/effect/orchard/lose.ogg" id="21_5wboo"]
-[ext_resource type="PackedScene" path="res://scenes/gate.tscn" id="22_5wboo"]
+[ext_resource type="PackedScene" uid="uid://dey0weg44mcx0" path="res://scenes/orchard/starling.tscn" id="17_vnsdt"]
+[ext_resource type="PackedScene" uid="uid://dl1rld7pcbm2a" path="res://scenes/environment.tscn" id="20_5wboo"]
+[ext_resource type="AudioStream" uid="uid://cirf6m0v7xb8d" path="res://sound/effect/orchard/win.ogg" id="20_ibnub"]
+[ext_resource type="AudioStream" uid="uid://bspuqivi8xnk6" path="res://sound/effect/orchard/lose.ogg" id="21_5wboo"]
+[ext_resource type="PackedScene" uid="uid://c2m02i1attri" path="res://scenes/gate.tscn" id="22_5wboo"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_ikqpi"]
 vertices = PackedVector2Array(-185.898, 222.281, -361.25, 313.344, -522.102, 201.609, -649.078, 43.1172, -471.57, -170.07, -246.102, -288.688, -174.398, 61.5391, -159.609, 207.492, -105.172, -13.8828, -146.422, -276.688, -88.4375, -165.492, -68.6016, -79.5078)
@@ -178,7 +178,7 @@ confirmationAction = 2
 [node name="CaveInSound" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(7, -483)
 stream = ExtResource("14_8xp80")
-volume_db = 12.0
+volume_db = 8.0
 bus = &"Effect"
 
 [node name="PirateShip" parent="." instance=ExtResource("15_sp04v")]
@@ -368,8 +368,7 @@ NPCSprite = "orchard"
 NPCDialogue = "orchard"
 
 [node name="OrchardMusic" type="AudioStreamPlayer" parent="Orchard"]
-stream = ExtResource("18_ikqpi")
-volume_db = 12.0
+stream = ExtResource("16_ibnub")
 bus = &"Music"
 
 [node name="OrchardBlockade" type="TileMapLayer" parent="Orchard"]
@@ -379,12 +378,12 @@ tile_set = ExtResource("12_o6v7o")
 
 [node name="OrchardWin" type="AudioStreamPlayer" parent="Orchard"]
 stream = ExtResource("20_ibnub")
-volume_db = 6.0
+volume_db = 2.0
 bus = &"Effect"
 
 [node name="OrchardLose" type="AudioStreamPlayer" parent="Orchard"]
 stream = ExtResource("21_5wboo")
-volume_db = 6.0
+volume_db = 2.0
 bus = &"Effect"
 
 [node name="Forest" type="Node2D" parent="."]
@@ -436,8 +435,8 @@ pirate = true
 [connection signal="NPCActionAreaExit" from="NPCMaster" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_exit"]
 [connection signal="NPCActionAreaEntered" from="NPCHatman" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_entered"]
 [connection signal="NPCActionAreaExit" from="NPCHatman" to="PlayerMap/ActionPrompt" method="_on_npc_action_area_exit"]
-[connection signal="input_event" from="PlayerMap" to="PlayerMap" method="onInputEvent"]
 [connection signal="input_event" from="PlayerMap" to="PlayerMap" method="on_input_event"]
+[connection signal="input_event" from="PlayerMap" to="PlayerMap" method="onInputEvent"]
 [connection signal="transitionFinished" from="PlayerMap" to="." method="_on_player_map_transition_finished"]
 [connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="NPCMaster" method="_on_action_prompt_dialog_action"]
 [connection signal="dialogAction" from="PlayerMap/ActionPrompt" to="NPCHatman" method="_on_action_prompt_dialog_action"]

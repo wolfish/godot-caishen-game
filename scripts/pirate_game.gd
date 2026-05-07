@@ -17,6 +17,8 @@ var gameMin: int = 0
 var gameSec: int = 0
 var gameMilisec: int = 0
 var controlsShown: bool = false
+var elapsed: float = 0.0
+var timerRunning: bool = false
 
 
 func _ready() -> void:
@@ -47,6 +49,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if timerRunning:
+		elapsed += delta
+		updateHUD()
+	
 	if not Globals.pirateSway:
 		camera.ignore_rotation = true
 		camera.rotation = 0.0
@@ -80,7 +86,7 @@ func _on_player_map_transition_finished(anim_name: StringName) -> void:
 
 func _on_pirate_flag_hang() -> void:
 	Globals.pirateDuringGame = false
-	$PlayerPirate/PirateHUD/GameTimer.stop()
+	timerRunning = false
 	$PlayerPirate/PirateHUD/HUDAnimation.play('pulse')
 	$GameMusic.stop()
 	if gameMin == 0 and (gameSec < 30 or (gameSec == 30 and gameMilisec == 0)):
@@ -96,7 +102,7 @@ func _on_pirate_flag_hang() -> void:
 
 
 func _on_cannon_hit() -> void:
-	$PlayerPirate/PirateHUD/GameTimer.stop()
+	timerRunning = false
 	Globals.PLAYER_PARALYSED = true
 	$PlayerPirate/PlayerHit.play()
 	var burnFieldInstance = burnField.instantiate()
@@ -109,25 +115,23 @@ func _on_cannon_hit() -> void:
 	Globals.PLAYER_PARALYSED = false
 	resetGameTime()
 	if Globals.pirateDuringGame:
-		$PlayerPirate/PirateHUD/GameTimer.start()
+		timerRunning = true
 
 
 func resetGameTime() -> void:
+	elapsed = 0.0
 	gameMilisec = 0
 	gameSec = 0
 	gameMin = 0
 
 
-func _on_game_timer_timeout() -> void:
-	var strColor = timerStringStartPositive if gameSec < 30 and gameMin == 0 else timerStringStartNormal
+func updateHUD() -> void:
+	var totalCentisec: int = int(elapsed * 100)
+	gameMin = totalCentisec / 6000
+	gameSec = (totalCentisec / 100) % 60
+	gameMilisec = totalCentisec % 100
 	
-	gameMilisec += 1
-	if gameMilisec == 60:
-		gameSec += 1
-		gameMilisec = 0
-	if gameSec == 60:
-		gameMin += 1
-		gameSec = 0
+	var strColor: String = timerStringStartPositive if gameSec < 30 and gameMin == 0 else timerStringStartNormal
 	
 	$PlayerPirate/PirateHUD/GameTimeMin.clear()
 	$PlayerPirate/PirateHUD/GameTimeMin.append_text(strColor + '0' + (str(gameMin) if gameMin < 10 else str(gameMin)) + timerStringEnd)
@@ -141,10 +145,14 @@ func _on_game_timer_timeout() -> void:
 	$PlayerPirate/PirateHUD/GameTimeMilisec.append_text(strColor + ('0' + str(gameMilisec) if gameMilisec < 10 else str(gameMilisec)) + timerStringEnd)
 
 
+func _on_game_timer_timeout() -> void:
+	pass
+
+
 func _on_pirate_lost() -> void:
 	$PirateMusic.play()
 	$GameMusic.stop()
-	$PlayerPirate/PirateHUD/GameTimer.stop()
+	timerRunning = false
 	$PlayerPirate/PirateHUD.visible = false
 	$PlayerPirate.showNotify('[color=red]FAILED[/color]', 1, true)
 	$NPCPirate.NPCDialoguePart = 'flagFailed'
@@ -153,7 +161,7 @@ func _on_pirate_lost() -> void:
 func _on_pirate_start() -> void:
 	$PirateMusic.stop()
 	$GameMusic.play()
-	$PlayerPirate/PirateHUD/GameTimer.start()
+	timerRunning = true
 	Globals.pirateDuringGame = true
 	$ExitDoor/DoorActionArea.monitoring = false
 

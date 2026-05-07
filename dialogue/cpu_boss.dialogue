@@ -56,8 +56,6 @@ do Globals.CPU.setExpression("HAPPY_SINGLE")
 		[color=limegreen]CPU[/color]: That's true, [shake]AI[/shake] models are much more trustworthy!
 		=> afterShutdownContinue	
 	=> afterShutdownContinue
-- Tell me a joke
-	=> joke
 - What are you?
 	do Globals.CPU.playEffect('DIAL_SHORT')
 	do Globals.CPU.setExpression("WINK_SINGLE")
@@ -67,19 +65,6 @@ do Globals.CPU.setExpression("HAPPY_SINGLE")
 	=> stupidAnswer
 - The village has suffered because of you
 	=> villageAnswer
-
-~ joke
-do Globals.CPU.toggleSillyEyes(true)
-do Globals.CPU.playEffect('DIAL_SHORT')
-% [color=limegreen]CPU[/color]: Why doesn't an AI programmer ever go to gym?\nHe would rather train his models.
-% [color=limegreen]CPU[/color]: Why would AI suck at murdering people?\nIt leaves logs everywhere.
-% [color=limegreen]CPU[/color]: Why did the programmer break up with NoSQL database?\nThey couldn't make a relation.
-% [color=limegreen]CPU[/color]: An SQL server walks into a bar, sees two hot tables sitting, comes to them and asks:\n"Can I JOIN you?"
-do Globals.CPU.toggleSillyEyes(false)
-if Globals.gameFinished:
-	=> epilogue
-else:
-	=> afterShutdownContinue
 
 ~ stupidAnswer
 do Globals.CPU.setExpression("WINK_SINGLE")
@@ -364,8 +349,6 @@ do Globals.CPU.setExpression("HAPPY_SINGLE")
 	[color=limegreen]CPU[/color]: It will never happen again!
 	do Globals.CPU.toggleSillyEyes(false)
 	=> epilogue
-- Tell me a joke
-	=> joke
 - That's all, goodbye
 	do Globals.CPU.setExpression("EXTATIC_SINGLE")
 	do Globals.CPU.playEffect('HISS_LOW')

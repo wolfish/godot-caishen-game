@@ -1,12 +1,12 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=19 format=3 uid="uid://egvfxcc6tdd0"]
 
-[ext_resource type="Script" path="res://scripts/item_gained.gd" id="1_2eiok"]
-[ext_resource type="Texture2D" path="res://sprites/items/ram.png" id="1_y8ju8"]
-[ext_resource type="Texture2D" path="res://sprites/interior/corona.png" id="3_78b5t"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Bold.ttf" id="4_gnhbl"]
-[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="5_1ipxb"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="6_47gvt"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/item_gained.wav" id="7_1ipxb"]
+[ext_resource type="Script" uid="uid://d1tr3jd2tyydf" path="res://scripts/item_gained.gd" id="1_2eiok"]
+[ext_resource type="Texture2D" uid="uid://ceonxcy7gy8rn" path="res://sprites/items/ram.png" id="1_y8ju8"]
+[ext_resource type="Texture2D" uid="uid://bkc15veyb0pf4" path="res://sprites/interior/corona.png" id="3_78b5t"]
+[ext_resource type="FontFile" uid="uid://eour5ykx8ye0" path="res://fonts/PixelifySans-Bold.ttf" id="4_gnhbl"]
+[ext_resource type="Shader" uid="uid://c4uhvfjw2ya2x" path="res://shaders/displacement.gdshader" id="5_1ipxb"]
+[ext_resource type="FontFile" uid="uid://dwtpwp6sfk5c7" path="res://fonts/PixelifySans-Regular.ttf" id="6_47gvt"]
+[ext_resource type="AudioStream" uid="uid://c3r5n5225kqe2" path="res://sound/effect/env/item_gained.wav" id="7_1ipxb"]
 
 [sub_resource type="Animation" id="Animation_32im8"]
 length = 0.001

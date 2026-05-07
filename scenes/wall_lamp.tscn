@@ -1,10 +1,10 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=9 format=3 uid="uid://d0h0motwjio81"]
 
-[ext_resource type="Script" path="res://scripts/wall_lamp.gd" id="1_0asfw"]
-[ext_resource type="Texture2D" path="res://sprites/boss/wall_lamp.png" id="2_7o12q"]
-[ext_resource type="Texture2D" path="res://sprites/boss/corona.png" id="3_7o12q"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/metal_button_press2.wav" id="4_syeiu"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/flicker.ogg" id="5_7o12q"]
+[ext_resource type="Script" uid="uid://dvedov2cmbmjp" path="res://scripts/wall_lamp.gd" id="1_0asfw"]
+[ext_resource type="Texture2D" uid="uid://cs6431eftb623" path="res://sprites/boss/wall_lamp.png" id="2_7o12q"]
+[ext_resource type="Texture2D" uid="uid://b176p1xs2lgr3" path="res://sprites/boss/corona.png" id="3_7o12q"]
+[ext_resource type="AudioStream" uid="uid://c1hgya0ch5kb2" path="res://sound/effect/boss/metal_button_press2.wav" id="4_syeiu"]
+[ext_resource type="AudioStream" uid="uid://efhy7s7ahxgr" path="res://sound/effect/boss/flicker.ogg" id="5_7o12q"]
 
 [sub_resource type="Animation" id="Animation_7o12q"]
 length = 0.001

@@ -1,17 +1,17 @@
-[gd_scene load_steps=37 format=4]
+[gd_scene load_steps=34 format=4 uid="uid://b5pm47wibliqf"]
 
-[ext_resource type="Script" path="res://scripts/world_map.gd" id="1_qqero"]
-[ext_resource type="AudioStream" path="res://sound/music/map.ogg" id="2_c7uu0"]
-[ext_resource type="TileSet" path="res://sprites/worldmap/water.tres" id="3_sh0tg"]
-[ext_resource type="TileSet" path="res://sprites/worldmap/world_map.tres" id="3_u82pb"]
+[ext_resource type="Script" uid="uid://mfrwoq8pwwfh" path="res://scripts/world_map.gd" id="1_qqero"]
+[ext_resource type="AudioStream" uid="uid://ume617j6xeaq" path="res://sound/music/bound.ogg" id="2_jc8yp"]
+[ext_resource type="TileSet" uid="uid://biwgvlnywby6g" path="res://sprites/worldmap/water.tres" id="3_sh0tg"]
+[ext_resource type="TileSet" uid="uid://bjmnnv4tepalj" path="res://sprites/worldmap/world_map.tres" id="3_u82pb"]
 [ext_resource type="PackedScene" path="res://scenes/wood_house.tscn" id="4_pls23"]
-[ext_resource type="Shader" path="res://shaders/trees_sway.gdshader" id="5_1xmgx"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/waterfall2.ogg" id="6_sh0tg"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/waterfall1.ogg" id="7_gqm84"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/stream1.ogg" id="8_55716"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/gull_01.ogg" id="10_1xmgx"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/ocean.ogg" id="10_c7uu0"]
-[ext_resource type="Shader" path="res://shaders/snow.gdshader" id="13_jc8yp"]
+[ext_resource type="Shader" uid="uid://bjbg0lk6s6m4w" path="res://shaders/trees_sway.gdshader" id="5_1xmgx"]
+[ext_resource type="AudioStream" uid="uid://c7cco74n234p1" path="res://sound/effect/env/waterfall2.ogg" id="6_sh0tg"]
+[ext_resource type="AudioStream" uid="uid://btm6v1vqbpk4y" path="res://sound/effect/env/waterfall1.ogg" id="7_gqm84"]
+[ext_resource type="AudioStream" uid="uid://deok55h8enunk" path="res://sound/effect/env/stream1.ogg" id="8_55716"]
+[ext_resource type="AudioStream" uid="uid://bvlshnsgw7q4k" path="res://sound/effect/env/gull_01.ogg" id="10_1xmgx"]
+[ext_resource type="AudioStream" uid="uid://be7dkucerbpj6" path="res://sound/effect/env/ocean.ogg" id="10_c7uu0"]
+[ext_resource type="Shader" uid="uid://dqpuawxtmtjvs" path="res://shaders/snow.gdshader" id="13_jc8yp"]
 [ext_resource type="PackedScene" path="res://scenes/cloud_spawner.tscn" id="38_cloud"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jc8yp"]
@@ -131,17 +131,6 @@ shader_parameter/offset = 0.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qj3iy"]
 size = Vector2(37, 17.5)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_qj3iy"]
-a = Vector2(-3.5, -23.5)
-b = Vector2(31.5, 27.5)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_27p3u"]
-a = Vector2(4, -3)
-b = Vector2(3, 35)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_gqm84"]
-b = Vector2(0, 51)
-
 [sub_resource type="Environment" id="Environment_1xmgx"]
 background_mode = 3
 ambient_light_source = 2
@@ -238,7 +227,7 @@ script = ExtResource("1_qqero")
 
 [node name="MapMusic" type="AudioStreamPlayer" parent="."]
 process_mode = 3
-stream = ExtResource("2_c7uu0")
+stream = ExtResource("2_jc8yp")
 bus = &"Music"
 
 [node name="Water" type="TileMapLayer" parent="."]
@@ -413,30 +402,6 @@ shape = SubResource("RectangleShape2D_qj3iy")
 position = Vector2(70, -262)
 shape = SubResource("RectangleShape2D_qj3iy")
 
-[node name="MapAreaMusic2" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MapAreaMusic2"]
-position = Vector2(228.5, -125.5)
-shape = SubResource("SegmentShape2D_qj3iy")
-
-[node name="ForestAreaMusic" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ForestAreaMusic"]
-position = Vector2(241, -139)
-shape = SubResource("SegmentShape2D_qj3iy")
-
-[node name="DesertAreaMusic" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DesertAreaMusic"]
-position = Vector2(-146, 96)
-shape = SubResource("SegmentShape2D_27p3u")
-
-[node name="MapAreaMusic3" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MapAreaMusic3"]
-position = Vector2(-108, 90)
-shape = SubResource("SegmentShape2D_gqm84")
-
 [node name="HouseExitMarker" type="Marker2D" parent="."]
 position = Vector2(127, -16)
 
@@ -446,7 +411,7 @@ stream = ExtResource("6_sh0tg")
 volume_db = 5.0
 autoplay = true
 max_distance = 250.0
-bus = &"Effect"
+bus = &"Echo"
 
 [node name="UpperWaterfallAudio" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(-56, -217)
@@ -454,7 +419,7 @@ stream = ExtResource("7_gqm84")
 volume_db = 5.0
 autoplay = true
 max_distance = 250.0
-bus = &"Effect"
+bus = &"Echo"
 
 [node name="RiverStreamAudio" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(-61, -23)
@@ -468,14 +433,14 @@ position = Vector2(205, 171)
 stream = ExtResource("10_c7uu0")
 autoplay = true
 max_distance = 250.0
-bus = &"Effect"
+bus = &"Echo"
 
 [node name="OceanAudio2" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(27, 255)
 stream = ExtResource("10_c7uu0")
 autoplay = true
 max_distance = 250.0
-bus = &"Effect"
+bus = &"Echo"
 
 [node name="GullsAudio" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(152, 170)
@@ -551,10 +516,6 @@ position = Vector2(1203, 131)
 [connection signal="finished" from="MapMusic" to="." method="_on_map_music_finished"]
 [connection signal="body_entered" from="SnowAreaMusic" to="." method="_on_snow_area_music_body_entered"]
 [connection signal="body_entered" from="MapAreaMusic" to="." method="_on_map_area_music_body_entered"]
-[connection signal="body_entered" from="MapAreaMusic2" to="." method="_on_map_area_music_body_entered"]
-[connection signal="body_entered" from="ForestAreaMusic" to="." method="_on_forest_area_music_body_entered"]
-[connection signal="body_entered" from="DesertAreaMusic" to="." method="_on_desert_area_music_body_entered"]
-[connection signal="body_entered" from="MapAreaMusic3" to="." method="_on_map_area_music_body_entered"]
 [connection signal="timeout" from="GullsTimer" to="." method="_on_gulls_timer_timeout"]
 
 [editable path="EpilogueSky/CloudSpawner"]

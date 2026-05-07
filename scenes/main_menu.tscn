@@ -1,42 +1,42 @@
-[gd_scene load_steps=73 format=3]
+[gd_scene load_steps=73 format=3 uid="uid://dlkm1opsaajpt"]
 
-[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_wu84c"]
-[ext_resource type="AudioStream" path="res://sound/music/temple.ogg" id="2_1468l"]
-[ext_resource type="PackedScene" path="res://scenes/game_logo.tscn" id="2_ekxnf"]
-[ext_resource type="StyleBox" path="res://themes/primary_button.tres" id="4_flqon"]
-[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/fastForward.png" id="5_rcqid"]
-[ext_resource type="StyleBox" path="res://themes/cancel_focus_button.tres" id="6_q13xq"]
-[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/trophy.png" id="7_7b55j"]
-[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/wrench.png" id="8_5pajh"]
-[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/question.png" id="9_j7ex8"]
-[ext_resource type="StyleBox" path="res://themes/negative_button.tres" id="10_a8gd2"]
-[ext_resource type="Texture2D" path="res://sprites/ui/mainmenu/door.png" id="11_hstxw"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Bold.ttf" id="12_7b55j"]
-[ext_resource type="PackedScene" path="res://scenes/options_menu.tscn" id="13_rcqid"]
-[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="15_svtp6"]
-[ext_resource type="Texture2D" path="res://sprites/clouds/Sunny/Cloud-10.png" id="16_j7ex8"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="17_1dfpl"]
+[ext_resource type="Script" uid="uid://dmjtnao04s6tw" path="res://scripts/main_menu.gd" id="1_wu84c"]
+[ext_resource type="AudioStream" uid="uid://bi0ilakfkk0fm" path="res://sound/music/temple.ogg" id="2_1468l"]
+[ext_resource type="PackedScene" uid="uid://2r7hho7qfx2i" path="res://scenes/game_logo.tscn" id="2_ekxnf"]
+[ext_resource type="StyleBox" uid="uid://cbliimonnjejx" path="res://themes/primary_button.tres" id="4_flqon"]
+[ext_resource type="Texture2D" uid="uid://d3bribotjbo71" path="res://sprites/ui/mainmenu/fastForward.png" id="5_rcqid"]
+[ext_resource type="StyleBox" uid="uid://1k5c2x6lvtrm" path="res://themes/cancel_focus_button.tres" id="6_q13xq"]
+[ext_resource type="Texture2D" uid="uid://dmu5m6e4c1ys" path="res://sprites/ui/mainmenu/trophy.png" id="7_7b55j"]
+[ext_resource type="Texture2D" uid="uid://blpxamibqvuts" path="res://sprites/ui/mainmenu/wrench.png" id="8_5pajh"]
+[ext_resource type="Texture2D" uid="uid://de4p356jedq0m" path="res://sprites/ui/mainmenu/question.png" id="9_j7ex8"]
+[ext_resource type="StyleBox" uid="uid://bog42wmf34830" path="res://themes/negative_button.tres" id="10_a8gd2"]
+[ext_resource type="Texture2D" uid="uid://bac00s7t0qs75" path="res://sprites/ui/mainmenu/door.png" id="11_hstxw"]
+[ext_resource type="AudioStream" uid="uid://bqq6vh3w4n0b" path="res://sound/music/kabuku.ogg" id="11_jvjdd"]
+[ext_resource type="FontFile" uid="uid://eour5ykx8ye0" path="res://fonts/PixelifySans-Bold.ttf" id="12_7b55j"]
+[ext_resource type="PackedScene" uid="uid://cwvdr0acqcdov" path="res://scenes/options_menu.tscn" id="13_rcqid"]
+[ext_resource type="Shader" uid="uid://c4uhvfjw2ya2x" path="res://shaders/displacement.gdshader" id="15_svtp6"]
+[ext_resource type="Texture2D" uid="uid://b18h8week3ej3" path="res://sprites/clouds/Sunny/Cloud-10.png" id="16_j7ex8"]
+[ext_resource type="FontFile" uid="uid://dwtpwp6sfk5c7" path="res://fonts/PixelifySans-Regular.ttf" id="17_1dfpl"]
 [ext_resource type="PackedScene" path="res://scenes/player_menu.tscn" id="17_j7ex8"]
 [ext_resource type="PackedScene" path="res://scenes/credits.tscn" id="18_a8gd2"]
-[ext_resource type="AudioStream" path="res://sound/music/Adventure.ogg" id="19_01xyg"]
-[ext_resource type="Shader" path="res://shaders/fireworks.gdshader" id="19_hstxw"]
-[ext_resource type="FontFile" path="res://fonts/Tiny5-Regular.ttf" id="19_q13xq"]
+[ext_resource type="Shader" uid="uid://bfr2qlhhknxd2" path="res://shaders/fireworks.gdshader" id="19_hstxw"]
+[ext_resource type="FontFile" uid="uid://c07ed84gp6uxx" path="res://fonts/Tiny5-Regular.ttf" id="19_q13xq"]
 [ext_resource type="PackedScene" path="res://scenes/achievements.tscn" id="20_8egab"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_esc.png" id="24_xyero"]
+[ext_resource type="Texture2D" uid="uid://d2keqai1jwf7t" path="res://sprites/ui/key_esc.png" id="24_xyero"]
 [ext_resource type="Material" path="res://themes/button_displacement.tres" id="26_6h3lr"]
-[ext_resource type="StyleBox" path="res://themes/primary_focus_button.tres" id="27_4puye"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_w.png" id="27_dj67d"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_s.png" id="28_6vcge"]
-[ext_resource type="Texture2D" path="res://sprites/ui/f1_key.png" id="28_u43bj"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_d.png" id="29_ip0br"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_a.png" id="30_xyero"]
-[ext_resource type="Texture2D" path="res://sprites/ui/controller/button_start.png" id="31_c6nra"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_space.png" id="31_tcusk"]
-[ext_resource type="Shader" path="res://shaders/universal_transition.gdshader" id="32_dj67d"]
-[ext_resource type="Texture2D" path="res://sprites/ui/controller/dpad_anim.png" id="32_qw82i"]
+[ext_resource type="StyleBox" uid="uid://dtx4vvrm57owu" path="res://themes/primary_focus_button.tres" id="27_4puye"]
+[ext_resource type="Texture2D" uid="uid://c67hgenace1a6" path="res://sprites/ui/key_w.png" id="27_dj67d"]
+[ext_resource type="Texture2D" uid="uid://dovfemk4i7k5x" path="res://sprites/ui/key_s.png" id="28_6vcge"]
+[ext_resource type="Texture2D" uid="uid://ddoaf264a7ctc" path="res://sprites/ui/f1_key.png" id="28_u43bj"]
+[ext_resource type="Texture2D" uid="uid://b746oq7hg3nt1" path="res://sprites/ui/key_d.png" id="29_ip0br"]
+[ext_resource type="Texture2D" uid="uid://cbyg7ur65binw" path="res://sprites/ui/key_a.png" id="30_xyero"]
+[ext_resource type="Texture2D" uid="uid://cjl2kk0mris3g" path="res://sprites/ui/controller/button_start.png" id="31_c6nra"]
+[ext_resource type="Texture2D" uid="uid://dkp7u5p22f8fc" path="res://sprites/ui/key_space.png" id="31_tcusk"]
+[ext_resource type="Shader" uid="uid://ddhvys7hvy7pu" path="res://shaders/universal_transition.gdshader" id="32_dj67d"]
+[ext_resource type="Texture2D" uid="uid://dxj7kn1tklome" path="res://sprites/ui/controller/dpad_anim.png" id="32_qw82i"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="33_6vcge"]
-[ext_resource type="Texture2D" path="res://sprites/ui/controller/stick_anim.png" id="33_qw82i"]
-[ext_resource type="Texture2D" path="res://sprites/ui/controller/button_a.png" id="34_1468l"]
+[ext_resource type="Texture2D" uid="uid://bdsky3vstinpv" path="res://sprites/ui/controller/stick_anim.png" id="33_qw82i"]
+[ext_resource type="Texture2D" uid="uid://cq8vq653jsx87" path="res://sprites/ui/controller/button_a.png" id="34_1468l"]
 [ext_resource type="PackedScene" path="res://scenes/confirmation_box.tscn" id="34_ip0br"]
 [ext_resource type="PackedScene" path="res://scenes/sound_ui.tscn" id="36_tcusk"]
 [ext_resource type="PackedScene" path="res://scenes/cloud_spawner.tscn" id="37_cloud"]
@@ -737,12 +737,11 @@ libraries = {
 }
 
 [node name="IntroMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("19_01xyg")
-volume_db = 4.0
+stream = ExtResource("11_jvjdd")
 bus = &"Music"
 
 [node name="FireworksEffect" type="AudioStreamPlayer" parent="."]
-volume_db = 10.0
+volume_db = 5.0
 max_polyphony = 6
 bus = &"Effect"
 
@@ -1164,7 +1163,7 @@ modulate = Color(1, 1, 1, 0.392157)
 offset_right = 40.0
 offset_bottom = 23.0
 theme_override_fonts/font = ExtResource("17_1dfpl")
-text = "v1.1.0"
+text = "v1.1.1"
 horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 0

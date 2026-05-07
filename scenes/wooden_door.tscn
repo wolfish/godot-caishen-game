@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=3 format=3 uid="uid://buyvwebiqdnog"]
 
-[ext_resource type="Texture2D" path="res://sprites/worldmap/door2x1_2.png" id="2_0c2ck"]
+[ext_resource type="Texture2D" uid="uid://dyofo3s07dplf" path="res://sprites/worldmap/door2x1_2.png" id="2_0c2ck"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n6vha"]
 size = Vector2(13, 12)

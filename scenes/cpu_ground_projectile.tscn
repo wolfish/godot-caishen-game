@@ -1,8 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=7 format=3 uid="uid://dtdkxnn8jbonf"]
 
-[ext_resource type="Texture2D" path="res://sprites/boss/ground_projectile.png" id="1_ascbl"]
-[ext_resource type="Script" path="res://scripts/cpu_projectile.gd" id="1_xhfdf"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/ground_projectile.mp3" id="3_xhfdf"]
+[ext_resource type="Texture2D" uid="uid://cttknecoqtk15" path="res://sprites/boss/ground_projectile.png" id="1_ascbl"]
+[ext_resource type="Script" uid="uid://bemxa2wrg64o5" path="res://scripts/cpu_projectile.gd" id="1_xhfdf"]
+[ext_resource type="AudioStream" uid="uid://bu46qpnqr4lok" path="res://sound/effect/boss/ground_projectile.mp3" id="3_xhfdf"]
 
 [sub_resource type="Animation" id="Animation_nkbk0"]
 length = 0.001

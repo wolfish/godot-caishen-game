@@ -1,26 +1,26 @@
-[gd_scene load_steps=37 format=3]
+[gd_scene load_steps=37 format=3 uid="uid://er6f71hsmyt4"]
 
-[ext_resource type="Script" path="res://scripts/pirate_game.gd" id="1_kd204"]
+[ext_resource type="Script" uid="uid://di1vxysl3a76" path="res://scripts/pirate_game.gd" id="1_kd204"]
 [ext_resource type="PackedScene" path="res://scenes/pirate/pirate_map.tscn" id="2_u2wc5"]
-[ext_resource type="PackedScene" path="res://scenes/pirate/player_pirate.tscn" id="3_re3fg"]
+[ext_resource type="PackedScene" uid="uid://cxwbewxew1c3v" path="res://scenes/pirate/player_pirate.tscn" id="3_re3fg"]
 [ext_resource type="PackedScene" path="res://scenes/action_prompt.tscn" id="4_ph6a7"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="4_u2wc5"]
-[ext_resource type="AudioStream" path="res://sound/music/pirate_tavern_loop.ogg" id="5_re3fg"]
-[ext_resource type="AudioStream" path="res://sound/music/beachtheme.ogg" id="6_0f338"]
-[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="8_pbfgb"]
-[ext_resource type="AudioStream" path="res://sound/effect/orchard/win.ogg" id="8_rul84"]
-[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="9_ban46"]
-[ext_resource type="PackedScene" path="res://scenes/item.tscn" id="10_2sbal"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_s.png" id="10_gik7w"]
-[ext_resource type="FontFile" path="res://fonts/Orbitron/Orbitron-SemiBold.ttf" id="12_lnmh0"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_a.png" id="13_070a1"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_d.png" id="14_gik7w"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="15_isyeu"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_space.png" id="16_t62fv"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_w.png" id="17_spgbn"]
-[ext_resource type="Texture2D" path="res://sprites/ui/controller/dpad_lr_anim.png" id="18_w2b2h"]
-[ext_resource type="Texture2D" path="res://sprites/ui/controller/stick_lr_anim.png" id="19_81hdn"]
-[ext_resource type="Texture2D" path="res://sprites/ui/controller/button_a_icon.png" id="20_4082s"]
+[ext_resource type="PackedScene" uid="uid://6rum0bl70bcf" path="res://scenes/door.tscn" id="8_pbfgb"]
+[ext_resource type="AudioStream" uid="uid://cirf6m0v7xb8d" path="res://sound/effect/orchard/win.ogg" id="8_rul84"]
+[ext_resource type="PackedScene" uid="uid://cem7xgogic3bm" path="res://scenes/npc.tscn" id="9_ban46"]
+[ext_resource type="PackedScene" uid="uid://bhx4pjyvpr4op" path="res://scenes/item.tscn" id="10_2sbal"]
+[ext_resource type="Texture2D" uid="uid://dovfemk4i7k5x" path="res://sprites/ui/key_s.png" id="10_gik7w"]
+[ext_resource type="FontFile" uid="uid://t043voji3v4f" path="res://fonts/Orbitron/Orbitron-SemiBold.ttf" id="12_lnmh0"]
+[ext_resource type="Texture2D" uid="uid://cbyg7ur65binw" path="res://sprites/ui/key_a.png" id="13_070a1"]
+[ext_resource type="Texture2D" uid="uid://b746oq7hg3nt1" path="res://sprites/ui/key_d.png" id="14_gik7w"]
+[ext_resource type="FontFile" uid="uid://dwtpwp6sfk5c7" path="res://fonts/PixelifySans-Regular.ttf" id="15_isyeu"]
+[ext_resource type="AudioStream" uid="uid://wiefxw8wyftr" path="res://sound/music/hula.ogg" id="16_gik7w"]
+[ext_resource type="Texture2D" uid="uid://dkp7u5p22f8fc" path="res://sprites/ui/key_space.png" id="16_t62fv"]
+[ext_resource type="AudioStream" uid="uid://c4wgts8u5faog" path="res://sound/music/jakigan.ogg" id="17_isyeu"]
+[ext_resource type="Texture2D" uid="uid://c67hgenace1a6" path="res://sprites/ui/key_w.png" id="17_spgbn"]
+[ext_resource type="Texture2D" uid="uid://m28s1w02h3h4" path="res://sprites/ui/controller/dpad_lr_anim.png" id="18_w2b2h"]
+[ext_resource type="Texture2D" uid="uid://b0kxuov62r8nt" path="res://sprites/ui/controller/stick_lr_anim.png" id="19_81hdn"]
+[ext_resource type="Texture2D" uid="uid://dmusm1mi40g2f" path="res://sprites/ui/controller/button_a_icon.png" id="20_4082s"]
 
 [sub_resource type="Animation" id="Animation_rclss"]
 length = 0.001
@@ -834,12 +834,12 @@ libraries = {
 visible = false
 
 [node name="PirateMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("5_re3fg")
+stream = ExtResource("16_gik7w")
 autoplay = true
 bus = &"Music"
 
 [node name="GameMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("6_0f338")
+stream = ExtResource("17_isyeu")
 bus = &"Music"
 
 [node name="GeneralWin" type="AudioStreamPlayer" parent="."]

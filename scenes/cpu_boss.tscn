@@ -1,32 +1,32 @@
-[gd_scene load_steps=90 format=3]
+[gd_scene load_steps=90 format=3 uid="uid://befsvbo2pjtlj"]
 
-[ext_resource type="Script" path="res://scripts/cpu_boss.gd" id="1_026xy"]
-[ext_resource type="Shader" path="res://shaders/crt.gdshader" id="2_0one1"]
-[ext_resource type="Texture2D" path="res://sprites/boss/cpu_custom/base.png" id="2_6rhxl"]
-[ext_resource type="Texture2D" path="res://sprites/boss/cpu/screen_broken_black.png" id="4_7ccub"]
+[ext_resource type="Script" uid="uid://cbn0115d6yv6n" path="res://scripts/cpu_boss.gd" id="1_026xy"]
+[ext_resource type="Shader" uid="uid://bvcthe18qp70y" path="res://shaders/crt.gdshader" id="2_0one1"]
+[ext_resource type="Texture2D" uid="uid://b7hle5rsylqm7" path="res://sprites/boss/cpu_custom/base.png" id="2_6rhxl"]
+[ext_resource type="Texture2D" uid="uid://c4vtehdmg5g18" path="res://sprites/boss/cpu/screen_broken_black.png" id="4_7ccub"]
 [ext_resource type="PackedScene" path="res://scenes/cpu_eye.tscn" id="4_cvss3"]
-[ext_resource type="Texture2D" path="res://sprites/boss/cpu_custom/eye_green.png" id="5_oclvx"]
-[ext_resource type="Texture2D" path="res://sprites/flares/pearlring.png" id="6_s4d1g"]
-[ext_resource type="Shader" path="res://shaders/glitch.gdshader" id="7_0wq2b"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/ground_hit.wav" id="7_q88im"]
-[ext_resource type="Texture2D" path="res://sprites/interior/corona.png" id="7_v70ch"]
+[ext_resource type="Texture2D" uid="uid://ddn6fmcpkipul" path="res://sprites/boss/cpu_custom/eye_green.png" id="5_oclvx"]
+[ext_resource type="Texture2D" uid="uid://dwrgyxpraf48e" path="res://sprites/flares/pearlring.png" id="6_s4d1g"]
+[ext_resource type="Shader" uid="uid://3nsq74psn2qq" path="res://shaders/glitch.gdshader" id="7_0wq2b"]
+[ext_resource type="AudioStream" uid="uid://b10fw67lwmyhy" path="res://sound/effect/boss/ground_hit.wav" id="7_q88im"]
+[ext_resource type="Texture2D" uid="uid://bkc15veyb0pf4" path="res://sprites/interior/corona.png" id="7_v70ch"]
 [ext_resource type="PackedScene" path="res://scenes/cpu_oscillator.tscn" id="7_ywcb6"]
-[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="8_oclvx"]
-[ext_resource type="PackedScene" path="res://scenes/broken_sparks.tscn" id="9_g5yf3"]
-[ext_resource type="Texture2D" path="res://sprites/boss/cpu_custom/tounge.png" id="9_s4d1g"]
-[ext_resource type="AudioStream" path="res://sound/music/cpu_showdown.ogg" id="10_q88im"]
-[ext_resource type="Texture2D" path="res://sprites/boss/cpu_custom/cpu_arm.png" id="12_oclvx"]
-[ext_resource type="Texture2D" path="res://sprites/boss/cpu_custom/screen_rust.png" id="13_s4d1g"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/glass.ogg" id="15_aur13"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/processing_loop.ogg" id="17_ywcb6"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/robot2.ogg" id="18_ddxdl"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/floppy.ogg" id="19_6wb2t"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/pink noise.wav" id="20_88abs"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/cpu_death.ogg" id="20_bqg3s"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/robot3.ogg" id="21_dto0a"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/blink.wav" id="22_6rhxl"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/drop.wav" id="22_ywcb6"]
-[ext_resource type="AudioStream" path="res://sound/music/horror_loop.ogg" id="24_ywcb6"]
+[ext_resource type="Shader" uid="uid://c4uhvfjw2ya2x" path="res://shaders/displacement.gdshader" id="8_oclvx"]
+[ext_resource type="PackedScene" uid="uid://0hslj3ao4wb" path="res://scenes/broken_sparks.tscn" id="9_g5yf3"]
+[ext_resource type="Texture2D" uid="uid://dwxmngg03wfk7" path="res://sprites/boss/cpu_custom/tounge.png" id="9_s4d1g"]
+[ext_resource type="Texture2D" uid="uid://3exxbc3oc214" path="res://sprites/boss/cpu_custom/cpu_arm.png" id="12_oclvx"]
+[ext_resource type="Texture2D" uid="uid://cspodqy6xifax" path="res://sprites/boss/cpu_custom/screen_rust.png" id="13_s4d1g"]
+[ext_resource type="AudioStream" uid="uid://4mkp5ff73b8u" path="res://sound/effect/boss/glass.ogg" id="15_aur13"]
+[ext_resource type="AudioStream" uid="uid://ciawwqpx7e74g" path="res://sound/effect/boss/processing_loop.ogg" id="17_ywcb6"]
+[ext_resource type="AudioStream" uid="uid://6f1w6yweeqgw" path="res://sound/effect/boss/robot2.ogg" id="18_ddxdl"]
+[ext_resource type="AudioStream" uid="uid://c5g0gvwmcbajh" path="res://sound/effect/boss/floppy.ogg" id="19_6wb2t"]
+[ext_resource type="AudioStream" uid="uid://yrpexwb54adl" path="res://sound/effect/boss/pink noise.wav" id="20_88abs"]
+[ext_resource type="AudioStream" uid="uid://btdt845570pfv" path="res://sound/effect/boss/cpu_death.ogg" id="20_bqg3s"]
+[ext_resource type="AudioStream" uid="uid://c6gadrvv0cfab" path="res://sound/effect/boss/robot3.ogg" id="21_dto0a"]
+[ext_resource type="AudioStream" uid="uid://db54uwsoyrtgj" path="res://sound/effect/boss/blink.wav" id="22_6rhxl"]
+[ext_resource type="AudioStream" uid="uid://bf862jtt6l3nd" path="res://sound/effect/boss/drop.wav" id="22_ywcb6"]
+[ext_resource type="AudioStream" uid="uid://skhy5o4i4dw3" path="res://sound/music/horror_loop.ogg" id="24_ywcb6"]
+[ext_resource type="AudioStream" uid="uid://bkn7e1w2rauql" path="res://sound/music/tsugaru_fight.ogg" id="25_ywcb6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0wq2b"]
 size = Vector2(683.333, 965)
@@ -1923,6 +1923,7 @@ metadata/_edit_lock_ = true
 [node name="RightArmHitSound" type="AudioStreamPlayer2D" parent="MovableNode/RightArm/RightArmBone1/RightArmBone2/RightArmBone3/RightScreenSprite"]
 unique_name_in_owner = true
 stream = ExtResource("7_q88im")
+bus = &"Cave"
 
 [node name="RightProjectileMarker" type="Marker2D" parent="MovableNode/RightArm/RightArmBone1/RightArmBone2/RightArmBone3/RightScreenSprite"]
 position = Vector2(-14.904, -350.309)
@@ -2028,6 +2029,7 @@ texture_scale = 2.0
 [node name="LeftArmHitSound" type="AudioStreamPlayer2D" parent="MovableNode/LeftArm/LeftArmBone1/LeftArmBone2/LeftArmBone3/LeftScreenSprite"]
 unique_name_in_owner = true
 stream = ExtResource("7_q88im")
+bus = &"Cave"
 
 [node name="LeftProjectileMarker" type="Marker2D" parent="MovableNode/LeftArm/LeftArmBone1/LeftArmBone2/LeftArmBone3/LeftScreenSprite"]
 position = Vector2(27.419, -346.12)
@@ -2104,7 +2106,7 @@ bus = &"CPUSpeak"
 
 [node name="CPUFloppyAttack" type="AudioStreamPlayer2D" parent="MovableNode"]
 stream = ExtResource("19_6wb2t")
-volume_db = 20.0
+volume_db = 18.0
 bus = &"CPUSpeak"
 
 [node name="CPUDeath" type="AudioStreamPlayer2D" parent="MovableNode"]
@@ -2121,7 +2123,7 @@ bus = &"CPUSpeak"
 
 [node name="CPUDrop" type="AudioStreamPlayer2D" parent="MovableNode"]
 stream = ExtResource("22_ywcb6")
-volume_db = 12.0
+volume_db = 8.0
 max_distance = 1000.0
 bus = &"Effect"
 
@@ -2256,8 +2258,8 @@ volume_db = -60.0
 bus = &"Music"
 
 [node name="CPUFightMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("10_q88im")
-volume_db = -2.0
+stream = ExtResource("25_ywcb6")
+volume_db = 4.0
 bus = &"Music"
 
 [node name="CPUGlassBreak" type="AudioStreamPlayer" parent="."]
@@ -2318,8 +2320,8 @@ environment = SubResource("Environment_s4d1g")
 
 [node name="CPUBlink" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("22_6rhxl")
-volume_db = 18.0
-bus = &"Cave"
+volume_db = 8.0
+bus = &"CPUSpeak"
 
 [node name="BlinkTimer" type="Timer" parent="."]
 one_shot = true

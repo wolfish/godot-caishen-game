@@ -1,27 +1,27 @@
-[gd_scene load_steps=43 format=3]
+[gd_scene load_steps=43 format=3 uid="uid://bb2hin2ytcvi"]
 
-[ext_resource type="Texture2D" path="res://sprites/epilogue/frame.png" id="1_6m6kc"]
-[ext_resource type="Script" path="res://scripts/epilogue_image.gd" id="1_q3hf0"]
-[ext_resource type="Texture2D" path="res://sprites/epilogue/moon.png" id="2_43qwq"]
-[ext_resource type="Texture2D" path="res://sprites/epilogue/sky.png" id="2_ln658"]
-[ext_resource type="Texture2D" path="res://sprites/flares/sparkle.png" id="4_6do5a"]
-[ext_resource type="Texture2D" path="res://sprites/flares/star.png" id="4_43qwq"]
-[ext_resource type="Texture2D" path="res://sprites/epilogue/killed_back.png" id="7_85ssu"]
-[ext_resource type="Texture2D" path="res://sprites/epilogue/village_houses.png" id="7_wmrqi"]
-[ext_resource type="Texture2D" path="res://sprites/flares/i0.png" id="8_7a8re"]
-[ext_resource type="Texture2D" path="res://sprites/flares/quadangle.png" id="8_cgs1j"]
-[ext_resource type="Texture2D" path="res://sprites/epilogue/killed_front.png" id="8_xpbl8"]
-[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="9_3lapx"]
-[ext_resource type="FontFile" path="res://fonts/Tiny5-Regular.ttf" id="10_e6qe8"]
-[ext_resource type="AudioStream" path="res://sound/effect/orchard/Crows.ogg" id="11_nkjqj"]
-[ext_resource type="Texture2D" path="res://sprites/epilogue/street_lamps.png" id="12_cgs1j"]
-[ext_resource type="Texture2D" path="res://sprites/epilogue/spared_back.png" id="13_uy5ba"]
-[ext_resource type="Texture2D" path="res://sprites/orchard/crow_flap.png" id="13_vvue7"]
-[ext_resource type="Texture2D" path="res://sprites/epilogue/muzzleflash.png" id="14_3sx6q"]
-[ext_resource type="Texture2D" path="res://sprites/orchard/crow_idle.png" id="14_nkjqj"]
-[ext_resource type="PackedScene" path="res://scenes/cpu_boss.tscn" id="15_fhwav"]
-[ext_resource type="Texture2D" path="res://sprites/epilogue/spared_front.png" id="15_q3qyc"]
-[ext_resource type="AudioStream" path="res://sound/effect/orchard/horn.ogg" id="18_y2r74"]
+[ext_resource type="Texture2D" uid="uid://ff5musuk4fep" path="res://sprites/epilogue/frame.png" id="1_6m6kc"]
+[ext_resource type="Script" uid="uid://cl7xm4casdk1o" path="res://scripts/epilogue_image.gd" id="1_q3hf0"]
+[ext_resource type="Texture2D" uid="uid://cj0xefj8ay7mr" path="res://sprites/epilogue/moon.png" id="2_43qwq"]
+[ext_resource type="Texture2D" uid="uid://cgbdl11vl51y3" path="res://sprites/epilogue/sky.png" id="2_ln658"]
+[ext_resource type="Texture2D" uid="uid://nh3kyyq4xcuj" path="res://sprites/flares/sparkle.png" id="4_6do5a"]
+[ext_resource type="Texture2D" uid="uid://bq4adcth4ksq1" path="res://sprites/flares/star.png" id="4_43qwq"]
+[ext_resource type="Texture2D" uid="uid://dmaseul0vr2a6" path="res://sprites/epilogue/killed_back.png" id="7_85ssu"]
+[ext_resource type="Texture2D" uid="uid://b6fpomnm8cdxw" path="res://sprites/epilogue/village_houses.png" id="7_wmrqi"]
+[ext_resource type="Texture2D" uid="uid://c7saujubux6nq" path="res://sprites/flares/i0.png" id="8_7a8re"]
+[ext_resource type="Texture2D" uid="uid://csbqq111msuhy" path="res://sprites/flares/quadangle.png" id="8_cgs1j"]
+[ext_resource type="Texture2D" uid="uid://duj7wh2fiblu1" path="res://sprites/epilogue/killed_front.png" id="8_xpbl8"]
+[ext_resource type="Shader" uid="uid://c4uhvfjw2ya2x" path="res://shaders/displacement.gdshader" id="9_3lapx"]
+[ext_resource type="FontFile" uid="uid://c07ed84gp6uxx" path="res://fonts/Tiny5-Regular.ttf" id="10_e6qe8"]
+[ext_resource type="AudioStream" uid="uid://nthnnw6853cw" path="res://sound/effect/orchard/Crows.ogg" id="11_nkjqj"]
+[ext_resource type="Texture2D" uid="uid://d2538aovov4l" path="res://sprites/epilogue/street_lamps.png" id="12_cgs1j"]
+[ext_resource type="Texture2D" uid="uid://b08l785urty7m" path="res://sprites/epilogue/spared_back.png" id="13_uy5ba"]
+[ext_resource type="Texture2D" uid="uid://bvoiljelq6ur2" path="res://sprites/orchard/crow_flap.png" id="13_vvue7"]
+[ext_resource type="Texture2D" uid="uid://b721vcucu6q4c" path="res://sprites/epilogue/muzzleflash.png" id="14_3sx6q"]
+[ext_resource type="Texture2D" uid="uid://qm82reltn3rv" path="res://sprites/orchard/crow_idle.png" id="14_nkjqj"]
+[ext_resource type="PackedScene" uid="uid://befsvbo2pjtlj" path="res://scenes/cpu_boss.tscn" id="15_fhwav"]
+[ext_resource type="Texture2D" uid="uid://ddjrygj10x3wv" path="res://sprites/epilogue/spared_front.png" id="15_q3qyc"]
+[ext_resource type="AudioStream" uid="uid://ed63gjahnjjm" path="res://sound/effect/orchard/horn.ogg" id="18_y2r74"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7lw5r"]
 blend_mode = 1
@@ -2446,7 +2446,7 @@ theme_override_colors/default_color = Color(0.842285, 0.783853, 0, 1)
 theme_override_fonts/normal_font = ExtResource("10_e6qe8")
 theme_override_font_sizes/normal_font_size = 38
 bbcode_enabled = true
-text = "SOON MANY CREATORS MOVED INTO THE VILLAGE CREATING NEW CITY"
+text = "SOON MANY SPECIALISTS MOVED INTO THE VILLAGE CREATING NEW CITY"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
@@ -2599,7 +2599,7 @@ current = true
 [node name="Honk" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(258, 584)
 stream = ExtResource("18_y2r74")
-volume_db = 12.0
+volume_db = 6.0
 bus = &"Echo"
 
 [node name="CPUMarker" type="Marker2D" parent="."]

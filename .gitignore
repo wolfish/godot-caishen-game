@@ -53,6 +53,8 @@ godot.sh
 !/sprites/ui/
 /sprites/ui/*
 !/sprites/ui/caishen_logo*
+!/sprites/ui/vs_logo*
+!/sprites/ui/cpu_logo*
 !/sprites/warthog/
 /sprites/warthog/*
 !/sprites/warthog/.gitkeep

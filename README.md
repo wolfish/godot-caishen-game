@@ -8,7 +8,7 @@ I wanted to try many 2D features of Godot and see how much a browser game can ha
 No. This is only code/scene repository with assets that were either made or modified by me.
 Rest of the assets are mentioned in CREDITS.txt and in game.
 
-Link to playing the game will be provided later after publishing.
+To play this game go here: [https://wolfish-software.itch.io/caishen-vs-ai](https://wolfish-software.itch.io/caishen-vs-ai)
 
 ## What was cool?
 - Making tracking eye effects, [available here](https://github.com/wolfish/godot-tracking-eye)

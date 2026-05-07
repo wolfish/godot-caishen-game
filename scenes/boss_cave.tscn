@@ -1,28 +1,27 @@
-[gd_scene load_steps=54 format=4]
+[gd_scene load_steps=53 format=4 uid="uid://bqffcf2japoun"]
 
-[ext_resource type="PackedScene" path="res://scenes/player_map.tscn" id="1_1ns4m"]
-[ext_resource type="Script" path="res://scripts/boss_cave.gd" id="1_he2s0"]
+[ext_resource type="PackedScene" uid="uid://cau636i3r8b18" path="res://scenes/player_map.tscn" id="1_1ns4m"]
+[ext_resource type="Script" uid="uid://ck25srg7trqcu" path="res://scripts/boss_cave.gd" id="1_he2s0"]
 [ext_resource type="PackedScene" path="res://scenes/action_prompt.tscn" id="3_06756"]
-[ext_resource type="PackedScene" path="res://scenes/cpu_boss.tscn" id="3_peju0"]
+[ext_resource type="PackedScene" uid="uid://befsvbo2pjtlj" path="res://scenes/cpu_boss.tscn" id="3_peju0"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="4_yvbp2"]
 [ext_resource type="PackedScene" path="res://scenes/boss_cave_map.tscn" id="5_02f8a"]
-[ext_resource type="AudioStream" path="res://sound/music/cpu_showdown.ogg" id="6_r7qyi"]
-[ext_resource type="Shader" path="res://shaders/transition.gdshader" id="7_gs1i2"]
-[ext_resource type="AudioStream" path="res://sound/music/game_over.ogg" id="7_r7qyi"]
-[ext_resource type="Texture2D" path="res://sprites/boss/mainlev_build.png" id="7_swuix"]
-[ext_resource type="AudioStream" path="res://sound/music/Game over jingle.ogg" id="8_n0ub6"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_a.png" id="9_w0rm4"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_d.png" id="10_fqhqh"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="11_1ghwc"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_space.png" id="12_xvxff"]
-[ext_resource type="Texture2D" path="res://sprites/ui/key_w.png" id="13_scene"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Bold.ttf" id="16_scene"]
-[ext_resource type="Texture2D" path="res://sprites/ui/controller/dpad_lr_anim.png" id="17_r7qyi"]
-[ext_resource type="StyleBox" path="res://themes/primary_button.tres" id="17_yvbp2"]
-[ext_resource type="Texture2D" path="res://sprites/ui/controller/stick_lr_anim.png" id="18_n0ub6"]
-[ext_resource type="PackedScene" path="res://scenes/item_gained.tscn" id="19_astec"]
-[ext_resource type="Texture2D" path="res://sprites/ui/controller/button_a_icon.png" id="19_n0ub6"]
-[ext_resource type="TileSet" path="res://sprites/worldmap/water.tres" id="21_gaup1"]
+[ext_resource type="Shader" uid="uid://bykgly7873q0m" path="res://shaders/transition.gdshader" id="7_gs1i2"]
+[ext_resource type="AudioStream" uid="uid://bk7f407l2ni5g" path="res://sound/music/game_over.ogg" id="7_r7qyi"]
+[ext_resource type="Texture2D" uid="uid://bviqhv7waj071" path="res://sprites/boss/mainlev_build.png" id="7_swuix"]
+[ext_resource type="AudioStream" uid="uid://b4ckpbma7uopg" path="res://sound/music/Game over jingle.ogg" id="8_n0ub6"]
+[ext_resource type="Texture2D" uid="uid://cbyg7ur65binw" path="res://sprites/ui/key_a.png" id="9_w0rm4"]
+[ext_resource type="Texture2D" uid="uid://b746oq7hg3nt1" path="res://sprites/ui/key_d.png" id="10_fqhqh"]
+[ext_resource type="FontFile" uid="uid://dwtpwp6sfk5c7" path="res://fonts/PixelifySans-Regular.ttf" id="11_1ghwc"]
+[ext_resource type="Texture2D" uid="uid://dkp7u5p22f8fc" path="res://sprites/ui/key_space.png" id="12_xvxff"]
+[ext_resource type="Texture2D" uid="uid://c67hgenace1a6" path="res://sprites/ui/key_w.png" id="13_scene"]
+[ext_resource type="FontFile" uid="uid://eour5ykx8ye0" path="res://fonts/PixelifySans-Bold.ttf" id="16_scene"]
+[ext_resource type="Texture2D" uid="uid://m28s1w02h3h4" path="res://sprites/ui/controller/dpad_lr_anim.png" id="17_r7qyi"]
+[ext_resource type="StyleBox" uid="uid://cbliimonnjejx" path="res://themes/primary_button.tres" id="17_yvbp2"]
+[ext_resource type="Texture2D" uid="uid://b0kxuov62r8nt" path="res://sprites/ui/controller/stick_lr_anim.png" id="18_n0ub6"]
+[ext_resource type="PackedScene" uid="uid://egvfxcc6tdd0" path="res://scenes/item_gained.tscn" id="19_astec"]
+[ext_resource type="Texture2D" uid="uid://dmusm1mi40g2f" path="res://sprites/ui/controller/button_a_icon.png" id="19_n0ub6"]
+[ext_resource type="TileSet" uid="uid://biwgvlnywby6g" path="res://sprites/worldmap/water.tres" id="21_gaup1"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_06756"]
 a = Vector2(165, 85)
@@ -902,10 +901,6 @@ scale = Vector2(0.15, 0.15)
 caveReady = true
 metadata/_edit_lock_ = true
 
-[node name="BossMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("6_r7qyi")
-bus = &"Music"
-
 [node name="DeathMusic1" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_r7qyi")
 bus = &"Music"
@@ -1187,6 +1182,7 @@ tile_set = ExtResource("21_gaup1")
 
 [connection signal="input_event" from="PlayerMap" to="PlayerMap" method="on_input_event"]
 [connection signal="dialogAction" from="PlayerMap/DialogueAction" to="CPUBoss" method="_on_dialog_action"]
+[connection signal="visibility_changed" from="PlayerMap/PauseMenu" to="." method="_on_pause_menu_visibility_changed"]
 [connection signal="enterAction" from="PlayerMap/DoorAction" to="." method="_on_door_action_enter_action"]
 [connection signal="CPUDeath" from="CPUBoss" to="." method="_on_cpu_death"]
 [connection signal="CPUDialogueAreaEnter" from="CPUBoss" to="PlayerMap/DialogueAction" method="_on_npc_action_area_entered"]

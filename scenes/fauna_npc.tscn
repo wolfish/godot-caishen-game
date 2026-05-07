@@ -1,18 +1,18 @@
-[gd_scene load_steps=111 format=3]
+[gd_scene load_steps=111 format=3 uid="uid://danftor4ktpde"]
 
-[ext_resource type="Script" path="res://scripts/fauna_npc.gd" id="1_e8x64"]
+[ext_resource type="Script" uid="uid://daxduegi5clar" path="res://scripts/fauna_npc.gd" id="1_e8x64"]
 [ext_resource type="PackedScene" path="res://balloon/balloon.tscn" id="1_nlahi"]
-[ext_resource type="Texture2D" path="res://sprites/warthog/Warhog_Attack.png" id="2_nl5ja"]
-[ext_resource type="Texture2D" path="res://sprites/warthog/Warhog_Idle.png" id="3_pipqc"]
-[ext_resource type="Texture2D" path="res://sprites/warthog/Warhog_Death.png" id="4_owq0u"]
-[ext_resource type="Texture2D" path="res://sprites/warthog/Warhog_Walk.png" id="5_yw7ap"]
-[ext_resource type="AudioStream" path="res://sound/effect/npc/warthog_1.wav" id="8_af07q"]
-[ext_resource type="AudioStream" path="res://sound/effect/npc/warthog_2.wav" id="9_4s64g"]
-[ext_resource type="AudioStream" path="res://sound/effect/npc/warthog_3.wav" id="10_t7fwf"]
-[ext_resource type="AudioStream" path="res://sound/effect/npc/warthog_belch.wav" id="11_4is33"]
-[ext_resource type="Texture2D" path="res://sprites/player/heart_full.png" id="12_4s64g"]
-[ext_resource type="AudioStream" path="res://sound/effect/npc/warthog_pet.wav" id="13_t7fwf"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="26_181su"]
+[ext_resource type="Texture2D" uid="uid://cvmwldrxlaj48" path="res://sprites/warthog/Warhog_Attack.png" id="2_nl5ja"]
+[ext_resource type="Texture2D" uid="uid://cd1ipsqjtrehr" path="res://sprites/warthog/Warhog_Idle.png" id="3_pipqc"]
+[ext_resource type="Texture2D" uid="uid://cigicdiurg1b7" path="res://sprites/warthog/Warhog_Death.png" id="4_owq0u"]
+[ext_resource type="Texture2D" uid="uid://cbudvhthpk7l6" path="res://sprites/warthog/Warhog_Walk.png" id="5_yw7ap"]
+[ext_resource type="AudioStream" uid="uid://lt3kpj66q4vn" path="res://sound/effect/npc/warthog_1.wav" id="8_af07q"]
+[ext_resource type="AudioStream" uid="uid://bs521o20y8ii6" path="res://sound/effect/npc/warthog_2.wav" id="9_4s64g"]
+[ext_resource type="AudioStream" uid="uid://ds6iocpdq33be" path="res://sound/effect/npc/warthog_3.wav" id="10_t7fwf"]
+[ext_resource type="AudioStream" uid="uid://belgydjdln3dx" path="res://sound/effect/npc/warthog_belch.wav" id="11_4is33"]
+[ext_resource type="Texture2D" uid="uid://i5k13qhrsu1f" path="res://sprites/player/heart_full.png" id="12_4s64g"]
+[ext_resource type="AudioStream" uid="uid://b6pt2xko1fymv" path="res://sound/effect/npc/warthog_pet.wav" id="13_t7fwf"]
+[ext_resource type="FontFile" uid="uid://dwtpwp6sfk5c7" path="res://fonts/PixelifySans-Regular.ttf" id="26_181su"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_af07q"]
 atlas = ExtResource("2_nl5ja")
@@ -975,7 +975,7 @@ shape = SubResource("CircleShape2D_181su")
 
 [node name="AttackSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("8_af07q")
-volume_db = 12.0
+volume_db = 8.0
 bus = &"Effect"
 
 [node name="IdleSound" type="AudioStreamPlayer2D" parent="."]

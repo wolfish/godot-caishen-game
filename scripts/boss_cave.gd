@@ -245,6 +245,11 @@ func _on_cpu_boss_cpu_spared() -> void:
 	$BossBlockade.enabled = false
 
 
+func _on_pause_menu_visibility_changed() -> void:
+	if !$PlayerMap/PauseMenu.visible and $GameOverScreen.visible:
+		$GameOverScreen/Panel/RestartButton.grab_focus()
+
+
 func _on_door_action_enter_action(ID: int) -> void:
 	if ID == Globals.DOORID.BOSS_EXIT:
 		Globals.caveExit = true

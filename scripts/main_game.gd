@@ -50,9 +50,8 @@ func _ready() -> void:
 		$PlayerMap.shakeGround(2,1.5)
 		$WorldMap/SnowAnimation.play('snow_fade_in')
 		$PlayerMap/DoorActionPrompt.visible = false
-		$WorldMap/MapMusic.stop()
+		$WorldMap/MapMusic.play()
 		Globals.changeArea(Globals.MAP_AREA.NORTH)
-		$WorldMap.changeMusic($WorldMap.musicSnow)
 		$PlayerMap.position = $CaveExitMarker.position
 		$PlayerMap/PlayerCamera.reset_physics_interpolation()
 		$PlayerMap/PlayerCamera.reset_smoothing()

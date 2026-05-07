@@ -1,11 +1,11 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=10 format=3 uid="uid://dey0weg44mcx0"]
 
-[ext_resource type="Script" path="res://scripts/starling.gd" id="1_2w8g0"]
-[ext_resource type="Texture2D" path="res://sprites/orchard/crow_idle.png" id="1_irwv1"]
-[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="1_vmued"]
-[ext_resource type="Texture2D" path="res://sprites/orchard/crow_flap.png" id="2_vmued"]
-[ext_resource type="AudioStream" path="res://sound/effect/orchard/crow_caw.wav" id="5_1gdx0"]
-[ext_resource type="AudioStream" path="res://sound/effect/orchard/Crows.ogg" id="6_bpuus"]
+[ext_resource type="Script" uid="uid://ba8hjtvy84q25" path="res://scripts/starling.gd" id="1_2w8g0"]
+[ext_resource type="Texture2D" uid="uid://qm82reltn3rv" path="res://sprites/orchard/crow_idle.png" id="1_irwv1"]
+[ext_resource type="Shader" uid="uid://c4uhvfjw2ya2x" path="res://shaders/displacement.gdshader" id="1_vmued"]
+[ext_resource type="Texture2D" uid="uid://bvoiljelq6ur2" path="res://sprites/orchard/crow_flap.png" id="2_vmued"]
+[ext_resource type="AudioStream" uid="uid://c7wnwa0k7sy7y" path="res://sound/effect/orchard/crow_caw.wav" id="5_1gdx0"]
+[ext_resource type="AudioStream" uid="uid://nthnnw6853cw" path="res://sound/effect/orchard/Crows.ogg" id="6_bpuus"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2w8g0"]
 shader = ExtResource("1_vmued")
@@ -61,13 +61,13 @@ shape = SubResource("CircleShape2D_2w8g0")
 
 [node name="IdleSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_1gdx0")
-volume_db = 18.0
+volume_db = 12.0
 max_distance = 150.0
 bus = &"Effect"
 
 [node name="RunningSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_bpuus")
-volume_db = 18.0
+volume_db = 12.0
 max_distance = 200.0
 bus = &"Effect"
 

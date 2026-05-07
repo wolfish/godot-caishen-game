@@ -1,9 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=8 format=3 uid="uid://6rum0bl70bcf"]
 
-[ext_resource type="Script" path="res://scripts/door.gd" id="1_hpvv5"]
-[ext_resource type="Texture2D" path="res://sprites/interior/door_external.png" id="2_83dcw"]
+[ext_resource type="Script" uid="uid://db4rkn6nmwdsg" path="res://scripts/door.gd" id="1_hpvv5"]
+[ext_resource type="Texture2D" uid="uid://de1qnxgfosioq" path="res://sprites/interior/door_external.png" id="2_83dcw"]
 [ext_resource type="PackedScene" path="res://balloon/balloon.tscn" id="3_83dcw"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/door_open.ogg" id="3_la1wf"]
+[ext_resource type="AudioStream" uid="uid://cygbna5xlnqsg" path="res://sound/effect/env/door_open.ogg" id="3_la1wf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdjg"]
 size = Vector2(16, 13)
@@ -36,6 +36,7 @@ disabled = true
 
 [node name="DoorPlayer" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_la1wf")
+bus = &"Effect"
 
 [node name="DoorDialogue" parent="." instance=ExtResource("3_83dcw")]
 

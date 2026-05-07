@@ -1,8 +1,8 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=10 format=3 uid="uid://dl1rld7pcbm2a"]
 
-[ext_resource type="Script" path="res://scripts/environment.gd" id="1_fm4en"]
-[ext_resource type="Texture2D" path="res://sprites/interior/chest_closed.png" id="2_hlc4h"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="3_d5dl1"]
+[ext_resource type="Script" uid="uid://kyp77867ptxq" path="res://scripts/environment.gd" id="1_fm4en"]
+[ext_resource type="Texture2D" uid="uid://c1idw8c20xql7" path="res://sprites/interior/chest_closed.png" id="2_hlc4h"]
+[ext_resource type="FontFile" uid="uid://dwtpwp6sfk5c7" path="res://fonts/PixelifySans-Regular.ttf" id="3_d5dl1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0psjf"]
 size = Vector2(22, 12)

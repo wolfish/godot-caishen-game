@@ -1,10 +1,10 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=10 format=3 uid="uid://bcbojtkck6f7k"]
 
-[ext_resource type="FontFile" path="res://fonts/Orbitron/Orbitron-SemiBold.ttf" id="1_8qryp"]
-[ext_resource type="Script" path="res://scripts/orchard_hud.gd" id="1_ytx8m"]
+[ext_resource type="FontFile" uid="uid://t043voji3v4f" path="res://fonts/Orbitron/Orbitron-SemiBold.ttf" id="1_8qryp"]
+[ext_resource type="Script" uid="uid://m2crl3afi2b7" path="res://scripts/orchard_hud.gd" id="1_ytx8m"]
 [ext_resource type="PackedScene" path="res://scenes/orchard/tree_icon.tscn" id="2_1y10r"]
-[ext_resource type="AudioStream" path="res://sound/effect/orchard/last_seconds.wav" id="4_ara50"]
-[ext_resource type="AudioStream" path="res://sound/effect/orchard/clock_tick.wav" id="5_rlidq"]
+[ext_resource type="AudioStream" uid="uid://dr8br32grghvl" path="res://sound/effect/orchard/last_seconds.wav" id="4_ara50"]
+[ext_resource type="AudioStream" uid="uid://cg7hwvjyqxopt" path="res://sound/effect/orchard/clock_tick.wav" id="5_rlidq"]
 
 [sub_resource type="Animation" id="Animation_udnlk"]
 length = 0.001
@@ -150,7 +150,7 @@ libraries = {
 
 [node name="LastSeconds" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_ara50")
-volume_db = 16.0
+volume_db = 8.0
 bus = &"Effect"
 
 [node name="ClockTick" type="AudioStreamPlayer" parent="."]

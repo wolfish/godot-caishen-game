@@ -1,8 +1,8 @@
-[gd_scene load_steps=11 format=4]
+[gd_scene load_steps=11 format=4 uid="uid://cgeas2si7kay1"]
 
-[ext_resource type="Script" path="res://scripts/wooden_house_interior.gd" id="1_jqdsa"]
-[ext_resource type="TileSet" path="res://sprites/interior/interior.tres" id="2_ubs3r"]
-[ext_resource type="AudioStream" path="res://sound/music/shop.ogg" id="3_lqxnd"]
+[ext_resource type="Script" uid="uid://cmsc8s2o5ftyn" path="res://scripts/wooden_house_interior.gd" id="1_jqdsa"]
+[ext_resource type="TileSet" uid="uid://cblcxsnhfjqfw" path="res://sprites/interior/interior.tres" id="2_ubs3r"]
+[ext_resource type="AudioStream" uid="uid://bqq6vh3w4n0b" path="res://sound/music/kabuku.ogg" id="3_lqxnd"]
 [ext_resource type="PackedScene" path="res://scenes/wall_torch.tscn" id="4_ubs3r"]
 [ext_resource type="PackedScene" path="res://scenes/torch.tscn" id="5_lqxnd"]
 

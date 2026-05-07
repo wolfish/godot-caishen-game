@@ -52,4 +52,3 @@ func _on_gate_open_animation_finished(anim_name: StringName) -> void:
 	GateInteractionExit.emit(Globals.playerInstance)
 	self.doorOpen()
 	Globals.gateOpen = true
-	Globals.endDialogue()

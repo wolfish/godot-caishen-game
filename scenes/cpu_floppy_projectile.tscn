@@ -1,8 +1,8 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=24 format=3 uid="uid://bg0wg4vun3eml"]
 
-[ext_resource type="Script" path="res://scripts/cpu_projectile.gd" id="1_aw0j4"]
-[ext_resource type="Texture2D" path="res://sprites/boss/floppy_projectile.png" id="1_ljknx"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/floppy_projectile.mp3" id="3_aw0j4"]
+[ext_resource type="Script" uid="uid://bemxa2wrg64o5" path="res://scripts/cpu_projectile.gd" id="1_aw0j4"]
+[ext_resource type="Texture2D" uid="uid://dceedcbati4vq" path="res://sprites/boss/floppy_projectile.png" id="1_ljknx"]
+[ext_resource type="AudioStream" uid="uid://qc0dia3vsytr" path="res://sound/effect/boss/floppy_projectile.mp3" id="3_aw0j4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ic2hi"]
 atlas = ExtResource("1_ljknx")

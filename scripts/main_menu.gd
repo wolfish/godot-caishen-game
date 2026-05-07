@@ -69,6 +69,7 @@ func _on_new_game_button_pressed() -> void:
 	config.save(CONFIG_FILENAME)
 	
 	$SoundUI._on_action_confirmed()
+	$GameLogo/AnimationPlayer.play('hide_part')
 	$IntroAnimation.play('start_intro')
 
 
@@ -94,6 +95,7 @@ func _on_skip_intro_confirmed(_action: int) -> void:
 
 func _on_skip_intro_rejected(_action: int) -> void:
 	$SkipIntro.visible = false
+	$GameLogo/AnimationPlayer.play('hide_part')
 	$IntroAnimation.play('start_intro')
 
 

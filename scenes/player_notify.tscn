@@ -1,7 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=7 format=3 uid="uid://bptmd6a6osdfm"]
 
-[ext_resource type="Script" path="res://scripts/player_notify.gd" id="1_dfhov"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="1_rl5in"]
+[ext_resource type="Script" uid="uid://bwrabifpoc52y" path="res://scripts/player_notify.gd" id="1_dfhov"]
+[ext_resource type="FontFile" uid="uid://dwtpwp6sfk5c7" path="res://fonts/PixelifySans-Regular.ttf" id="1_rl5in"]
 
 [sub_resource type="Animation" id="Animation_udx7l"]
 length = 0.001

@@ -1,16 +1,16 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=14 format=3 uid="uid://b1jrc1ucbuodh"]
 
-[ext_resource type="Script" path="res://scripts/wooden_house.gd" id="1_2vxmu"]
-[ext_resource type="PackedScene" path="res://scenes/wooden_house_interior.tscn" id="1_ug2mm"]
-[ext_resource type="PackedScene" path="res://scenes/player_map.tscn" id="2_c7fwv"]
+[ext_resource type="Script" uid="uid://c4lftl2e6du30" path="res://scripts/wooden_house.gd" id="1_2vxmu"]
+[ext_resource type="PackedScene" uid="uid://cgeas2si7kay1" path="res://scenes/wooden_house_interior.tscn" id="1_ug2mm"]
+[ext_resource type="PackedScene" uid="uid://cau636i3r8b18" path="res://scenes/player_map.tscn" id="2_c7fwv"]
 [ext_resource type="PackedScene" path="res://scenes/action_prompt.tscn" id="3_11rcm"]
-[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_2vxmu"]
-[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="6_uthkf"]
+[ext_resource type="PackedScene" uid="uid://6rum0bl70bcf" path="res://scenes/door.tscn" id="4_2vxmu"]
+[ext_resource type="PackedScene" uid="uid://cem7xgogic3bm" path="res://scenes/npc.tscn" id="6_uthkf"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="7_025sg"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/gold_pickup.ogg" id="9_worfl"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/door_closed.ogg" id="10_auy7j"]
-[ext_resource type="PackedScene" path="res://scenes/cpu_boss.tscn" id="12_gksww"]
-[ext_resource type="AudioStream" path="res://sound/effect/npc/squish.ogg" id="14_jm6c5"]
+[ext_resource type="AudioStream" uid="uid://b7oybc4wxulss" path="res://sound/effect/env/gold_pickup.ogg" id="9_worfl"]
+[ext_resource type="AudioStream" uid="uid://cd4jmbg5c4cry" path="res://sound/effect/env/door_closed.ogg" id="10_auy7j"]
+[ext_resource type="PackedScene" uid="uid://befsvbo2pjtlj" path="res://scenes/cpu_boss.tscn" id="12_gksww"]
+[ext_resource type="AudioStream" uid="uid://buy3te3qt3w6j" path="res://sound/effect/npc/squish.ogg" id="14_jm6c5"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_025sg"]
 a = Vector2(0, 114)
@@ -194,7 +194,7 @@ position = Vector2(13, 65)
 
 [node name="SplashEffect" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("14_jm6c5")
-volume_db = 24.0
+volume_db = 8.0
 bus = &"Effect"
 
 [connection signal="doorActionAreaEntered" from="DoorLivingroom" to="PlayerMap/DoorAction" method="_on_door_action_area_entered"]

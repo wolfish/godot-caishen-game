@@ -1,4 +1,4 @@
-[gd_resource type="AudioBusLayout" load_steps=3 format=3]
+[gd_resource type="AudioBusLayout" load_steps=3 format=3 uid="uid://bcj3oaj6jlwl5"]
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
 resource_name = "Reverb"
@@ -32,7 +32,7 @@ bus/1/name = &"Music"
 bus/1/solo = false
 bus/1/mute = false
 bus/1/bypass_fx = false
-bus/1/volume_db = -80.0
+bus/1/volume_db = -1.32149
 bus/1/send = &"Master"
 bus/2/name = &"Effect"
 bus/2/solo = false

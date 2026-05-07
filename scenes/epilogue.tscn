@@ -1,23 +1,23 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=30 format=3 uid="uid://bibekx2e3f6f3"]
 
-[ext_resource type="Script" path="res://scripts/epilogue.gd" id="1_kmtq4"]
-[ext_resource type="PackedScene" path="res://scenes/world_map.tscn" id="1_nocep"]
+[ext_resource type="Script" uid="uid://bbf5dn8v7wou0" path="res://scripts/epilogue.gd" id="1_kmtq4"]
+[ext_resource type="PackedScene" uid="uid://b5pm47wibliqf" path="res://scenes/world_map.tscn" id="1_nocep"]
 [ext_resource type="PackedScene" path="res://scenes/player_menu.tscn" id="3_b3d07"]
-[ext_resource type="AudioStream" path="res://sound/music/temple.ogg" id="4_6w3dj"]
+[ext_resource type="AudioStream" uid="uid://bi0ilakfkk0fm" path="res://sound/music/temple.ogg" id="4_6w3dj"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="5_4lg0s"]
-[ext_resource type="PackedScene" path="res://scenes/epilogue_image.tscn" id="6_tc82a"]
-[ext_resource type="PackedScene" path="res://scenes/game_logo.tscn" id="7_nscdx"]
-[ext_resource type="Shader" path="res://shaders/displacement.gdshader" id="9_8yude"]
-[ext_resource type="FontFile" path="res://fonts/Tiny5-Regular.ttf" id="10_nscdx"]
-[ext_resource type="StyleBox" path="res://themes/primary_focus_button.tres" id="11_8yude"]
-[ext_resource type="StyleBox" path="res://themes/cancel_focus_button.tres" id="11_rrsvb"]
-[ext_resource type="StyleBox" path="res://themes/negative_button.tres" id="12_2vs10"]
-[ext_resource type="StyleBox" path="res://themes/primary_button.tres" id="12_nscdx"]
+[ext_resource type="PackedScene" uid="uid://bb2hin2ytcvi" path="res://scenes/epilogue_image.tscn" id="6_tc82a"]
+[ext_resource type="PackedScene" uid="uid://2r7hho7qfx2i" path="res://scenes/game_logo.tscn" id="7_nscdx"]
+[ext_resource type="Shader" uid="uid://c4uhvfjw2ya2x" path="res://shaders/displacement.gdshader" id="9_8yude"]
+[ext_resource type="FontFile" uid="uid://c07ed84gp6uxx" path="res://fonts/Tiny5-Regular.ttf" id="10_nscdx"]
+[ext_resource type="StyleBox" uid="uid://dtx4vvrm57owu" path="res://themes/primary_focus_button.tres" id="11_8yude"]
+[ext_resource type="StyleBox" uid="uid://1k5c2x6lvtrm" path="res://themes/cancel_focus_button.tres" id="11_rrsvb"]
+[ext_resource type="StyleBox" uid="uid://bog42wmf34830" path="res://themes/negative_button.tres" id="12_2vs10"]
+[ext_resource type="StyleBox" uid="uid://cbliimonnjejx" path="res://themes/primary_button.tres" id="12_nscdx"]
 [ext_resource type="PackedScene" path="res://scenes/credits.tscn" id="15_nscdx"]
-[ext_resource type="FontFile" path="res://fonts/PixelifySans-Regular.ttf" id="16_2vs10"]
-[ext_resource type="Shader" path="res://shaders/universal_transition.gdshader" id="16_rrsvb"]
+[ext_resource type="FontFile" uid="uid://dwtpwp6sfk5c7" path="res://fonts/PixelifySans-Regular.ttf" id="16_2vs10"]
+[ext_resource type="Shader" uid="uid://ddhvys7hvy7pu" path="res://shaders/universal_transition.gdshader" id="16_rrsvb"]
 [ext_resource type="PackedScene" path="res://scenes/sound_ui.tscn" id="18_6w3dj"]
-[ext_resource type="Shader" path="res://shaders/transition.gdshader" id="18_lfws4"]
+[ext_resource type="Shader" uid="uid://bykgly7873q0m" path="res://shaders/transition.gdshader" id="18_lfws4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lfws4"]
 shader = ExtResource("9_8yude")
@@ -254,7 +254,8 @@ position = Vector2(-200, -1380)
 
 [node name="GameLogo" parent="EpilogueScreen" instance=ExtResource("7_nscdx")]
 z_index = 1
-position = Vector2(-2, 9)
+position = Vector2(-110, 9)
+scale = Vector2(0.8, 0.8)
 
 [node name="Text" type="RichTextLabel" parent="EpilogueScreen"]
 material = SubResource("ShaderMaterial_lfws4")

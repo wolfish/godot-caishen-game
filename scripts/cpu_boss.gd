@@ -198,7 +198,7 @@ func dropEpilogue(speed: float) -> void:
 
 
 func lastStageMusic() -> void:
-	$CPUFightMusic.play(285.0)
+	$CPUFightMusic.play(93.0)
 
 
 func handleZoom(scale: float, speed: float, targetPosition: Vector2) -> void:
@@ -552,6 +552,8 @@ func playHitSound() -> void:
 
 
 func nextFightStage(stage: int) -> void:
+	if !duringFight:
+		return
 	Globals.dialogueEnded.emit()
 	moveArm('FIGHT_IDLE')
 	if stage == 2:
@@ -575,7 +577,7 @@ func nextFightStage(stage: int) -> void:
 		%CPUEyeRight.setBloody()
 	
 	fightStage = stage
-	$CPUFightMusic.volume_db = -2
+	$CPUFightMusic.volume_db = 4
 	Globals.playerInstance.hitGrace = false
 	Globals.playerInstance.healthRestore()
 	inFight = true
