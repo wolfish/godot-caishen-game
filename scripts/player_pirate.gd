@@ -15,10 +15,9 @@ const LADDER_GRACE_DURATION: float = 1.0
 
 var pirateGravityUp: float = 1850.0
 var pirateGravityDown: float = 2100.0
-var PIRATE_DECEL: float = 1000.0
+var PIRATE_DECEL: float = 1200.0
 var PIRATE_COYOTE_TIME: float = 0.18
 
-var isOnRope: bool = false
 var isOnLadder: bool = false
 var snappedLadderBody: RigidBody2D = null
 var ladderGraceTimer: float = 0.0
@@ -31,7 +30,7 @@ var pirateIsJumping: bool = false
 func _ready() -> void:
 	super._ready()
 	if Globals.screenController:
-		PIRATE_DECEL = 1400.0
+		PIRATE_DECEL = 1600.0
 		PIRATE_COYOTE_TIME = 0.25
 
 
@@ -41,10 +40,6 @@ func _physics_process(delta: float) -> void:
 	
 	if ladderGraceTimer > 0.0:
 		ladderGraceTimer -= delta
-	
-	if isOnRope:
-		velocity = Vector2.ZERO
-		return
 	
 	if isOnLadder:
 		var usedDirectMove: bool = handleLadderMovement(delta)

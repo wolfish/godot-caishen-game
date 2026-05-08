@@ -44,7 +44,6 @@ var facing: Direction = Direction.LEFT
 var playerRef: Node2D = null
 var timer: float = 0.0
 var tame: bool = false
-
 var sprite: AnimatedSprite2D
 var navAgent: NavigationAgent2D
 var actionArea: Area2D

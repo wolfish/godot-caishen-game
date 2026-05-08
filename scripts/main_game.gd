@@ -47,7 +47,7 @@ func _ready() -> void:
 		$PlayerMap/ColdBreathTimer.start()
 		Globals.caveExit = false
 		$CaveInSound.play()
-		$PlayerMap.shakeGround(2,1.5)
+		$PlayerMap.shakeGround(1,1.5)
 		$WorldMap/SnowAnimation.play('snow_fade_in')
 		$PlayerMap/DoorActionPrompt.visible = false
 		$WorldMap/MapMusic.play()
@@ -75,7 +75,7 @@ func _ready() -> void:
 		var burnFieldInstance = burnField.instantiate()
 		burnFieldInstance.position = $PlayerMap.position
 		add_child(burnFieldInstance)
-		$PlayerMap.shakeGround(2,1)
+		$PlayerMap.shakeGround(1,1)
 		burnFieldInstance.burnDone.connect(func():
 			$WorldMap/MapMusic.play()
 			$NPCMaster.startDialogue(Globals.NPCID.MASTER)

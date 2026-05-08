@@ -1,18 +1,18 @@
-[gd_scene load_steps=25 format=4]
+[gd_scene load_steps=25 format=4 uid="uid://ccq2ae1p2klsa"]
 
-[ext_resource type="Script" path="res://scripts/pirate_map.gd" id="1_nmyje"]
-[ext_resource type="Texture2D" path="res://sprites/pirate/front_decor.png" id="2_3v0c4"]
-[ext_resource type="TileSet" path="res://sprites/pirate/pirate_map.tres" id="2_yp440"]
-[ext_resource type="PackedScene" path="res://scenes/pirate/seesaw2d.tscn" id="4_1f5d1"]
-[ext_resource type="Texture2D" path="res://sprites/pirate/cliffs.png" id="7_j0ai3"]
+[ext_resource type="Script" uid="uid://c580cxfa20mfm" path="res://scripts/pirate_map.gd" id="1_nmyje"]
+[ext_resource type="Texture2D" uid="uid://cm8xewe25cumt" path="res://sprites/pirate/front_decor.png" id="2_3v0c4"]
+[ext_resource type="TileSet" uid="uid://pj8fn3xu6qws" path="res://sprites/pirate/pirate_map.tres" id="2_yp440"]
+[ext_resource type="PackedScene" uid="uid://df6uf4opea5gv" path="res://scenes/pirate/seesaw2d.tscn" id="4_1f5d1"]
+[ext_resource type="Texture2D" uid="uid://b26lt7v4y3h41" path="res://sprites/pirate/cliffs.png" id="7_j0ai3"]
 [ext_resource type="PackedScene" path="res://scenes/pirate/static_object.tscn" id="7_mpcxr"]
 [ext_resource type="PackedScene" path="res://scenes/pirate/rope_rigid.tscn" id="8_ek8jc"]
 [ext_resource type="PackedScene" path="res://scenes/cloud_spawner.tscn" id="8_j0ai3"]
 [ext_resource type="PackedScene" path="res://scenes/pirate/cannon.tscn" id="8_yp440"]
-[ext_resource type="PackedScene" path="res://scenes/pirate/ladder.tscn" id="9_ek8jc"]
-[ext_resource type="Texture2D" path="res://sprites/pirate/map_flag.png" id="11_n54ms"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/gull_01.ogg" id="12_4mpdk"]
-[ext_resource type="AudioStream" path="res://sound/effect/env/ocean.ogg" id="12_gvnhr"]
+[ext_resource type="PackedScene" uid="uid://cnvt36wg2ke5e" path="res://scenes/pirate/ladder.tscn" id="9_ek8jc"]
+[ext_resource type="Texture2D" uid="uid://dcpv5sj73mcvf" path="res://sprites/pirate/map_flag.png" id="11_n54ms"]
+[ext_resource type="AudioStream" uid="uid://bvlshnsgw7q4k" path="res://sound/effect/env/gull_01.ogg" id="12_4mpdk"]
+[ext_resource type="AudioStream" uid="uid://be7dkucerbpj6" path="res://sound/effect/env/ocean.ogg" id="12_gvnhr"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3v0c4"]
 distance = 79.9999
@@ -174,19 +174,9 @@ objectType = 2
 
 [node name="Seesaw" parent="FlagSquare" instance=ExtResource("4_1f5d1")]
 position = Vector2(213, 420)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
 
 [node name="Seesaw2" parent="FlagSquare" instance=ExtResource("4_1f5d1")]
 position = Vector2(71, 333)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
 
 [node name="Cannon" parent="FlagSquare" instance=ExtResource("8_yp440")]
 position = Vector2(103, 526)
@@ -214,19 +204,9 @@ position = Vector2(884, 323)
 
 [node name="Seesaw" parent="Main" instance=ExtResource("4_1f5d1")]
 position = Vector2(793, 254)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
 
 [node name="Seesaw2" parent="Main" instance=ExtResource("4_1f5d1")]
 position = Vector2(413, -1)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
 
 [node name="Cannon" parent="Main" instance=ExtResource("8_yp440")]
 position = Vector2(284, -62)
@@ -242,71 +222,24 @@ position = Vector2(284, -287)
 
 [node name="Seesaw3" parent="Main" instance=ExtResource("4_1f5d1")]
 position = Vector2(584, -84)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
 
 [node name="Seesaw4" parent="Main" instance=ExtResource("4_1f5d1")]
 position = Vector2(732, -149)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
 
 [node name="Seesaw5" parent="Main" instance=ExtResource("4_1f5d1")]
 position = Vector2(584, -222)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
 
 [node name="Seesaw6" parent="Main" instance=ExtResource("4_1f5d1")]
 position = Vector2(433, -268)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
 
 [node name="Seesaw7" parent="Main" instance=ExtResource("4_1f5d1")]
 position = Vector2(584, -354)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
 
 [node name="Seesaw8" parent="Main" instance=ExtResource("4_1f5d1")]
 position = Vector2(734, -399)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
 
 [node name="Seesaw9" parent="Main" instance=ExtResource("4_1f5d1")]
 position = Vector2(701, 175)
-maxAngleDegrees = 40.0
-springStiffness = 2.0
-dampingFactor = 0.5
-playerTorque = 0.3
-landingImpact = 5.0
-
-[node name="RopeRigid" parent="Main" instance=ExtResource("8_ek8jc")]
-position = Vector2(584, -18)
-
-[node name="RopeRigid2" parent="Main" instance=ExtResource("8_ek8jc")]
-position = Vector2(584, -182)
-
-[node name="RopeRigid3" parent="Main" instance=ExtResource("8_ek8jc")]
-position = Vector2(584, -316)
-
-[node name="RopeRigid4" parent="Main" instance=ExtResource("8_ek8jc")]
-position = Vector2(584, -446)
 
 [node name="PirateFlag" type="AnimatedSprite2D" parent="."]
 visible = false

@@ -433,14 +433,14 @@ position = Vector2(205, 171)
 stream = ExtResource("10_c7uu0")
 autoplay = true
 max_distance = 250.0
-bus = &"Echo"
+bus = &"Effect"
 
 [node name="OceanAudio2" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(27, 255)
 stream = ExtResource("10_c7uu0")
 autoplay = true
 max_distance = 250.0
-bus = &"Echo"
+bus = &"Effect"
 
 [node name="GullsAudio" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(152, 170)

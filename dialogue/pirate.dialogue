@@ -5,23 +5,10 @@ if Globals.pirateFlagDone:
 	=> flagWin
 Pirate: Ahoy, [shine]Caishen[/shine]!\nWhat brings you here?
 - Who are you? [if !Globals.dialogueTopic['pirate.about']]
-	Pirate: I was working remotely as a programmer from the village\nBut I lost my job because of [shake]AI[/shake] like the rest
+	Pirate: I was working remotely from the village\nBut I lost my job because of [shake]AI[/shake] like the rest
 	Pirate: I sold my house and bought this ship to become a pirate!
-	Pirate: Now, I'm going to sail on seas and develop pirated software!
+	Pirate: Now, I'm going to sail the seas and work freelance without paying any taxes!
 	set Globals.dialogueTopic['pirate.about'] = true
-	=> start
-- How is pirated software created? [if Globals.dialogueTopic['pirate.about'] and !Globals.dialogueTopic['pirate.software']]
-	Pirate: You buy a ship, become a pirate, develop software
-	Pirate: [wave]Bang![/wave] You get pirated software!
-	set Globals.dialogueTopic['pirate.software'] = true
-	=> start
-- Stop this swaying or I'm gonna puke! [if Globals.pirateSway]
-	set Globals.pirateSway = false
-	Pirate: Oh! I'm so sorry! Of course.
-	=> start
-- That swaying wasn't so bad [if !Globals.pirateSway]
-	set Globals.pirateSway = true
-	Pirate: Make up your mind...
 	=> start
 - What do you need? [if !Globals.dialogueTopic['pirate.flag']]
 	=> quest
@@ -30,6 +17,14 @@ Pirate: Ahoy, [shine]Caishen[/shine]!\nWhat brings you here?
 	Pirate: You will learn how to move on board\nWalking on the ship is different from walking on the land!
 - [color=green]I have your flag[/color] [if Globals.dialogueTopic['pirate.flag'] and Globals.pirateFlag]
 	=> questStart
+- Stop this swaying or I'm gonna puke! [if Globals.pirateSway]
+	set Globals.pirateSway = false
+	Pirate: Oh! I'm so sorry! Of course.
+	=> start
+- That swaying wasn't so bad [if !Globals.pirateSway]
+	set Globals.pirateSway = true
+	Pirate: Make up your mind...
+	=> start
 - Goodbye
 	Pirate: See you later!
 	do Globals.endDialogue()
@@ -38,7 +33,7 @@ do Globals.endDialogue()
 => END
 
 ~ quest
-Pirate: Before I sail, I must raise out my pirate flag!
+Pirate: Before I sail, I must raise my pirate flag!
 Pirate: Unfortunately, I'm pretty old and I'm afraid to climb up to the top of the mast\nI might strain a muscle
 Pirate: Could you climb up there and raise my flag?
 - Of course
@@ -140,7 +135,7 @@ if Globals.cpuSpared:
 	Pirate: Well, time will show if you were right!
 if Globals.pirateFlagDone:
 	Pirate: Anyway, I'm sailing away to make my dreams come true
-	Pirate: And thanks to you I'm sailing today!
+	Pirate: And thanks to you I'm doing it today!
 	Pirate: Maybe we will meet again!
 if Globals.pirateFailed:
 	Pirate: Anyway, I'm going back on ship to raise my flag

@@ -2,25 +2,22 @@
 if Globals.dialogueTopic['mayor.intro']:
 	=> questions
 [color=red]Mayor[/color]: Well well! Look who visited me!
-[color=red]Mayor[/color]: So my financial optimizations have been appreciated!
+[color=red]Mayor[/color]: So my hard work has been appreciated!
 [color=red]Mayor[/color]: [wave]Hello [shine]Caishen[/shine]![/wave]\nAre you here to congratulate me?
 - Congratulate? What for?
 	[color=red]Mayor[/color]: For the improvements I did in the village!
 	[color=red]Mayor[/color]: Replacing every worker with [shake]AI[/shake] was a brilliant idea!
 	[color=red]Mayor[/color]: Just look how much gold I earned!\nImpressive, right?
-	[color=red]Mayor[/color]: So, I'm ready for your blessing, [shine]Caishen[/shine]!
-	- I'm not here to do that
-		[color=red]Mayor[/color]: What? So why are you here?
-		- People in your village suffer financially
-			[color=red]Mayor[/color]: You mean those dirty homeless people who lost their jobs?
-			[color=red]Mayor[/color]: They did that to themselves! If they were really good at anything, they wouldn't become jobless!
-			[color=red]Mayor[/color]: Everyone demands raises, breaks and human rights!\nIt's so easy for them to just blame the technology for their shortcomings!
-			[color=red]Mayor[/color]: I can provide you with several examples of why [shake]AI[/shake] is not taking people's jobs
-			- You already sound like an [shake]AI[/shake] yourself
-				[color=red]Mayor[/color]: What?! Ah, never mind! You are too behind current times!
-				[color=red]Mayor[/color]: If you are not here to congratulate me then...
-				set Globals.dialogueTopic['mayor.intro'] = true
-				=> questions
+	- People in your village suffer financially
+		[color=red]Mayor[/color]: You mean those dirty homeless people who lost their jobs?
+		[color=red]Mayor[/color]: They did that to themselves! If they were really good at anything, they wouldn't become jobless!
+		[color=red]Mayor[/color]: Everyone demands raises, breaks and human rights!\nIt's so easy to just blame the technology for their shortcomings!
+		[color=red]Mayor[/color]: I can provide you with several examples of why using [shake]AI[/shake] is the future
+		- You already sound like an [shake]AI[/shake] yourself
+			[color=red]Mayor[/color]: What?! Ah, never mind! You are too behind current times!
+			[color=red]Mayor[/color]: If you are not here to congratulate me then...
+			set Globals.dialogueTopic['mayor.intro'] = true
+			=> questions
 => END
 
 ~ questions
@@ -31,7 +28,7 @@ if Globals.dialogueTopic['mayor.intro']:
 	=> questions
 - I have an access card to the gate! [if !Globals.dialogueTopic['mayor.gateKeyTalked'] and Globals.gateKeyPicked]
 	[color=red]Mayor[/color]: [wave]WHAT?![/wave] How...
-	[color=red]Mayor[/color]: Haha, you know what [shine]Caishen[/shine]? It's fine...
+	[color=red]Mayor[/color]: Haha, you know what? It's fine...
 	[color=red]Mayor[/color]: Go there and have a look... I dare you...
 	set Globals.dialogueTopic['mayor.gateKeyTalked'] = true
 	=> questions

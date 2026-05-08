@@ -679,7 +679,6 @@ script = ExtResource("1_wu84c")
 
 [node name="MenuMusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_1468l")
-autoplay = true
 bus = &"Music"
 
 [node name="Background" type="TextureRect" parent="."]
@@ -1163,7 +1162,7 @@ modulate = Color(1, 1, 1, 0.392157)
 offset_right = 40.0
 offset_bottom = 23.0
 theme_override_fonts/font = ExtResource("17_1dfpl")
-text = "v1.1.1"
+text = "v1.1.2"
 horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 0

@@ -1,13 +1,14 @@
 class_name Seesaw2D
 extends StaticBody2D
 
-@export var player: CharacterBody2D
-@export_range(5.0, 50.0, 0.5) var maxAngleDegrees: float = 20.0
-@export var springStiffness: float = 8.0
-@export var dampingFactor: float = 1.5
-@export var playerTorque: float = 0.09
-@export var landingImpact: float = 1.0
+const IMPACT_DAMPING: float = 0.000025
 
+var player: CharacterBody2D
+var maxAngleDegrees: float = 35.0
+var springStiffness: float = 4.0
+var dampingFactor: float = 1.0
+var playerTorque: float = 0.3
+var landingImpact: float = 5.0
 var angularVelocity: float = 0.0
 var currentAngle: float = 0.0
 var wasPlayerOnPlank: bool = false
@@ -25,13 +26,11 @@ func isPlayerOnPlank() -> bool:
 
 func _physics_process(delta: float) -> void:
 	var playerOnPlank: bool = isPlayerOnPlank()
-	
 	if playerOnPlank and not wasPlayerOnPlank:
 		var xOffset: float = player.global_position.x - global_position.x
-		angularVelocity += previousPlayerVelocity.y * xOffset * (landingImpact * 0.000025)
+		angularVelocity += previousPlayerVelocity.y * xOffset * (landingImpact * IMPACT_DAMPING)
 	
 	var torque: float = -springStiffness * currentAngle
-	
 	if playerOnPlank:
 		var xOffset: float = player.global_position.x - global_position.x
 		torque += xOffset * playerTorque
@@ -47,7 +46,6 @@ func _physics_process(delta: float) -> void:
 			angularVelocity = 0.0
 	
 	self.rotation = currentAngle
-	
 	if player != null:
 		previousPlayerVelocity = player.velocity
 	

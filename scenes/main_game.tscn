@@ -15,7 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://baed5wjf1dq8o" path="res://sound/effect/env/boulder_drop.ogg" id="14_8xp80"]
 [ext_resource type="PackedScene" path="res://scenes/pirate/pirate_ship.tscn" id="15_sp04v"]
 [ext_resource type="AudioStream" uid="uid://c4wgts8u5faog" path="res://sound/music/jakigan.ogg" id="16_ibnub"]
-[ext_resource type="PackedScene" path="res://scenes/orchard/orchard_tree.tscn" id="16_ihbck"]
+[ext_resource type="PackedScene" uid="uid://cofc2db5d22g2" path="res://scenes/orchard/orchard_tree.tscn" id="16_ihbck"]
 [ext_resource type="PackedScene" uid="uid://dey0weg44mcx0" path="res://scenes/orchard/starling.tscn" id="17_vnsdt"]
 [ext_resource type="PackedScene" uid="uid://dl1rld7pcbm2a" path="res://scenes/environment.tscn" id="20_5wboo"]
 [ext_resource type="AudioStream" uid="uid://cirf6m0v7xb8d" path="res://sound/effect/orchard/win.ogg" id="20_ibnub"]

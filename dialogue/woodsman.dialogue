@@ -33,7 +33,7 @@ Woodsman: Got any questions?
 
 ~ epilogue
 if Globals.cpuKilled:
-	Woodsman: Haha, look at him running! Like a doe in the woods!
+	Woodsman: Haha, look at him running!
 if Globals.cpuSpared:
 	Woodsman: Well... He had it coming for trusting that [shake]AI[/shake] so much
 Woodsman: The financial situation has improved, I can see it by the behavior of creatures in the woods

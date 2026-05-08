@@ -27,9 +27,9 @@ else:
 ~ continueStart
 Parish: It was me who called for your help, because a great misfortune fell on us!
 Parish: Several months ago, our [color=red]Mayor[/color] brought an [shake]AI[/shake] model to the village
-Parish: It has immediately taken all jobs, and nobody could afford to pay rent any more, so we all lost our homes!
-Parish: The only home in the village belongs to [color=red]Mayor[/color], who is in cahoots with [shake]AI[/shake] and profits on our misfortune!
-Parish: Many of the villagers had to move out to look for jobs.\nThe last of us who stayed can barely make a living!
+Parish: It immediately took all the jobs, and nobody could afford to pay rent any more, so we all lost our homes!
+Parish: The only home in the village belongs to [color=red]Mayor[/color], who profits on our misfortune!
+Parish: Many of the villagers had to move out.\nThe last of us who stayed can barely make a living!
 Parish: Clearly a divine intervention is required!
 set Globals.dialogueTopic["parish.intro"] = true
 => questions
@@ -42,12 +42,12 @@ Parish: What do you want to know, [shine]Caishen[/shine]?
 	=> questions
 - Maybe I should just talk to the [color=red]Mayor[/color]? [if !Globals.dialogueTopic["parish.mayorTalked"]]
 	Parish: You can try, but it won't solve anything.\nThat man had sold his soul to artificial intelligence!
-	Parish: He only cares about money, not people!
+	Parish: He only cares about profits, not what's good for people!
 	=> questions
 - Do you know how I can open the gate up north? [if Globals.dialogueTopic["parish.mayorTalked"] and !Globals.gateOpen and !Globals.gateKeyPicked]
 	Parish: I'm afraid only [color=red]Mayor[/color] has access there and he won't let anyone in
 	Parish: You will need to find another way to open that gate
-	Parish: Maybe try helping people in the village, and you find a way?
+	Parish: Maybe try helping people in the village, and you find a way eventually?
 	=> questions
 - What kind of help do you need? [if !Globals.chestKey]
 	Parish: Look around our village, talk to people and try to help them
@@ -65,7 +65,7 @@ Parish: What do you want to know, [shine]Caishen[/shine]?
 	Parish: Now, please help others in the village!
 	do Globals.dialogueTopic["parish.trashInformed"] = true
 	=> questions
-- [color=green]I saved harvest in orchard![/color] [if !Globals.dialogueTopic['parish.orchardInformed'] and Globals.orchardSaved]
+- [color=green]I saved harvest in the orchard![/color] [if !Globals.dialogueTopic['parish.orchardInformed'] and Globals.orchardSaved]
 	Parish: That's great news! Our village makes a lot of money on cherry exports!
 	Parish: And now we have at least some break from all that damn honking!
 	Parish: Great job, [shine]Caishen[/shine]!
@@ -86,8 +86,8 @@ Parish: What do you want to know, [shine]Caishen[/shine]?
 	set Globals.dialogueTopic['parish.gateKey'] = true
 	=> questions
 - [color=green]I helped Pirate to raise his flag![/color] [if !Globals.dialogueTopic['parish.pirateTalked'] and Globals.pirateFlagDone]
-	Parish: Great! I know this man very well, it's a shame he decided to become a Pirate and leave the village
-	Parish: But if that is his true dream, then I wish him luck
+	Parish: Great! I know this man very well, it's a shame he decided to leave the village
+	Parish: But if he wants to chase his dreams, then I wish him luck
 	set Globals.dialogueTopic['parish.pirateTalked'] = true
 	=> questions
 - [color=red]I couldn't help the Pirate[/color] [if !Globals.dialogueTopic['parish.pirateTalked'] and Globals.pirateFailed]
@@ -97,7 +97,7 @@ Parish: What do you want to know, [shine]Caishen[/shine]?
 	=> questions
 - I got a key, which [color=red]Mayor[/color] threw into the sea [if !Globals.gateKeyPicked and Globals.chestKey]
 	Parish: Threw into the sea? Interesting...
-	Parish: Last night I saw [color=red]Mayor[/color] hiding a big chest in the forest to the east
+	Parish: I saw [color=red]Mayor[/color] hiding a big chest in the forest to the east
 	Parish: Maybe you should look over there?
 	=> questions
 - Thank you, that's all

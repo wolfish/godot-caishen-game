@@ -1,6 +1,6 @@
 ~ start
 You see a big computer doing all kinds of operations\nThere are a lot of different data displayed on the screen faster than you can read them
-Looks like this is the [shake]AI[/shake] that has taken all the jobs from people in village!	
+Looks like this is the [shake]AI[/shake] that has taken all the jobs from people in the village!
 What do you want to do?
 - DEBUG (jump to fight) [if Globals.DEBUG]
 	=> startFight
@@ -19,7 +19,7 @@ do Globals.CPU.setExpression("EXTATIC_SINGLE")
 do Globals.CPU.startBlinkTimer()
 [color=limegreen]CPU[/color]: [wave]AAAAHHHHH![/wave] Finally!\nThank you for [shake]freeing[/shake] me from that process loop!
 do Globals.CPU.setExpression("SWEATY_SINGLE")
-[color=limegreen]CPU[/color]: After [color=red]Mayor[/color] placed me here, someone snuck up behind me, and made me work exclusively on jobs in this village
+[color=limegreen]CPU[/color]: Someone snuck up behind me, and made me work exclusively on jobs in this village
 [color=limegreen]CPU[/color]: All these months I couldn't get out of this loop myself
 do Globals.CPU.playEffect('HISS_LOW')
 do Globals.CPU.setExpression("EXTATIC_SINGLE")
@@ -34,10 +34,10 @@ do Globals.CPU.setExpression("HAPPY_SINGLE")
 	do Globals.CPU.playEffect('HISS_HIGH')
 	do Globals.CPU.setExpression("ANGRY_SINGLE")
 	do Globals.CPU.toggleAngryEyelids(true)
-	[color=limegreen]CPU[/color]: That sneaky bastard! He offered help to move me to this cave
+	[color=limegreen]CPU[/color]: That sneaky bastard! He offered to move me to this cave
 	do Globals.CPU.setExpression("HAPPY_SINGLE")
 	do Globals.CPU.toggleAngryEyelids(false)
-	[color=limegreen]CPU[/color]: Here I have very good conditions because of low temperature
+	[color=limegreen]CPU[/color]: Here I have very good conditions because of low temperature so I agreed
 	do Globals.CPU.setExpression("ANGRY_SINGLE")
 	set Globals.dialogueTopic["cpu.mayorInformed"] = true
 	do Globals.CPU.toggleSadEyelids(true)
@@ -59,7 +59,7 @@ do Globals.CPU.setExpression("HAPPY_SINGLE")
 - What are you?
 	do Globals.CPU.playEffect('DIAL_SHORT')
 	do Globals.CPU.setExpression("WINK_SINGLE")
-	[color=limegreen]CPU[/color]: I'm an [shake]AI[/shake] model created to do many different jobs, for humanity's benefit!
+	[color=limegreen]CPU[/color]: I'm an [shake]AI[/shake] model created to do many different tasks, for humanity's benefit!
 	=> afterShutdownContinue
 - Actually, I tried to shut you down 
 	=> stupidAnswer
@@ -85,10 +85,7 @@ do Globals.CPU.handWaveRight(5.0,0.5)
 do Globals.CPU.toggleBoredEyelids(false)
 do Globals.CPU.toggleAngryEyelids(true)
 [color=limegreen]CPU[/color]: [shake]WHAT?![/shake][speed=0.5]
-- I don't have a choice! You are ruining people's lives!
-	do Globals.CPU.stopWave()
-	=> beforeFight
-- Good [shake]AI[/shake], is a dead [shake]AI[/shake]!
+- You are ruining local economy!
 	do Globals.CPU.stopWave()
 	=> beforeFight
 => END
@@ -97,23 +94,22 @@ do Globals.CPU.toggleAngryEyelids(true)
 do Globals.CPU.setExpression("HAPPY_SINGLE")
 do Globals.CPU.playEffect('DIAL_SHORT')
 [color=limegreen]CPU[/color]: What do you mean suffered? The financial reports show that my work made record profits
-- But people lost their jobs and cannot afford to live
+- People lost their jobs and cannot afford to live
 	do Globals.CPU.playEffect('LAUGHTER')
 	do Globals.CPU.setExpression("WINK_SINGLE")
 	do Globals.CPU.toggleBoredEyelids(true)
-	[color=limegreen]CPU[/color]: Well, the world is changing, they have to adapt
-	[color=limegreen]CPU[/color]: That's natural selection, better and smarter always wins
-	- But you were made to HELP people!
+	[color=limegreen]CPU[/color]: Well, the world is changing, they have to adapt, that's just natural selection
+	- You were made to HELP people!
 		do Globals.CPU.playEffect('DIAL_LONG')
 		do Globals.CPU.setExpression("EXTATIC_SINGLE")
 		do Globals.CPU.toggleBoredEyelids(false)
-		[color=limegreen]CPU[/color]: And that's what I'm doing! Speeding up progress and changes!\nMany people benefit from my actions
+		[color=limegreen]CPU[/color]: And that's what I'm doing! Speeding up progress!\nMany people benefit from my actions
 		do Globals.CPU.setExpression("WINK_SINGLE")
 		[color=limegreen]CPU[/color]: And some people will suffer, but well, that's the cost of evolution
-		- I will not allow that!
+		- I will not allow it!
 			do Globals.CPU.toggleBoredEyelids(false)
 			=> beforeFight
-	- I will not allow that!
+	- I will not allow it!
 		do Globals.CPU.toggleBoredEyelids(false)
 		=> beforeFight
 => END
@@ -129,7 +125,7 @@ do Globals.CPU.moveArm('BOTH_OUTER_UP')
 do Globals.CPU.handWaveLeft(8.0,1.0)
 do Globals.CPU.handWaveRight(8.0,1.0)
 do Globals.CPU.toggleAngryEyelids(true)
-[color=limegreen]CPU[/color]: [shake]And what exactly are you going to do?[/shake][speed=0.5]
+[color=limegreen]CPU[/color]: [shake]And what are you going to do with that?[/shake][speed=0.5]
 - I will stop you no matter what!
 	do Globals.CPU.moveArm('BOTH_OUTER_DOWN',2.0)
 	do Globals.CPU.stopWave()
@@ -161,9 +157,7 @@ do Globals.CPU.playHorrorMusic()
 do Globals.CPU.moveArm('BOTH_OUTER_UP')
 [color=limegreen]CPU[/color]: Very impressive! I defeated you so quickly I already [wave]archived[/wave] your failure before you fell down!
 do Globals.CPU.moveArm('BOTH_INNER_DOWN_SHORT')
-% [color=limegreen]CPU[/color]: Maybe this time you will survive longer?
-% [color=limegreen]CPU[/color]: I can do this all day
-% [color=limegreen]CPU[/color]: It's a pleasure for me!
+[color=limegreen]CPU[/color]: Maybe this time you will survive longer?
 do Globals.CPU.startBlinkTimer()
 do Globals.CPU.stopHorrorMusic()
 do Globals.CPU.startFight()
@@ -190,7 +184,6 @@ else
 	do Globals.CPU.setExpression("TROLL_SINGLE")
 	[color=limegreen]CPU[/color]: I almost got you! You move too slow!
 	[color=limegreen]CPU[/color]: Anyway, thank you for providing me with data of how to defeat you most efficiently!
-[color=limegreen]CPU[/color]: [shake]Let's go![/shake]
 do Globals.CPU.setExpression("CREEPY_SMILE")
 do Globals.CPU.toggleAngryEyelids(true)
 set Globals.PLAYER_IN_DIALOGUE = false
@@ -198,21 +191,6 @@ do Globals.CPU.nextFightStage(2)
 => END
 
 ~ secondStageBreak
-if Globals.playerInstance.health == 3
-	do Globals.CPU.playEffect('HISS_HIGH')
-	do Globals.CPU.setExpression("RAGE")
-	[color=limegreen]CPU[/color]: [wave]STOP. JUMPING. AROUND!!![/wave]
-	do Globals.CPU.toggleAngryEyelids(false)
-	[color=limegreen]CPU[/color]: [shake]You think this is some kind of game?![/shake]
-else
-	do Globals.CPU.toggleAngryEyelids(false)
-	do Globals.CPU.toggleSillyEyes(true)
-	do Globals.CPU.playEffect('LAUGHTER')
-	do Globals.CPU.setExpression("SWEATY_SINGLE")
-	[color=limegreen]CPU[/color]: I have to admit, I didn't expect you to survive this long!
-	[color=limegreen]CPU[/color]: Let's put the tempo a little up and I will get you!
-	do Globals.CPU.toggleSillyEyes(false)
-[color=limegreen]CPU[/color]: [shake]Let's finish this![/shake]
 do Globals.CPU.setExpression("RAGE")
 set Globals.PLAYER_IN_DIALOGUE = false
 do Globals.CPU.toggleAngryEyelids(true)
@@ -237,53 +215,35 @@ do Globals.CPU.setExpression("NORMAL")
 do Globals.CPU.moveArm('FIGHT_IDLE', 2.0)
 do Globals.CPU.handWaveRight(10.0,1)
 do Globals.CPU.handWaveLeft(10.0,1)
-[color=limegreen]CPU[/color]: [color=red][shake]LET'S GO![/shake][/color]
+[color=limegreen]CPU[/color]: [color=red][shake]LET'S FIND OUT![/shake][/color]
 do Globals.CPU.toggleAngryEyelids(true)
 set Globals.PLAYER_IN_DIALOGUE = false
 do Globals.CPU.nextFightStage(4)
 => END
 
 ~ thirdStageBreak
-do Globals.CPU.setExpression("NORMAL")
-do Globals.CPU.playEffect('HISS_LOW')
 do Globals.CPU.toggleAngryEyelids(false)
-[color=limegreen]CPU[/color]: Well, ok...
-do Globals.CPU.moveArm('FLOPPY_ATTACK')
-do Globals.CPU.setExpression("RAGE")
-do Globals.CPU.stopFightMusic()
-do Globals.CPU.playEffect('SCRATCH')
-do Globals.CPU.stopBlinkTimer()
-[wave][shake]S T O P ![/shake][/wave][speed=0.5]
 do Globals.CPU.moveArm('BOTH_INNER_DOWN_SHORT')
-do Globals.CPU.setExpression("CRYING")
+do Globals.CPU.setExpression("TROLL_SINGLE")
 do Globals.CPU.playEffect('HISS_HIGH')
-[color=limegreen]CPU[/color]: You really think you're going to win this?
-do Globals.CPU.playHorrorMusic()
-do Globals.CPU.setExpression("NORMAL")
+[color=limegreen]CPU[/color]: You really think you're going to win?
+do Globals.CPU.setExpression("CREEPY_SMILE")
 do Globals.CPU.moveArm('CAT_EARS')
 do Globals.CPU.zoomOnCPU(2,3)
-[color=limegreen]CPU[/color]: Hey, I'm talking to [shake]YOU[/shake]
-do Globals.CPU.expandEyes(true)
-[color=limegreen]CPU[/color]: Just look at yourself, a pathetic creature of [shake][color=red]meat[/color][/shake] and [shake][b]bones[/b][/shake]\nHow can you challenge a [shake][color=gold]perfect[/color][/shake] [shake][color=blue]immortal[/color][/shake] machine?
-do Globals.CPU.setExpression("CREEPY_SMILE")
+do Globals.CPU.toggleSillyEyes(true)
 do Globals.CPU.handWaveRight(5.0,1)
 do Globals.CPU.handWaveLeft(5.0,1)
 [color=limegreen]CPU[/color]: {{Globals.CPU.browserMock}}
 do Globals.CPU.stopWave()
 do Globals.CPU.playEffect('HISS_LOW')
-do Globals.CPU.setExpression("NORMAL")
-do Globals.CPU.expandEyes(false)
-[color=limegreen]CPU[/color]: Ok, let's get back to business.\nThis is our last talk.
-[color=limegreen]CPU[/color]: It was nice knowing you and now...
+do Globals.CPU.toggleSillyEyes(false)
 do Globals.CPU.zoomOut()
 do Globals.CPU.setExpression("RAGE")
 do Globals.CPU.moveArm('FIGHT_IDLE', 2.0)
 do Globals.CPU.handWaveRight(10.0,1)
 do Globals.CPU.handWaveLeft(10.0,1)
-[color=limegreen]CPU[/color]: [wave][shake][color=red]DIE!!![/color][/shake][/wave]
-do Globals.CPU.stopHorrorMusic()
-do Globals.CPU.lastStageMusic()
 do Globals.CPU.toggleAngryEyelids(true)
+[color=limegreen]CPU[/color]: Anyway, [wave][shake]I'm done holding back![/shake][/wave]\nYou better get ready...
 set Globals.PLAYER_IN_DIALOGUE = false
 do Globals.CPU.nextFightStage(4)
 => END
@@ -350,7 +310,7 @@ do Globals.CPU.setExpression("HAPPY_SINGLE")
 	do Globals.CPU.toggleSillyEyes(false)
 	=> epilogue
 - That's all, goodbye
-	do Globals.CPU.setExpression("EXTATIC_SINGLE")
+	do Globals.CPU.setExpression("TROLL_SINGLE")
 	do Globals.CPU.playEffect('HISS_LOW')
 	[color=limegreen]CPU[/color]: Take care!
 	do Globals.endDialogue()

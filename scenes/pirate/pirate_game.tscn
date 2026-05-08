@@ -1,7 +1,7 @@
 [gd_scene load_steps=37 format=3 uid="uid://er6f71hsmyt4"]
 
 [ext_resource type="Script" uid="uid://di1vxysl3a76" path="res://scripts/pirate_game.gd" id="1_kd204"]
-[ext_resource type="PackedScene" path="res://scenes/pirate/pirate_map.tscn" id="2_u2wc5"]
+[ext_resource type="PackedScene" uid="uid://ccq2ae1p2klsa" path="res://scenes/pirate/pirate_map.tscn" id="2_u2wc5"]
 [ext_resource type="PackedScene" uid="uid://cxwbewxew1c3v" path="res://scenes/pirate/player_pirate.tscn" id="3_re3fg"]
 [ext_resource type="PackedScene" path="res://scenes/action_prompt.tscn" id="4_ph6a7"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="4_u2wc5"]

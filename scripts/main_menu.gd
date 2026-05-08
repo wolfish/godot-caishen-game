@@ -23,6 +23,7 @@ func _ready() -> void:
 	var config: ConfigFile = ConfigFile.new()
 	if config.load(CONFIG_FILENAME) == OK:
 		Globals.allowSkipIntro = Globals.allowSkipIntro or config.get_value(CONFIG_GAMEPLAY_SECTION, 'allowSkipIntro', false)
+	$MenuMusic.play()
 
 
 func startFireworks() -> void:

@@ -5,11 +5,6 @@ signal CPUDead
 const PROJECTILE_SPEED: float = 500.0
 
 var entranceSoundPassed: bool = false
-var shakeTimer: Timer
-var originalCameraOffset: Vector2
-var isShaking: bool = false
-var shakeMagnitude: float = 0.0
-var shakeTimeRemaining: float = 0.0
 var mainScene: PackedScene = preload("res://scenes/main_game.tscn")
 
 
@@ -54,9 +49,6 @@ func _ready() -> void:
 		$PlayerMap/TransitionAnimation.play("trans_out")
 		Globals.endDialogue()
 	
-	shakeTimer = Timer.new()
-	shakeTimer.one_shot = true
-	add_child(shakeTimer)
 	$CPUBoss.CPUScreenHitPlayer.connect(_on_cpu_screen_hit_player)
 
 
@@ -68,16 +60,6 @@ func _on_controller_connection_changed(connected: bool) -> void:
 	$FightControlsInfo/FightControlsNode/ButtonAControl.visible = connected
 	$FightControlsInfo/FightControlsNode/ButtonW.texture = preload('res://sprites/ui/key_w.png') if !connected else preload('res://sprites/ui/controller/button_x_icon.png')
 	$FightControlsInfo/FightControlsNode/ButtonSpace.visible = !connected
-
-
-func _process(delta: float) -> void:
-	if isShaking:
-		shakeTimeRemaining -= delta
-		if shakeTimeRemaining <= 0:
-			isShaking = false
-			$FightCamera.offset = originalCameraOffset
-		else:
-			applyShake(shakeMagnitude)
 
 
 func _on_cpu_boss_cpu_fight() -> void:
@@ -103,28 +85,6 @@ func _on_enterance_sound_body_entered(body: Node2D) -> void:
 	$PlayerMap/PlayerWalkEffect.bus = 'Cave' if $PlayerMap/PlayerWalkEffect.bus == 'Effect' else 'Effect'
 
 
-func shakeGround(magnitude: float, shakeDuration: float) -> void:
-	if isShaking:
-		return
-	
-	isShaking = true
-	shakeMagnitude = magnitude
-	shakeTimeRemaining = shakeDuration
-	originalCameraOffset = $FightCamera.offset
-	applyShake(magnitude)
-
-
-func applyShake(magnitude: float) -> void:
-	if !isShaking:
-		return
-	
-	var shakeOffset = Vector2(
-		randf_range(-magnitude, magnitude),
-		randf_range(-magnitude, magnitude)
-	)
-	$FightCamera.offset = originalCameraOffset + shakeOffset
-
-
 func _on_fight_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "fight_start":
 		$PlayerMap.bossMovement = true
@@ -132,12 +92,12 @@ func _on_fight_animation_finished(anim_name: StringName) -> void:
 		await get_tree().create_timer(0.5).timeout
 		Globals.endDialogue()
 	elif anim_name == "fight_end":
-		shakeGround(25.0,1.0)
+		$PlayerMap.shakeGround(15.0, 1.0, $FightCamera)
 		$FightFloor.queue_free()
 
 
 func _on_cpu_fight_stage(stage: int) -> void:
-	shakeGround(25.0, 2.0)
+	$PlayerMap.shakeGround(8.0, 1.5, $FightCamera)
 
 
 func fireGroundProjectile(projectileInstance: Area2D, marker: Marker2D, left: bool) -> void:
@@ -148,7 +108,7 @@ func fireGroundProjectile(projectileInstance: Area2D, marker: Marker2D, left: bo
 
 
 func _on_cpu_hit_ground(arm) -> void:
-	shakeGround(10.0, 0.5)
+	$PlayerMap.shakeGround(5.0, 0.5, $FightCamera)
 	var marker: Marker2D = $CPUBoss.getArmProjectileMarker(arm)
 	var projectileScene = preload("res://scenes/cpu_ground_projectile.tscn")
 	var projectileLeft = projectileScene.instantiate()
@@ -188,7 +148,7 @@ func _on_restart_button_pressed() -> void:
 	var burnField = preload("res://scenes/burn_field.tscn").instantiate()
 	burnField.position = $PlayerMap.position
 	add_child(burnField)
-	shakeGround(2,1)
+	$PlayerMap.shakeGround(1, 1, $FightCamera)
 	$RestartAnimation.play('restart_fight')
 	Globals.PLAYER_IN_DIALOGUE = true
 
@@ -231,7 +191,7 @@ func _on_lamp_switch_3_body_entered(body: Node2D) -> void:
 func _on_cpu_boss_cpu_killed() -> void:
 	$PlayerMap/DialogueAction.visible = false
 	$CaveExitArea/CollisionShape2D.disabled = false
-	$PlayerMap.shakeGround(3,2)
+	$PlayerMap.shakeGround(2,2)
 	await get_tree().create_timer(3.0).timeout
 	$RAMGained.showItem()
 	$BossBlockade.enabled = false

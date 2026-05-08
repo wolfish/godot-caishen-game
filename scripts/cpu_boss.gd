@@ -14,15 +14,15 @@ signal dropFinished
 
 
 @export var caveReady: bool = false
-@export var CPUHealth: int = 130
+@export var CPUHealth: int = 150
 @export var dropMarker: Marker2D
 
 const ATTACK_CHANCE_PUNCH = 3
-const STAGE_1_LIMIT: int = 100
-const STAGE_2_LIMIT: int = 70
+const STAGE_1_LIMIT: int = 120
+const STAGE_2_LIMIT: int = 80
 const STAGE_3_LIMIT: int = 40
 const LAST_LIMIT: int = 10
-const PROJECTILE_SPEED: float = 150.0
+const PROJECTILE_SPEED: float = 120.0
 
 
 var dialogue = preload('res://dialogue/cpu_boss.dialogue')
@@ -40,7 +40,7 @@ var inFight: bool = false
 var armAnimationQueue = []
 var armMoving: bool = false
 var armMoveGeneration: int = 0
-var browserMock: String = "I can see you are so determined that you run this game on your system instead of playing in a browser"
+var browserMock: String = "Look at yourself!\nRunning game on your system, and still struggling to fight me?!"
 var duringAttack: bool = false
 var waveTweenLeft: Tween
 var waveTweenRight: Tween
@@ -98,14 +98,14 @@ func _ready() -> void:
 	
 	if Globals.playerDeathcount > 1:
 		toggleBoredEyelids(true)
-		CPUHealth = 110
+		CPUHealth = 130
 	elif Globals.playerDeathcount == 1:
 		toggleAngryEyelids(true)
 	
 	CpuData.loadAllAsciiFiles()
 	setExpression('MARKET_SINGLE')
 	if userBrowser != 'system':
-		browserMock = "I see you are using " + userBrowser + " - that's really sad.\nNo wonder you cannot keep up with newest technology if you are living in the past"
+		browserMock = "Look at yourself!\nUsing " + userBrowser + " browser - that's really sad.\nYou think you can challenge ME?!"
 
 
 func setupCaveMode() -> void:
@@ -508,7 +508,7 @@ func startFight() -> void:
 		if duringAttack or !inFight or Globals.PAUSED:
 			await get_tree().process_frame
 			continue
-		await get_tree().create_timer(randf_range(3.0,5.0)).timeout
+		await get_tree().create_timer(randf_range(3.0,4.0)).timeout
 		if !is_inside_tree():
 			return
 		punchChance = randi_range(1,ATTACK_CHANCE_PUNCH)

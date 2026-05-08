@@ -1,9 +1,9 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=11 format=3 uid="uid://cofc2db5d22g2"]
 
-[ext_resource type="Script" path="res://scripts/orchard_tree.gd" id="1_jvtgo"]
-[ext_resource type="Shader" path="res://shaders/trees_sway.gdshader" id="2_47bgl"]
-[ext_resource type="Texture2D" path="res://sprites/orchard/tree_high_1.png" id="3_47bgl"]
-[ext_resource type="AudioStream" path="res://sound/effect/boss/hit.wav" id="4_47bgl"]
+[ext_resource type="Script" uid="uid://b2bssgg4bielb" path="res://scripts/orchard_tree.gd" id="1_jvtgo"]
+[ext_resource type="Shader" uid="uid://bjbg0lk6s6m4w" path="res://shaders/trees_sway.gdshader" id="2_47bgl"]
+[ext_resource type="Texture2D" uid="uid://7sb02kxnm12q" path="res://sprites/orchard/tree_high_1.png" id="3_47bgl"]
+[ext_resource type="AudioStream" uid="uid://bqx7te35gclti" path="res://sound/effect/boss/hit.wav" id="4_47bgl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hg3no"]
 shader = ExtResource("2_47bgl")
@@ -79,7 +79,7 @@ shape = SubResource("RectangleShape2D_47bgl")
 disabled = true
 
 [node name="HealthDownTimer" type="Timer" parent="."]
-wait_time = 18.0
+wait_time = 20.0
 one_shot = true
 ignore_time_scale = true
 

@@ -2,11 +2,11 @@
 set Globals.speakerInstance = Globals.endingNPC['mayor']
 [color=red]Mayor[/color]: What is the meaning of this? [shake]Are you here to beg for money?![/shake]\n[wave]GET LOST![/wave]
 set Globals.speakerInstance = Globals.endingNPC['parish']
-Parish: No, [color=red]Mayor[/color]... [shake]Your ruling has come to its end![/shake]
+Parish: No, [color=red]Mayor[/color]... [shake]Your rule has come to its end![/shake]
 set Globals.speakerInstance = Globals.endingNPC['mayor']
 [color=red]Mayor[/color]: [shake]What are you talking about?![/shake]
 set Globals.speakerInstance = Globals.endingNPC['parish']
-Parish: We are removing you from your position, because of your decisions everyone has suffered
+Parish: We are removing you from your position, everyone has suffered because of you! 
 if Globals.cpuKilled:
 	=> epilogueKilled
 else:
@@ -40,7 +40,7 @@ set Globals.speakerInstance = Globals.endingNPC['parish']
 Parish: For the price of this RAM chip we will be back on our feet in no time!
 set Globals.speakerInstance = Globals.endingNPC['mayor']
 [color=red]Mayor[/color]: [wave]ARGHHH![/wave] I hate sneaky poor people!
-[color=red]Mayor[/color]: [shake]We will meet again![/shake]
+[color=red]Mayor[/color]: [shake]Curse you all![/shake]
 set Globals.speakerInstance = Globals.endingNPC['orchard']
 do Globals.endingNPC['mayor'].moveToMarker(Globals.endingNPC['mayor'].epilogueExitMarker)
 do Globals.endingNPC['orchard'].epilogueHonk()
@@ -85,10 +85,10 @@ do Globals.CPU.stopHorrorMusic()
 ~ epilogueDrop
 set Globals.speakerInstance = null
 do Globals.CPU.toggleAngryEyelids(false)
-do Globals.CPU.setExpression('EXTATIC_SINGLE')
+do Globals.CPU.setExpression('HAPPY_SINGLE')
 do Globals.CPU.playEffect('HISS_LOW')
 do Globals.resumeMusic()
-[color=limegreen]CPU[/color]: Hello to everyone!
+[color=limegreen]CPU[/color]: Hello everyone!
 do Globals.CPU.toggleSadEyelids(true)
 do Globals.CPU.startBlinkTimer()
 do Globals.CPU.setExpression('SAD_SINGLE')
@@ -97,7 +97,7 @@ do Globals.CPU.playEffect('DIAL_SHORT')
 do Globals.CPU.toggleSadEyelids(false)
 do Globals.CPU.setExpression('MARKET_SINGLE')
 do Globals.CPU.playEffect('HISS_LOW')
-[color=limegreen]CPU[/color]: I reanalyzed financial optimization of the village
+[color=limegreen]CPU[/color]: I reanalyzed financial optimization of the village economics
 [color=limegreen]CPU[/color]: New data clearly shows that replacing workers does not bring such cost savings as...
 do Globals.CPU.setExpression('HAPPY_SINGLE')
 do Globals.CPU.stopBlinkTimer()

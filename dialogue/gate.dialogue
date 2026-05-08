@@ -1,5 +1,5 @@
 ~ start
-This is the gate protecting access to northern part of the village where AI resides\nYou see a blinking access card reader
+This is the gate protecting access to northern part of the village where the AI resides\nYou see a blinking access card reader
 - I don't have an access card [if !Globals.gateKeyPicked]
 	do Globals.endDialogue()
 	=> END 

@@ -2,7 +2,6 @@ class_name PlayerBase
 extends CharacterBody2D
 
 const KNOCKBACK_FRICTION: float = 600.0
-
 const notifyLabel: PackedScene = preload("res://scenes/player_notify.tscn")
 const achievementNotify: PackedScene = preload("res://scenes/achievement_notify.tscn")
 
@@ -13,6 +12,7 @@ var originalCameraOffset: Vector2 = Vector2.ZERO
 var isShaking: bool = false
 var shakeMagnitude: float = 0.0
 var shakeTimeRemaining: float = 0.0
+var shakeCamera: Camera2D = null
 var jumpBlock: bool = false
 
 signal transitionFinished(anim_name: StringName)
@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 		shakeTimeRemaining -= delta
 		if shakeTimeRemaining <= 0:
 			isShaking = false
-			$PlayerCamera.offset = originalCameraOffset
+			shakeCamera.offset = originalCameraOffset
 		else:
 			applyShake(shakeMagnitude)
 
@@ -81,13 +81,14 @@ func applyKnockback(impulse: Vector2) -> void:
 	knockbackVelocity = impulse
 
 
-func shakeGround(magnitude: float, shakeDuration: float) -> void:
+func shakeGround(magnitude: float, shakeDuration: float, camera: Camera2D = null) -> void:
 	if isShaking:
 		return
 	isShaking = true
 	shakeMagnitude = magnitude
 	shakeTimeRemaining = shakeDuration
-	originalCameraOffset = $PlayerCamera.offset
+	shakeCamera = camera if camera != null else $PlayerCamera
+	originalCameraOffset = shakeCamera.offset
 	applyShake(magnitude)
 
 
@@ -98,7 +99,7 @@ func applyShake(magnitude: float) -> void:
 		randf_range(-magnitude, magnitude),
 		randf_range(-magnitude, magnitude)
 	)
-	$PlayerCamera.offset = originalCameraOffset + shakeOffset
+	shakeCamera.offset = originalCameraOffset + shakeOffset
 
 
 func _on_transition_animation_animation_finished(anim_name: StringName) -> void:

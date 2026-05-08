@@ -79,7 +79,7 @@ func _on_health_down_timer_timeout() -> void:
 			Globals.orchardFailedTrees.emit()
 	else:
 		if crowCount > 0:
-			healthDownTime = 15.0
+			healthDownTime = 16.0
 			$HealthDownTimer.start(healthDownTime)
 
 
