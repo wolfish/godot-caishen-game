@@ -1,9 +1,5 @@
 extends CanvasLayer
 
-func _ready() -> void:
-	if Globals.screenController:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton:

@@ -42,6 +42,9 @@ func _ready() -> void:
 		%FullscreenOn.modulate = Color('00ff00')
 	else:
 		%FullscreenOff.modulate = Color('f33427')
+	
+	if OS.has_feature('web_android') or OS.has_feature('web_ios'):
+		$PanelContainer/HBoxContainer/VBoxContainer/HBoxContainer7.visible = false
 
 
 func _on_visibility_changed() -> void:
@@ -101,10 +104,12 @@ func _on_button_save_pressed() -> void:
 	effectLastVolume = %EffectVolumeSlider.value
 	speechLastVolume = %SpeechVolumeSlider.value
 	fullscreenSwitch = %FullscreenSwitch.button_pressed
-	if fullscreenSwitch or Globals.screenController:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	
+	if !OS.has_feature('web_android') and !OS.has_feature('web_ios'):
+		if fullscreenSwitch: #or Globals.screenController:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	self.visible = false
 
 
@@ -118,10 +123,11 @@ func setLastAudioSettings() -> void:
 	AudioServer.set_bus_volume_db(audioBus['music'], musicLastVolume)
 	AudioServer.set_bus_volume_db(audioBus['effect'], effectLastVolume)
 	AudioServer.set_bus_volume_db(audioBus['speech'], speechLastVolume)
-	if fullscreenSwitch or Globals.screenController:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	if !OS.has_feature('web_android') and !OS.has_feature('web_ios'):
+		if fullscreenSwitch: # or Globals.screenController:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 
 func _on_confirmation_box_confirmed(_action: int) -> void:

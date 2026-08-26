@@ -35,7 +35,8 @@ runtime/balloon_path="res://balloon/balloon.tscn"
 
 [display]
 
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep_width"
 
 [editor_plugins]
 
